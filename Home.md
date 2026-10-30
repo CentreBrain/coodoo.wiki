@@ -1,8 +1,8 @@
-<p align="center"><img src="https://raw.githubusercontent.com/TheFactoryGuy/coodoo-releases/main/assets/coodoo-logo.png" alt="Coodoo" width="96" height="96"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/CentreBrain/coodoo/main/assets/coodoo-logo.png" alt="Coodoo" width="96" height="96"></p>
 
 Welcome to the Coodoo manual: the same help that is built into the app (press **F1**). It explains every screen step by step, in plain language.
 
-**[Download the latest version →](https://github.com/TheFactoryGuy/coodoo-releases/releases/latest)**
+**[Download the latest version →](https://github.com/CentreBrain/coodoo/releases/latest)**
 
 ## English
 

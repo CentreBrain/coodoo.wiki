@@ -3,7 +3,7 @@ Soms wil je zelf even een opdracht uitvoeren, zoals `npm install`, `php artisan 
 ## Gebruiken
 
 1. Open het venster **Terminal**.
-2. Typ een opdracht en druk op Enter. Je ziet de uitvoer meteen.
+2. Typ een opdracht en druk op Enter. Je ziet de uitvoer terwijl het programma bezig is, ook voortgangsbalken. Op Mac en Linux draait de opdracht in een echte terminal.
 3. Vraagt een programma iets (bijvoorbeeld "Doorgaan? y/n"), typ dan je antwoord en druk op Enter.
 4. Met **Stoppen** (of Ctrl+C) stop je wat er draait. Met de pijltjes omhoog en omlaag haal je eerdere opdrachten terug.
 

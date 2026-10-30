@@ -3,7 +3,7 @@ Sometimes you want to run a command yourself, such as `npm install`, `php artisa
 ## Using it
 
 1. Open the **Terminal** panel.
-2. Type a command and press Enter. You see the output right away.
+2. Type a command and press Enter. You see the output while the program works, progress bars included. On Mac and Linux the command runs in a real terminal.
 3. If a program asks something (for example "Continue? y/n"), type your answer and press Enter.
 4. **Stop** (or Ctrl+C) stops what's running. The up and down arrows bring back earlier commands.
 

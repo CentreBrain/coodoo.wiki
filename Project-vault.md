@@ -23,3 +23,35 @@ Anywhere Coodoo asks for a secret value, choose **Pick from the vault…** or cr
 - in [Release](Release): tokens, storage keys and variables for the build;
 - in [MCP servers](Plugins-and-MCP#mcp-servers): environment variables and headers;
 - in [Your app's settings](Your-app's-settings): the keys from your app's `.env` files, for example for your database or payment provider.
+
+## On more computers
+
+If you work on the same project on more computers, the vault can come along without becoming readable anywhere. You find it at the bottom of the **Project vault**, under **Between computers**.
+
+### How it works
+
+- Every computer has its own key pair. The secret part stays in that computer's keychain and goes nowhere.
+- The vault goes to GitHub **encrypted**, in the file `.coodoo/vault.enc` on a branch of its own: `coodoo-vault`. That branch is not part of your flow or your code. Nothing on GitHub is readable, not even the names of keys. Even with a public repository, nobody can do anything with it.
+- Only computers you link yourself can open the vault.
+- Every change is **signed** by the computer that made it. Coodoo only takes over changes from computers you approved. Someone who may write to your repository can't read the vault, and can't put keys of their own in it either.
+- Changes go back and forth by themselves. If you change a key on two computers, the newest change wins. A removed key also disappears on your other computers.
+
+### The first computer
+
+On the computer that already has your keys, click **Share with my other computers**.
+
+### Adding a computer
+
+1. Open the project on the new computer and click **Link this computer** in the Project vault. A 16-digit code appears.
+2. Open Coodoo on a computer that is already linked and go to the Project vault. The request is there, with a code.
+3. Is it **exactly the same code**? Then click **Code matches, approve**. If the code is different, click **Reject**: someone else is trying to link their computer.
+
+Within a minute the keys are on the new computer too.
+
+### Unlinking a computer
+
+Click the unlink icon next to that computer. Coodoo makes a new vault key, so that computer can't open new versions. What it already had, it still has. If the computer is lost or can't be trusted, also replace the real keys at the services themselves.
+
+### Moving it once, without GitHub
+
+With **Export** Coodoo makes a file encrypted with a 24-character passphrase. Coodoo makes up that passphrase itself. Write it down or keep it in your password manager, because the file can't be opened without it. Move the file to your other computer by USB or AirDrop. There you choose **Import**, fill in the passphrase and choose the file.

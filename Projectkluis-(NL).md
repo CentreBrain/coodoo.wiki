@@ -23,3 +23,35 @@ Overal waar Coodoo om een geheime waarde vraagt, kies je **Kies uit de kluis…*
 - bij [Release](Release-(NL)): tokens, opslagsleutels en variabelen voor de build;
 - bij [MCP-servers](Plugins-en-MCP-(NL)#mcp-servers): omgevingsvariabelen en headers;
 - bij [Instellingen van je app](Instellingen-van-je-app-(NL)): de sleutels uit de `.env`-bestanden van je app, bijvoorbeeld van je database of betaalprovider.
+
+## Op meer computers
+
+Werk je aan hetzelfde project op meer computers, dan kan de kluis mee, zonder dat hij ergens leesbaar wordt. Je vindt het onderaan de **Projectkluis**, bij **Tussen computers**.
+
+### Zo werkt het
+
+- Elke computer heeft een eigen sleutelpaar. Het geheime deel blijft in de sleutelhanger van die computer en gaat nergens heen.
+- De kluis gaat **versleuteld** naar GitHub, in het bestand `.coodoo/vault.enc` op een eigen branch: `coodoo-vault`. Die branch komt niet in je flow en niet in je code. Op GitHub staat niets leesbaars, ook geen namen van sleutels. Ook bij een openbare repository kan niemand er iets mee.
+- Alleen computers die je zelf koppelt, kunnen de kluis openen.
+- Elke wijziging is **ondertekend** door de computer die hem maakte. Coodoo neemt alleen wijzigingen over van computers die jij hebt goedgekeurd. Iemand die in je repository mag schrijven, kan de kluis dus niet lezen en er ook geen eigen sleutels in zetten.
+- Wijzigingen gaan vanzelf heen en weer. Pas je een sleutel op twee computers aan, dan wint de nieuwste wijziging. Een verwijderde sleutel verdwijnt ook op je andere computers.
+
+### De eerste computer
+
+Klik op de computer waar je sleutels al staan op **Delen met mijn andere computers**.
+
+### Een computer erbij
+
+1. Open het project op de nieuwe computer en klik in de Projectkluis op **Deze computer koppelen**. Er verschijnt een code van 16 cijfers.
+2. Open Coodoo op een computer die al gekoppeld is en ga naar de Projectkluis. Daar staat het verzoek met een code.
+3. Is het **precies dezelfde code**? Klik dan op **Code klopt, goedkeuren**. Is de code anders, klik dan op **Weigeren**: dan probeert iemand anders zijn computer te koppelen.
+
+Binnen een minuut staan de sleutels ook op de nieuwe computer.
+
+### Een computer ontkoppelen
+
+Klik bij die computer op het ontkoppel-icoon. Coodoo maakt een nieuwe kluissleutel, zodat die computer nieuwe versies niet meer kan openen. Wat hij al had, heeft hij nog. Is de computer kwijt of niet te vertrouwen, vervang dan ook de echte sleutels bij de diensten zelf.
+
+### Eenmalig overzetten, zonder GitHub
+
+Met **Exporteren** maakt Coodoo een bestand dat versleuteld is met een wachtzin van 24 tekens. Coodoo bedenkt die wachtzin zelf. Schrijf hem op of bewaar hem in je wachtwoordbeheerder, want zonder wachtzin is het bestand niet te openen. Zet het bestand via USB of AirDrop op je andere computer. Daar kies je **Importeren**, vul je de wachtzin in en kies je het bestand.

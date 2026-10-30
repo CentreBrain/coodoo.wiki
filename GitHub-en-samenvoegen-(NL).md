@@ -12,6 +12,14 @@ Een **branch** is een aparte versie van je code. Je hoofdbranch (meestal `main`)
 - **Geschiedenis van main** (of je huidige branch): alle commits. Klik op een commit om te zien wat er veranderde.
 - **Openstaande wijzigingen**: bestanden die gewijzigd maar nog niet gecommit zijn. Klik op een bestand om het verschil te zien.
 
+### Zelf vastleggen
+
+Heb je zelf iets veranderd, bijvoorbeeld met `npm update` in de [terminal](Terminal-(NL))? Dan staat onder de openstaande wijzigingen **Zelf vastleggen**. Coodoo stelt een omschrijving voor (zoals *chore: packages bijgewerkt*); pas die aan als je wilt en klik op **Vastleggen en pushen**. Coodoo controleert eerst of er geen sleutels in staan, net als bij zijn eigen commits.
+
+- Sta je op de eerste branch van je [flow](GitHub-en-samenvoegen-(NL)#flow) (of heb je geen flow), dan komt de commit op die branch.
+- Sta je op een latere branch, zoals main? Daar mag in je flow niets direct op. Coodoo zet je wijzigingen dan op de eerste branch (bijvoorbeeld development) en zet je projectmap daarop. Breng ze daarna met **Doorzetten** verder; daarbij maakt Coodoo zo nodig de pull request.
+- Passen je wijzigingen niet op die branch, omdat daar hetzelfde stuk ook veranderd is? Dan verandert er niets, en zegt Coodoo wat je kunt doen.
+
 ## Ophalen
 
 Werk je op meer computers, bijvoorbeeld een pc thuis en een laptop? Dan haal je met **Ophalen** het werk van je andere computer binnen, zonder dat je werk op deze computer wordt overschreven. Ook het projectmenu linksboven (**Nieuwste versie ophalen…**) en de melding *nieuwer op GitHub* bovenaan de pagina brengen je hier.

@@ -12,6 +12,14 @@ A **branch** is a separate version of your code. Your main branch (usually `main
 - **History of main** (or your current branch): all commits. Click a commit to see what changed.
 - **Open changes**: files that were changed but not committed yet. Click a file to see the difference.
 
+### Commit yourself
+
+Did you change something yourself, for example with `npm update` in the [terminal](Terminal)? Then **Commit yourself** shows under the open changes. Coodoo suggests a description (such as *chore: update packages*); change it if you like and click **Commit and push**. Coodoo first checks that there are no keys in it, just like with its own commits.
+
+- If you're on the first branch of your [flow](GitHub-and-merging#flow) (or have no flow), the commit goes on that branch.
+- On a later branch, such as main? Your flow allows nothing directly on it. Coodoo then puts your changes on the first branch (for example development) and switches your project folder to it. Then take them further with **Promote**; Coodoo makes the pull request when needed.
+- If your changes don't fit on that branch, because the same part changed there too, nothing changes, and Coodoo says what you can do.
+
 ## Get latest
 
 Do you work on more than one computer, for example a PC at home and a laptop? With **Get latest** you bring in the work from your other computer, without your work on this computer being overwritten. The project menu at the top left (**Get newest version…**) and the *newer on GitHub* notice at the top of the page also bring you here.

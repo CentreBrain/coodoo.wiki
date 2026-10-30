@@ -1,0 +1,55 @@
+Coodoo doet het werk met twee AI-programma's en GitHub. Hieronder staat wat er op je computer moet staan en hoe je alles koppelt. Je hoeft dit maar één keer te doen.
+
+## In het kort
+
+| Wat | Waarvoor | Verplicht? |
+|---|---|---|
+| **Claude Code** (de CLI) | Een van de twee AI-ontwikkelaars | Minstens één van de twee |
+| **Codex** (de CLI) | De andere AI-ontwikkelaar | Minstens één van de twee |
+| **Een GitHub-account** | Hier staat je code | Ja |
+| **git** | Versiebeheer, gebruikt door Coodoo | Ja |
+| **Een licentie voor Coodoo** | Om de app te gebruiken | Ja |
+
+> **Tip:** Met maar één van de twee agents werkt Coodoo ook. Dan doet die agent alle rollen. Met beide krijg je het meeste: de een bouwt, de ander keurt.
+
+## Stap 1: de licentie
+
+Bij de eerste start vraagt Coodoo om je **Licentiesleutel**. Plak hem in het veld en klik op **Activeren**. Zonder geldige licentie staat de app wazig achter het licentiescherm. Je licentie zie je later terug bij **Instellingen → Licentie**.
+
+## Stap 2: Claude Code en Codex
+
+Coodoo zoekt de programma's zelf op de gebruikelijke plekken. Op het welkomstscherm zie je meteen of ze gevonden zijn.
+
+- Niet gevonden? Klik op het welkomstscherm op **Installeren**, of bij **Instellingen → Agents** op **Claude Code installeren** of **Codex installeren**. Coodoo gebruikt de officiële installer van Anthropic of OpenAI. Je hebt geen beheerderswachtwoord nodig en hoeft geen terminal te openen. Daarna zoekt Coodoo de agent vanzelf opnieuw.
+- Liever zelf? Onder de knop staat de opdracht die je in een terminal kunt plakken. Klik daarna op **Opnieuw zoeken**.
+- Staat het programma op een ongewone plek, vul dan bij **Instellingen → Agents → Geavanceerd** het **Pad naar CLI** in.
+
+## Stap 3: inloggen bij de agents
+
+Klik rechtsboven op het poppetje (**Accounts**).
+
+1. Klik bij Claude op **Inloggen**. Je browser opent; log in met je Claude-abonnement.
+2. Krijg je een code te zien, plak die dan bij **Plak hier de code uit de browser**.
+3. Doe hetzelfde voor Codex met je ChatGPT-account.
+
+Afmelden kan op dezelfde plek met **Afmelden**.
+
+## Stap 4: GitHub koppelen
+
+Coodoo werkt met een **fine-grained token** van GitHub: een sleutel die alleen mag wat Coodoo nodig heeft.
+
+1. Ga naar **Accounts** en klik bij GitHub op **Token aanmaken**. GitHub opent met de juiste rechten al ingevuld.
+2. Kies voor welke repositories het token geldt en maak het aan.
+3. Kopieer het token, plak het bij **Plak het token hier** en klik op **Verbinden**.
+
+Het token wordt bewaard in de sleutelhanger van je besturingssysteem, niet in een bestand. De agents kunnen er nooit bij. Verloopt het token binnenkort, dan krijg je twee weken van tevoren een melding; je vervangt het met **Token vervangen**.
+
+> **Over Administration:** het token krijgt ook **Administration (lezen en schrijven)**. Coodoo gebruikt dat alleen om de regels van je [flow](GitHub-en-samenvoegen-(NL)) op GitHub te zetten; de [failsafes](Failsafes-(NL)) laten niets anders toe. Het token zelf kan daarmee wel een repository verwijderen, dus deel het nooit. Coodoo bewaart het versleuteld en de agents kunnen er niet bij. Gebruik je geen flow, dan mag je deze permissie weglaten.
+
+## Controleren of alles werkt
+
+Open een project en ga naar de **GitHub**-pagina, tab **Instellingen**. Bij **Rechten op GitHub** klik je op **Controleren**. Coodoo test of het je repository kan lezen, kan pushen, pull requests en issues kan gebruiken en Dependabot kan lezen. Zie je overal een vinkje, dan ben je klaar.
+
+## Daarna
+
+Ga verder met [Je eerste project](Je-eerste-project-(NL)).

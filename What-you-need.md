@@ -1,0 +1,55 @@
+Coodoo does the work with two AI programs and GitHub. Below you'll find what needs to be on your computer and how to connect everything. You only have to do this once.
+
+## In short
+
+| What | What for | Required? |
+|---|---|---|
+| **Claude Code** (the CLI) | One of the two AI developers | At least one of the two |
+| **Codex** (the CLI) | The other AI developer | At least one of the two |
+| **A GitHub account** | This is where your code lives | Yes |
+| **git** | Version control, used by Coodoo | Yes |
+| **A Coodoo license** | To use the app | Yes |
+
+> **Tip:** Coodoo also works with just one of the two agents. That agent then does all the roles. With both you get the most out of it: one builds, the other reviews.
+
+## Step 1: the license
+
+The first time you start Coodoo, it asks for your **License key**. Paste it into the field and click **Activate**. Without a valid license, the app stays blurred behind the license screen. You can find your license later under **Settings → License**.
+
+## Step 2: Claude Code and Codex
+
+Coodoo looks for the programs in the usual places by itself. The welcome screen shows right away whether they were found.
+
+- Not found? Click **Install** on the welcome screen, or **Install Claude Code** or **Install Codex** under **Settings → Agents**. Coodoo uses the official installer from Anthropic or OpenAI. You don't need an administrator password or a terminal. Afterwards Coodoo looks for the agent again by itself.
+- Prefer to do it yourself? The command to paste into a terminal is shown under the button. Then click **Search again**.
+- If the program is in an unusual place, fill in the **Path to CLI** under **Settings → Agents → Advanced**.
+
+## Step 3: signing in to the agents
+
+Click the person icon in the top right (**Accounts**).
+
+1. Click **Sign in** next to Claude. Your browser opens; sign in with your Claude subscription.
+2. If you see a code, paste it into **Paste the code from the browser here**.
+3. Do the same for Codex with your ChatGPT account.
+
+You can sign out in the same place with **Sign out**.
+
+## Step 4: connecting GitHub
+
+Coodoo works with a **fine-grained token** from GitHub: a key that can only do what Coodoo needs.
+
+1. Go to **Accounts** and click **Create token** next to GitHub. GitHub opens with the right permissions already filled in.
+2. Choose which repositories the token applies to and create it.
+3. Copy the token, paste it into **Paste the token here** and click **Connect**.
+
+The token is stored in your operating system's keychain, not in a file. The agents can never get to it. If the token is about to expire, you get a notice two weeks in advance; you replace it with **Replace token**.
+
+> **About Administration:** the token also gets **Administration (read and write)**. Coodoo only uses it to put your [flow](GitHub-and-merging)'s rules on GitHub; the [failsafes](Failsafes) allow nothing else. The token itself could delete a repository with it, so never share it. Coodoo keeps it encrypted and the agents can't reach it. If you don't use a flow, you can leave this permission out.
+
+## Checking that everything works
+
+Open a project and go to the **GitHub** page, **Settings** tab. Under **Access on GitHub**, click **Check**. Coodoo tests whether it can read your repository, push, use pull requests and issues, and read Dependabot. If you see a checkmark everywhere, you're all set.
+
+## Next
+
+Continue with [Your first project](Your-first-project).

@@ -1,0 +1,123 @@
+Op de pagina **GitHub** (knop links) beheer je alles rond je code op GitHub. De pagina heeft vijf tabbladen: **Overzicht**, **Ophalen**, **Samenvoegen**, **Flow** en **Instellingen**.
+
+## Hoe Coodoo met branches werkt
+
+Een **branch** is een aparte versie van je code. Je hoofdbranch (meestal `main`) is de versie die "af" is. Coodoo laat elk doel werken op een eigen branch, zoals `coodoo/inlogpagina-a1b2c3d4`. Zo blijft `main` schoon tot jij besluit dat het werk erin mag.
+
+- Elke taak wordt gecommit en meteen gepusht, zodat niets verloren gaat.
+- Wil je liever dat Coodoo direct op je hoofdbranch werkt, zet dan **Eigen branch per doel** uit bij **Instellingen**.
+
+## Overzicht
+
+- **Geschiedenis van main** (of je huidige branch): alle commits. Klik op een commit om te zien wat er veranderde.
+- **Openstaande wijzigingen**: bestanden die gewijzigd maar nog niet gecommit zijn. Klik op een bestand om het verschil te zien.
+
+## Ophalen
+
+Werk je op meer computers, bijvoorbeeld een pc thuis en een laptop? Dan haal je met **Ophalen** het werk van je andere computer binnen, zonder dat je werk op deze computer wordt overschreven. Ook het projectmenu linksboven (**Nieuwste versie ophalen…**) en de melding *nieuwer op GitHub* bovenaan de pagina brengen je hier.
+
+1. **Wat is er nieuw.** Coodoo kijkt op GitHub en zet naast elkaar wat er nieuw is op GitHub en wat er alleen op deze computer staat. Is in hetzelfde bestand op beide computers gewerkt, dan zie je dat meteen.
+2. **Agent kijkt het na.** Een agent leest beide kanten en vertelt in gewone taal wat er binnenkomt, wat er alleen hier staat en of dat botst: **Veilig**, **Kleine kans op botsing** of **Let op**. Hij verandert niets.
+3. **Ophalen.** Coodoo bewaart eerst je werk op deze computer en zet het op een reservebranch (`coodoo-reserve/…`, alleen op deze computer). Daarna komt de nieuwste versie erbij. Is in dezelfde regels gewerkt, dan voegt een agent beide versies samen. Vink **Daarna ook naar GitHub sturen** aan, dan krijgt je andere computer jouw werk van hier ook.
+
+Coodoo gooit nooit werk weg: geen overschrijven, geen forceren. Lukt het samenvoegen niet, dan zet hij alles terug zoals het was.
+
+> **Tip:** begin op een computer altijd met **Ophalen**, en sluit af met **Naar GitHub sturen**. Dan werk je nooit op een oude versie.
+
+## Samenvoegen
+
+Hier zet je klaar werk in een branch naar keuze, meestal `main`. Drie stappen:
+
+### 1. Waar naartoe
+
+Kies **Naar welke branch moet het werk?** Je standaardbranch staat al geselecteerd.
+
+### 2. Welk werk
+
+Je ziet de afgeronde doelen die nog niet in die branch staan. Vink aan wat mee moet.
+
+- Bouwt een doel voort op een ander doel, dan gaat dat andere doel automatisch mee (*Bouwt voort op …; die gaan mee*). Vink je een fundament uit, dan gaan de doelen die erop bouwen ook uit.
+- Staat er in het gekozen werk nog een **kritiek beveiligingsprobleem** open, dan zie je een waarschuwing. Het beste is om dat eerst te laten oplossen. Wil je toch door, vink dan **Ik begrijp het risico en wil het toch samenvoegen** aan.
+
+### 3. Samenvoegen
+
+Klik op **Samenvoegen in main**. Coodoo:
+
+1. **Samenvoegen**: voegt de branches samen in een aparte werkmap, zodat je projectmap ongemoeid blijft. Botsen er wijzigingen, dan lost de ontwikkelaar dat op.
+2. **Testen en nakijken**: bouwt en test het geheel, start de app en bekijkt hem, en laat de beveiligingsscanners lopen. Is er iets kapot, dan wordt het gerepareerd. Moest er iets opgelost of gerepareerd worden, dan volgt een review van het geheel.
+3. **Naar GitHub**: werkt de versienummers bij en pusht. Is de branch beschermd op GitHub, dan opent Coodoo een pull request en voegt dat zelf samen (hij wacht tot 30 minuten op de controles).
+4. **Opruimen**: zet de versielabels (tags) en verwijdert de branches van de samengevoegde doelen.
+
+Een samenvoeging kan niet starten terwijl de autopilot gepauzeerd is: wacht tot hij klaar is of stop hem.
+
+> **Tip:** Oude werkbranches die al volledig ergens in zitten, ruim je op met **Opruimen**.
+
+## Flow
+
+Een flow is de weg die werk aflegt naar je live versie, bijvoorbeeld `development → staging → main`. Zo komt er niets op `main` dat niet eerst op `staging` stond.
+
+### Een flow kiezen
+
+Open het tabblad **Flow** en kies een sjabloon:
+
+| Sjabloon | Rij |
+|---|---|
+| **Eenvoudig** | alles direct op `main` (zonder flow) |
+| **Met testbranch** | `development → main` |
+| **Drie stappen** | `development → staging → main` |
+
+Of kies **Eigen flow maken** en zet zelf branches in volgorde. Klik op **Flow opslaan**. Branches die nog niet op GitHub staan, maakt Coodoo aan vanaf de branch verderop (meestal `main`).
+
+### Wat er dan verandert
+
+- De autopilot werkt altijd op de **eerste** branch.
+- Werk komt op de volgende branch met **Doorzetten naar …**. Je ziet eerst welke commits wachten. Een stap overslaan kan niet.
+- **Samenvoegen** en **Ophalen** bieden alleen de eerste branch aan.
+- Een vaste [failsafe](Failsafes-(NL)) zorgt dat Coodoo nooit buiten de flow om naar een latere branch pusht.
+
+### De regels van GitHub
+
+Per branch zie je de regels die op GitHub gelden, in gewone taal: alleen via een pull request, goedkeuringen, checks die moeten slagen, en meer. Coodoo houdt er bij Doorzetten rekening mee:
+
+- Is het een gewone stap vooruit en vraagt GitHub niets extra, dan zet Coodoo het werk direct door.
+- Anders opent Coodoo een pull request vanaf de branch ervoor en voegt die samen zodra GitHub het toestaat.
+- Moet iemand anders goedkeuren, dan blijft de pull request open en zie je waarop hij wacht. Klik daarna opnieuw op **Doorzetten**.
+- Hebben beide branches dezelfde regels veranderd, dan zegt Coodoo dat en verandert niets.
+
+### Flow op GitHub
+
+Bij **Flow opslaan** zet Coodoo de flow ook als regels op GitHub. Latere branches veranderen dan alleen via een pull request, en geen branch van de flow kan verwijderd of geforceerd overschreven worden. Dat geldt ook voor wie buiten Coodoo werkt.
+
+Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nodig; een nieuw token van Coodoo heeft die al. Mist hij, dan werkt de flow gewoon in Coodoo en zie je **Nog niet op GitHub**. Pas je token dan één keer aan op GitHub en klik op **Regels op GitHub zetten**.
+
+### Op meer computers
+
+De flow staat ook in `.coodoo/flow.json`. Dat bestand gaat met de volgende commit op de eerste branch naar GitHub, zodat je andere computers dezelfde flow krijgen.
+
+## Instellingen
+
+### GitHub
+
+- **Eigen branch per doel**: aan (standaard) of uit; zie hierboven.
+- **Issues importeren**: een label om alleen bepaalde issues als doel te importeren, bijvoorbeeld `coodoo`. Leeg betekent alle open issues. Zie [Doelen](Doelen-(NL)#issues-van-github-importeren).
+
+### Branches
+
+- **Nieuwe branch**: kies **Vanaf** welke branch, geef een naam en klik op **Aanmaken op GitHub**.
+- **Overschakelen**: zet je projectmap op een andere branch. Niet-gecommitte wijzigingen worden eerst veilig opzij gezet.
+- **Maak standaard**: de branch waar Coodoo het werk vanaf start en naartoe brengt.
+- **Verwijderen van GitHub**: verwijdert een branch. Coodoo kijkt eerst of er commits zijn die alleen op die branch staan en verloren zouden gaan, en laat ze zien. Je moet dan bewust kiezen voor **Toch verwijderen**.
+
+`main`, `master`, de standaardbranch van je repository en die van Coodoo kun je nooit verwijderen.
+
+### Rechten op GitHub
+
+Klik op **Controleren** om te zien of je token alles mag wat Coodoo nodig heeft: lezen, pushen, pull requests, issues en Dependabot. Zie [Wat je nodig hebt](Wat-je-nodig-hebt-(NL)#stap-4-github-koppelen).
+
+## Het venster Wijzigingen
+
+Onderin staat het venster **Wijzigingen** met de bestanden die nu anders zijn dan de laatste commit: **Nieuw**, **Gewijzigd**, **Verwijderd** of **Hernoemd**. Klik erop voor het verschil.
+
+## Iets van GitHub binnenhalen
+
+Heb je zelf (of iemand anders) iets op GitHub veranderd? Kies in het projectmenu linksboven **Nieuwste versie ophalen…**. Zie [Ophalen](GitHub-en-samenvoegen-(NL)#ophalen).

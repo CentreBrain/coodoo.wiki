@@ -1,0 +1,123 @@
+On the **GitHub** page (button on the left) you manage everything around your code on GitHub. The page has five tabs: **Overview**, **Get latest**, **Merge**, **Flow** and **Settings**.
+
+## How Coodoo works with branches
+
+A **branch** is a separate version of your code. Your main branch (usually `main`) is the version that's "done". Coodoo has each goal work on its own branch, like `coodoo/login-page-a1b2c3d4`. That way `main` stays clean until you decide the work can go in.
+
+- Every task is committed and pushed right away, so nothing gets lost.
+- Would you rather have Coodoo work directly on your main branch? Turn off **Own branch per goal** under **Settings**.
+
+## Overview
+
+- **History of main** (or your current branch): all commits. Click a commit to see what changed.
+- **Open changes**: files that were changed but not committed yet. Click a file to see the difference.
+
+## Get latest
+
+Do you work on more than one computer, for example a PC at home and a laptop? With **Get latest** you bring in the work from your other computer, without your work on this computer being overwritten. The project menu at the top left (**Get newest version…**) and the *newer on GitHub* notice at the top of the page also bring you here.
+
+1. **What's new.** Coodoo checks GitHub and shows side by side what's new on GitHub and what's only on this computer. If the same file was changed on both computers, you see it right away.
+2. **Agent checks it.** An agent reads both sides and tells you in plain words what's coming in, what's only here, and whether they clash: **Safe**, **Small chance of a clash** or **Watch out**. It changes nothing.
+3. **Get it.** Coodoo first saves your work on this computer and puts it on a reserve branch (`coodoo-reserve/…`, on this computer only). Then the newest version is added. If the same lines were changed, an agent combines both versions. Tick **Then send it to GitHub too** so your other computer gets your work from here as well.
+
+Coodoo never throws work away: no overwriting, no forcing. If combining doesn't work, it puts everything back the way it was.
+
+> **Tip:** on any computer, always start with **Get latest** and finish with **Send to GitHub**. That way you never work on an old version.
+
+## Merging
+
+This is where you put finished work into a branch of your choice, usually `main`. Three steps:
+
+### 1. Where to
+
+Pick **Which branch should the work go to?** Your default branch is already selected.
+
+### 2. Which work
+
+You see the finished goals that aren't in that branch yet. Check what should go along.
+
+- If a goal builds on another goal, that other goal goes along automatically (*Builds on …; those go along*). If you uncheck a foundation, the goals that build on it are unchecked too.
+- If the chosen work still has an open **critical security problem**, you'll see a warning. It's best to have that fixed first. If you want to go ahead anyway, check **I understand the risk and want to merge it anyway**.
+
+### 3. Merge
+
+Click **Merge into main**. Coodoo:
+
+1. **Merge**: merges the branches in a separate working folder, so your project folder stays untouched. If changes clash, the developer resolves that.
+2. **Test and check**: builds and tests everything together, starts the app and looks at it, and runs the security scanners. If something is broken, it gets repaired. If anything had to be resolved or repaired, a review of the whole follows.
+3. **To GitHub**: updates the version numbers and pushes. If the branch is protected on GitHub, Coodoo opens a pull request and merges it itself (it waits up to 30 minutes for the checks).
+4. **Clean up**: sets the version labels (tags) and deletes the branches of the merged goals.
+
+A merge can't start while the autopilot is paused: wait until it's done or stop it.
+
+> **Tip:** Old work branches that are already fully contained somewhere can be removed with **Clean up**.
+
+## Flow
+
+A flow is the road work takes to your live version, for example `development → staging → main`. That way nothing reaches `main` that wasn't on `staging` first.
+
+### Choosing a flow
+
+Open the **Flow** tab and pick a template:
+
+| Template | Order |
+|---|---|
+| **Simple** | everything straight to `main` (no flow) |
+| **With a test branch** | `development → main` |
+| **Three steps** | `development → staging → main` |
+
+Or choose **Make your own flow** and put branches in order yourself. Click **Save flow**. Branches that aren't on GitHub yet are created by Coodoo from the branch further along (usually `main`).
+
+### What changes
+
+- The autopilot always works on the **first** branch.
+- Work reaches the next branch with **Promote to …**. You first see which commits are waiting. Skipping a step isn't possible.
+- **Merge** and **Get latest** only offer the first branch.
+- A fixed [failsafe](Failsafes) makes sure Coodoo never pushes to a later branch outside the flow.
+
+### GitHub's rules
+
+For each branch you see the rules that apply on GitHub, in plain words: only through a pull request, approvals, checks that must pass, and more. Coodoo takes them into account when promoting:
+
+- If it's a plain step forward and GitHub asks for nothing extra, Coodoo promotes the work directly.
+- Otherwise Coodoo opens a pull request from the branch before and merges it as soon as GitHub allows.
+- If someone else has to approve, the pull request stays open and you see what it's waiting for. Then click **Promote** again.
+- If both branches changed the same lines, Coodoo says so and changes nothing.
+
+### Flow on GitHub
+
+When you click **Save flow**, Coodoo also puts the flow on GitHub as rules. Later branches then only change through a pull request, and no branch of the flow can be deleted or force-overwritten. That also applies to anyone working outside Coodoo.
+
+For this your token needs the **Administration (read and write)** permission; a new token from Coodoo already has it. If it's missing, the flow still works in Coodoo and you see **Not on GitHub yet**. Then edit your token once on GitHub and click **Put the rules on GitHub**.
+
+### On more than one computer
+
+The flow is also in `.coodoo/flow.json`. That file goes to GitHub with the next commit on the first branch, so your other computers get the same flow.
+
+## Settings
+
+### GitHub
+
+- **Own branch per goal**: on (the default) or off; see above.
+- **Import issues**: a label to only import certain issues as goals, for example `coodoo`. Empty means all open issues. See [Goals](Goals#importing-issues-from-github).
+
+### Branches
+
+- **New branch**: pick **From** which branch, give it a name and click **Create on GitHub**.
+- **Switch**: puts your project folder on another branch. Uncommitted changes are safely set aside first.
+- **Make default**: the branch Coodoo starts the work from and brings it to.
+- **Delete from GitHub**: deletes a branch. Coodoo first checks whether there are commits that only exist on that branch and would be lost, and shows them. You then have to deliberately choose **Delete anyway**.
+
+You can never delete `main`, `master`, your repository's default branch or Coodoo's default branch.
+
+### Access on GitHub
+
+Click **Check** to see whether your token can do everything Coodoo needs: reading, pushing, pull requests, issues and Dependabot. See [What you need](What-you-need#step-4-connecting-github).
+
+## The Changes panel
+
+At the bottom is the **Changes** panel with the files that are now different from the last commit: **New**, **Changed**, **Deleted** or **Renamed**. Click one to see the difference.
+
+## Bringing in changes from GitHub
+
+Did you (or someone else) change something on GitHub? In the project menu at the top left, choose **Get newest version…**. See [Get latest](GitHub-and-merging#get-latest).

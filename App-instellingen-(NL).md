@@ -1,0 +1,70 @@
+De instellingen voor Coodoo zelf, voor alle projecten, vind je onder het tandwiel rechtsboven (**Instellingen**). Er zijn zeven onderdelen. Klik op **Opslaan** om wijzigingen te bewaren; de weergave verandert meteen.
+
+## Algemeen
+
+### Weergave
+
+- **Taal**: Nederlands of English. Standaard de taal van je computer.
+- **Licht of donker**: **Licht**, **Donker** (standaard) of **Systeem** (volgt je computer).
+
+### Vensters
+
+**Ander project openen**: **Elke keer vragen** (standaard), **In dit venster** of **In een nieuw venster**.
+
+### Meldingen
+
+**Systeemmeldingen**: meldingen als een doel klaar of mislukt is, de wachtrij leeg is, een failsafe ingrijpt, er updates zijn of je GitHub-token bijna verloopt. Staat standaard aan.
+
+### Projectmap
+
+Waar Coodoo projecten neerzet als je ze opent of aanmaakt. Standaard `~/CoodooProjects`. Wijzig met **Kies…**.
+
+## Agents
+
+Per agent (Claude Code en Codex):
+
+- of hij **gevonden** is, en welke versie;
+- **Model** en **denkkracht**; zie [Het team](Het-team-(NL)#model-en-denkkracht);
+- **Geavanceerd → Pad naar CLI**: als het programma op een ongewone plek staat.
+
+**Opnieuw zoeken** zoekt de agents opnieuw.
+
+**Uitvoering → Time-out per stap**: hoe lang een stap maximaal mag duren voordat hij wordt afgebroken, van 5 tot 240 minuten. Standaard 45.
+
+## Context
+
+- **Contextvenster**: hoeveel tekst een agent tegelijk kan overzien: 200k, 400k, 500k, 750k of 1M tokens (standaard 1M, of minder als het model niet meer aankan).
+- **Compacteren bij**: bij hoeveel procent vol de agent zijn gesprek samenvat, van 30 tot 90%. Standaard 50%. Lager betekent vaker samenvatten maar een frissere blik; hoger betekent meer onthouden.
+
+## GitHub
+
+Je account, het soort token en wanneer het verloopt, en de **Permissies** die het heeft. Beheren doe je bij **Accounts**; **Afmelden** koppelt GitHub los.
+
+## Failsafes
+
+De vaste veiligheidsregels en de lijst **Tegengehouden acties**. Zie [Failsafes](Failsafes-(NL)).
+
+## Licentie
+
+Je abonnement en wanneer het verloopt. **Nu controleren** kijkt de licentie opnieuw na; **Afmelden op dit apparaat** meldt deze computer af.
+
+Verloopt je licentie, dan pauzeren alle autopilots en staat de app achter het licentiescherm tot je een geldige sleutel invoert.
+
+## Updates
+
+Klik onderin op het versienummer voor **Over Coodoo en updates**.
+
+### Coodoo zelf
+
+Coodoo kijkt kort na het starten, daarna elk half uur, en als je na een tijdje terugkomt in het venster of er een nieuwe versie is. Meteen kijken kan via **Over Coodoo en updates**.
+
+- **Windows**: de update wordt op de achtergrond gedownload. Klik op **Herstarten en bijwerken**; een lopende autopilot wordt eerst gepauzeerd, zodat er geen werk verloren gaat. Na de herstart ga je verder met **Hervatten**.
+- **macOS**: klik op **Downloaden** en installeer de nieuwe versie vanaf de releasepagina.
+
+### Claude Code en Codex
+
+Coodoo kijkt ook of er nieuwe versies van de agents zijn en meldt dat. Klik op **Bijwerken**. Terwijl de autopilot draait kan dat niet, zodat een agent niet midden in zijn werk verandert.
+
+## Opstartscherm
+
+Bij het starten toont Coodoo een opstartscherm met de stappen die het doorloopt (instellingen laden, licentie controleren, Claude Code en Codex zoeken, updates zoeken…). Het staat minstens vijf seconden in beeld.

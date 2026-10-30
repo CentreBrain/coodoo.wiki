@@ -1,0 +1,70 @@
+The settings for Coodoo itself, for all projects, are under the gear icon at the top right (**Settings**). There are seven sections. Click **Save** to keep your changes; the appearance changes right away.
+
+## General
+
+### Appearance
+
+- **Language**: Nederlands or English. By default, your computer's language.
+- **Light or dark**: **Light**, **Dark** (default) or **System** (follows your computer).
+
+### Windows
+
+**Open another project**: **Ask every time** (default), **In this window** or **In a new window**.
+
+### Notifications
+
+**System notifications**: notifications when a goal is done or failed, the queue is empty, a failsafe steps in, there are updates or your GitHub token is about to expire. On by default.
+
+### Project folder
+
+Where Coodoo puts projects when you open or create them. By default `~/CoodooProjects`. Change it with **Choose…**.
+
+## Agents
+
+For each agent (Claude Code and Codex):
+
+- whether it was **found**, and which version;
+- **Model** and **effort**; see [The team](The-team#model-and-effort);
+- **Advanced → Path to CLI**: if the program is installed in an unusual place.
+
+**Search again** looks for the agents again.
+
+**Running → Time limit per step**: the longest a step may take before it's stopped, from 5 to 240 minutes. Default 45.
+
+## Context
+
+- **Context window**: how much text an agent can take in at once: 200k, 400k, 500k, 750k or 1M tokens (default 1M, or less if the model can't handle more).
+- **Compact at**: how full (in percent) the conversation gets before the agent summarizes it, from 30 to 90%. Default 50%. Lower means summarizing more often but with a fresher view; higher means remembering more.
+
+## GitHub
+
+Your account, the kind of token and when it expires, and the **Permissions** it has. You manage it under **Accounts**; **Sign out** disconnects GitHub.
+
+## Failsafes
+
+The fixed safety rules and the list of **Blocked actions**. See [Failsafes](Failsafes).
+
+## License
+
+Your subscription and when it expires. **Check now** checks the license again; **Sign out on this device** signs this computer out.
+
+If your license expires, all autopilots pause and the app stays behind the license screen until you enter a valid key.
+
+## Updates
+
+Click the version number at the bottom for **About Coodoo and updates**.
+
+### Coodoo itself
+
+Coodoo checks for a new version shortly after starting, then every half hour, and when you come back to the window after a while. To check right away, open **About Coodoo and updates**.
+
+- **Windows**: the update downloads in the background. Click **Restart and update**; a running autopilot is paused first, so no work gets lost. After the restart, continue with **Resume**.
+- **macOS**: click **Download** and install the new version from the release page.
+
+### Claude Code and Codex
+
+Coodoo also checks for new versions of the agents and lets you know. Click **Update**. You can't do this while the autopilot is running, so an agent doesn't change in the middle of its work.
+
+## Splash screen
+
+At startup, Coodoo shows a splash screen with the steps it goes through (loading settings, checking the license, finding Claude Code and Codex, looking for updates…). It stays on screen for at least five seconds.

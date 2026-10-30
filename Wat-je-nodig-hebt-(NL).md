@@ -44,7 +44,7 @@ Coodoo werkt met een **fine-grained token** van GitHub: een sleutel die alleen m
 
 Het token wordt bewaard in de sleutelhanger van je besturingssysteem, niet in een bestand. De agents kunnen er nooit bij. Verloopt het token binnenkort, dan krijg je twee weken van tevoren een melding; je vervangt het met **Token vervangen**.
 
-> **Over Administration:** het token krijgt ook **Administration (lezen en schrijven)**. Coodoo gebruikt dat alleen om de regels van je [flow](GitHub-en-samenvoegen-(NL)) op GitHub te zetten; de [failsafes](Failsafes-(NL)) laten niets anders toe. Het token zelf kan daarmee wel een repository verwijderen, dus deel het nooit. Coodoo bewaart het versleuteld en de agents kunnen er niet bij. Gebruik je geen flow, dan mag je deze permissie weglaten.
+> **Over Administration:** het token krijgt ook **Administration (lezen en schrijven)**. Coodoo gebruikt dat alleen om de regels van je [flow](GitHub-en-samenvoegen-(NL)) op GitHub te zetten en om [Dependabot aan te zetten](Repo-overzicht-(NL)); de [failsafes](Failsafes-(NL)) laten niets anders toe. Het token zelf kan daarmee wel een repository verwijderen, dus deel het nooit. Coodoo bewaart het versleuteld en de agents kunnen er niet bij. Gebruik je geen flow en zet je Dependabot zelf aan op GitHub, dan mag je deze permissie weglaten.
 
 > **Over Pages:** met **Pages (lezen en schrijven)** zet Coodoo je project als [website](GitHub-en-samenvoegen-(NL)#website) op GitHub Pages en werkt het hem bij. Gebruik je dat niet, dan mag je deze permissie weglaten.
 

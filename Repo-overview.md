@@ -1,0 +1,38 @@
+The **Repo overview** shows all your repositories on GitHub on one screen, each with a health score. You see right away which ones need attention. Open it with the heart in the left stripe, or, without an open project, with **Repo overview** on the welcome screen.
+
+Coodoo shows every repository your GitHub token can reach. Archived repositories are left out.
+
+## The score
+
+Every repository starts at **100** points. Points go off for what makes it vulnerable:
+
+| What | Deduction |
+|---|---|
+| Critical security alert | 25 each, at most 60 |
+| High security alert | 10 each, at most 40 |
+| Medium alert | 3 each, at most 15 |
+| Low alert | 1 each, at most 5 |
+| Default branch not protected | 10 |
+
+| Score | Means |
+|---|---|
+| **90 or more** | Healthy |
+| **70 to 90** | Attention |
+| **Below 70** | Risk |
+
+Under each repository Coodoo says why the score is what it is.
+
+## Dependabot off is a failure
+
+When **Dependabot alerts** are off, you hear nothing about known vulnerabilities in the packages your project uses. Coodoo marks that repository red with **Dependabot off**, and its score is at most 40.
+
+Click **Switch on Dependabot** at the repository, or **Switch on Dependabot for all …** at the top to switch it on everywhere at once. Coodoo reads the repository again right after.
+
+For this your token needs the **Administration (read and write)** permission; a new token from Coodoo already has it. Coodoo never switches Dependabot off again; that can only be done on GitHub itself.
+
+## More
+
+- **Alerts** opens the repository's security alerts on GitHub.
+- **Open** opens the repository as a project in Coodoo, if you already added it.
+- **Search a repository** and **Only with problems** make a long list shorter.
+- **Check again** reads everything from GitHub again. Otherwise Coodoo uses what it already knew for five minutes.

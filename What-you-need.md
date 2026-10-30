@@ -44,7 +44,7 @@ Coodoo works with a **fine-grained token** from GitHub: a key that can only do w
 
 The token is stored in your operating system's keychain, not in a file. The agents can never get to it. If the token is about to expire, you get a notice two weeks in advance; you replace it with **Replace token**.
 
-> **About Administration:** the token also gets **Administration (read and write)**. Coodoo only uses it to put your [flow](GitHub-and-merging)'s rules on GitHub; the [failsafes](Failsafes) allow nothing else. The token itself could delete a repository with it, so never share it. Coodoo keeps it encrypted and the agents can't reach it. If you don't use a flow, you can leave this permission out.
+> **About Administration:** the token also gets **Administration (read and write)**. Coodoo only uses it to put your [flow](GitHub-and-merging)'s rules on GitHub and to [switch Dependabot on](Repo-overview); the [failsafes](Failsafes) allow nothing else. The token itself could delete a repository with it, so never share it. Coodoo keeps it encrypted and the agents can't reach it. If you don't use a flow and switch Dependabot on yourself on GitHub, you can leave this permission out.
 
 > **About Pages:** with **Pages (read and write)** Coodoo puts your project online as a [website](GitHub-and-merging#website) on GitHub Pages and updates it. If you don't use that, you can leave this permission out.
 

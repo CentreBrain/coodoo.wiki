@@ -45,6 +45,7 @@ Welcome to the Coodoo manual: the same help that is built into the app (press **
 **Insight**
 
 - [Statistics and usage](Statistics-and-usage)
+- [Repo overview](Repo-overview)
 - [Project map](Project-map)
 - [Team memory](Team-memory)
 
@@ -101,6 +102,7 @@ De handleiding van Coodoo, dezelfde als in de app (druk op **F1**).
 **Inzicht**
 
 - [Statistieken en verbruik](Statistieken-en-verbruik-(NL))
+- [Repo-overzicht](Repo-overzicht-(NL))
 - [Projectkaart](Projectkaart-(NL))
 - [Teamgeheugen](Teamgeheugen-(NL))
 

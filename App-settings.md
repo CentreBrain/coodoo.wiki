@@ -4,7 +4,7 @@ The settings for Coodoo itself, for all projects, are under the gear icon at the
 
 ### Appearance
 
-- **Language**: Nederlands or English. By default, your computer's language.
+- **Language**: Nederlands or English. English by default; you can also switch it at the bottom right of the license screen.
 - **Light or dark**: **Light**, **Dark** (default) or **System** (follows your computer).
 
 ### Windows
@@ -46,7 +46,7 @@ The fixed safety rules and the list of **Blocked actions**. See [Failsafes](Fail
 
 ## License
 
-Your subscription and when it expires. **Check now** checks the license again; **Sign out on this device** signs this computer out.
+Your subscription and when it expires. **Check now** checks the license again; **Sign out on this device** signs this computer out. From a month before it ends, **Renew** appears too: it buys the next year.
 
 If your license expires, all autopilots pause and the app stays behind the license screen until you enter a valid key.
 

@@ -14,7 +14,7 @@ Coodoo doet het werk met twee AI-programma's en GitHub. Hieronder staat wat er o
 
 ## Stap 1: de licentie
 
-Bij de eerste start vraagt Coodoo om je **Licentiesleutel**. Plak hem in het veld en klik op **Activeren**. Zonder geldige licentie staat de app wazig achter het licentiescherm. Je licentie zie je later terug bij **Instellingen → Licentie**.
+Bij de eerste start vraagt Coodoo om je **Licentiesleutel**. Plak hem in het veld en klik op **Activeren**. Heb je nog geen sleutel, klik dan op **Licentie kopen**: een licentie kost €19,99 per jaar (excl. btw) en je betaalt in je browser. Zonder geldige licentie staat de app wazig achter het licentiescherm. Je licentie zie je later terug bij **Instellingen → Licentie**.
 
 ## Stap 2: Claude Code en Codex
 

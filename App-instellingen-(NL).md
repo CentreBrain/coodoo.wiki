@@ -4,7 +4,7 @@ De instellingen voor Coodoo zelf, voor alle projecten, vind je onder het tandwie
 
 ### Weergave
 
-- **Taal**: Nederlands of English. Standaard de taal van je computer.
+- **Taal**: Nederlands of English. Standaard Engels; je kunt hem ook rechtsonder op het licentiescherm wisselen.
 - **Licht of donker**: **Licht**, **Donker** (standaard) of **Systeem** (volgt je computer).
 
 ### Vensters
@@ -46,7 +46,7 @@ De vaste veiligheidsregels en de lijst **Tegengehouden acties**. Zie [Failsafes]
 
 ## Licentie
 
-Je abonnement en wanneer het verloopt. **Nu controleren** kijkt de licentie opnieuw na; **Afmelden op dit apparaat** meldt deze computer af.
+Je abonnement en wanneer het verloopt. **Nu controleren** kijkt de licentie opnieuw na; **Afmelden op dit apparaat** meldt deze computer af. Vanaf een maand voor het einde staat er ook **Verlengen**: daarmee koop je het volgende jaar.
 
 Verloopt je licentie, dan pauzeren alle autopilots en staat de app achter het licentiescherm tot je een geldige sleutel invoert.
 

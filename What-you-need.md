@@ -14,7 +14,7 @@ Coodoo does the work with two AI programs and GitHub. Below you'll find what nee
 
 ## Step 1: the license
 
-The first time you start Coodoo, it asks for your **License key**. Paste it into the field and click **Activate**. Without a valid license, the app stays blurred behind the license screen. You can find your license later under **Settings → License**.
+The first time you start Coodoo, it asks for your **License key**. Paste it into the field and click **Activate**. No key yet? Click **Buy a license**: a license costs €19.99 per year (excl. VAT) and you pay in your browser. Without a valid license, the app stays blurred behind the license screen. You can find your license later under **Settings → License**.
 
 ## Step 2: Claude Code and Codex
 

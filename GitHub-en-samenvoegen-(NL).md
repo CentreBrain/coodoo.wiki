@@ -94,6 +94,42 @@ Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nod
 
 De flow staat ook in `.coodoo/flow.json`. Dat bestand gaat met de volgende commit op de eerste branch naar GitHub, zodat je andere computers dezelfde flow krijgen.
 
+## Website
+
+Op het tabblad **Website** zet je je project gratis online als website op **GitHub Pages**. De website komt altijd van de laatste branch van je [flow](GitHub-en-samenvoegen-(NL)#flow), je live versie.
+
+### Kan mijn project een website worden?
+
+Coodoo kijkt naar je project en zegt het in gewone taal. GitHub Pages toont alleen vaste bestanden: HTML, CSS, JavaScript en afbeeldingen. Er draait geen server en geen database.
+
+| Kan wel | Kan niet |
+|---|---|
+| Losse HTML-bestanden (in de hoofdmap of in `docs/`) | Laravel en andere PHP-projecten |
+| Jekyll | Express en andere Node-servers |
+| Vite, Astro, SvelteKit met de statische adapter | Next.js met server-onderdelen |
+| Next.js met `output: 'export'` | Alles met een database |
+
+Kan het niet, dan staat erbij waarom, en met **Vraag het de agent** vraag je wat ervoor nodig zou zijn.
+
+### Website aanzetten
+
+Klik op **Website aanzetten**. Coodoo zet GitHub Pages aan voor je repository.
+
+- **Losse bestanden en Jekyll:** GitHub zet de bestanden van je live branch meteen online.
+- **Een project met een bouwstap** (zoals Vite): Coodoo zet een bouwbestand op de eerste branch van je flow (`.github/workflows/coodoo-pages.yml`). Zet het daarna door naar je live branch met **Doorzetten**; dan bouwt GitHub de site en komt hij online. Heb je geen flow, dan gebeurt dat meteen.
+
+Het bouwbestand controleert de gebouwde bestanden op sleutels. Vindt het iets dat op een sleutel lijkt, dan publiceert GitHub de site niet.
+
+> **Let op:** alles op de website is openbaar, ook als je repository privé is. Een website van een privé-repository kan alleen met GitHub Pro, Team of Enterprise.
+
+### Bijwerken
+
+Komt er iets nieuws op je live branch, dan wordt de website vanzelf bijgewerkt. Met **Website bijwerken** laat je hem opnieuw bouwen zonder dat er iets veranderd is. Je ziet het adres van de site, of hij **Online** is of **Wordt gebouwd**, en wanneer hij voor het laatst bijgewerkt is.
+
+Mislukt het bouwen, dan zie je welke stap misging. Met **Laat de agent dit oplossen** krijgt de agent in de chat de foutmelding en het einde van het log.
+
+Pages uitzetten of een eigen domein instellen doe je op GitHub zelf, bij **Settings → Pages**. Coodoo doet dat nooit.
+
 ## Instellingen
 
 ### GitHub

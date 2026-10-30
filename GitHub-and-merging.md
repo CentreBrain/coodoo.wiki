@@ -94,6 +94,42 @@ For this your token needs the **Administration (read and write)** permission; a 
 
 The flow is also in `.coodoo/flow.json`. That file goes to GitHub with the next commit on the first branch, so your other computers get the same flow.
 
+## Website
+
+On the **Website** tab you put your project online for free as a website on **GitHub Pages**. The website always comes from the last branch of your [flow](GitHub-and-merging#flow), your live version.
+
+### Can my project be a website?
+
+Coodoo looks at your project and tells you in plain words. GitHub Pages only serves fixed files: HTML, CSS, JavaScript and images. No server and no database run there.
+
+| Can | Can't |
+|---|---|
+| Plain HTML files (in the root or in `docs/`) | Laravel and other PHP projects |
+| Jekyll | Express and other Node servers |
+| Vite, Astro, SvelteKit with the static adapter | Next.js with server parts |
+| Next.js with `output: 'export'` | Anything with a database |
+
+If it can't, Coodoo says why, and **Ask the agent** asks what it would take.
+
+### Turn on the website
+
+Click **Turn on website**. Coodoo turns on GitHub Pages for your repository.
+
+- **Plain files and Jekyll:** GitHub puts the files of your live branch online right away.
+- **A project with a build step** (such as Vite): Coodoo puts a build file on the first branch of your flow (`.github/workflows/coodoo-pages.yml`). Then promote it to your live branch with **Promote**; GitHub builds the site and it goes online. Without a flow, that happens right away.
+
+The build file checks the built files for keys. If it finds something that looks like a key, GitHub doesn't publish the site.
+
+> **Note:** everything on the website is public, even when your repository is private. A website from a private repository needs GitHub Pro, Team or Enterprise.
+
+### Updating
+
+When something new lands on your live branch, the website updates by itself. **Update website** has it built again without any change. You see the site's address, whether it is **Online** or **Building**, and when it was last updated.
+
+If building fails, you see which step went wrong. **Let the agent fix this** gives the agent the error and the end of the log in the chat.
+
+Turning Pages off or setting a custom domain is done on GitHub itself, under **Settings → Pages**. Coodoo never does that.
+
 ## Settings
 
 ### GitHub

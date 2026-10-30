@@ -46,6 +46,8 @@ Het token wordt bewaard in de sleutelhanger van je besturingssysteem, niet in ee
 
 > **Over Administration:** het token krijgt ook **Administration (lezen en schrijven)**. Coodoo gebruikt dat alleen om de regels van je [flow](GitHub-en-samenvoegen-(NL)) op GitHub te zetten; de [failsafes](Failsafes-(NL)) laten niets anders toe. Het token zelf kan daarmee wel een repository verwijderen, dus deel het nooit. Coodoo bewaart het versleuteld en de agents kunnen er niet bij. Gebruik je geen flow, dan mag je deze permissie weglaten.
 
+> **Over Pages:** met **Pages (lezen en schrijven)** zet Coodoo je project als [website](GitHub-en-samenvoegen-(NL)#website) op GitHub Pages en werkt het hem bij. Gebruik je dat niet, dan mag je deze permissie weglaten.
+
 ## Controleren of alles werkt
 
 Open een project en ga naar de **GitHub**-pagina, tab **Instellingen**. Bij **Rechten op GitHub** klik je op **Controleren**. Coodoo test of het je repository kan lezen, kan pushen, pull requests en issues kan gebruiken en Dependabot kan lezen. Zie je overal een vinkje, dan ben je klaar.

@@ -46,6 +46,8 @@ The token is stored in your operating system's keychain, not in a file. The agen
 
 > **About Administration:** the token also gets **Administration (read and write)**. Coodoo only uses it to put your [flow](GitHub-and-merging)'s rules on GitHub; the [failsafes](Failsafes) allow nothing else. The token itself could delete a repository with it, so never share it. Coodoo keeps it encrypted and the agents can't reach it. If you don't use a flow, you can leave this permission out.
 
+> **About Pages:** with **Pages (read and write)** Coodoo puts your project online as a [website](GitHub-and-merging#website) on GitHub Pages and updates it. If you don't use that, you can leave this permission out.
+
 ## Checking that everything works
 
 Open a project and go to the **GitHub** page, **Settings** tab. Under **Access on GitHub**, click **Check**. Coodoo tests whether it can read your repository, push, use pull requests and issues, and read Dependabot. If you see a checkmark everywhere, you're all set.

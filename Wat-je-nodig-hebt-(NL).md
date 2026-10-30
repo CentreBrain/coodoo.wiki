@@ -18,9 +18,9 @@ Bij de eerste start vraagt Coodoo om je **Licentiesleutel**. Plak hem in het vel
 
 ## Stap 2: Claude Code en Codex
 
-Coodoo zoekt de programma's zelf op de gebruikelijke plekken. Op het welkomstscherm zie je meteen of ze gevonden zijn.
+Coodoo zoekt de programma's zelf op de gebruikelijke plekken. Op het dashboard zie je meteen of ze gevonden zijn.
 
-- Niet gevonden? Klik op het welkomstscherm op **Installeren**, of bij **Instellingen → Agents** op **Claude Code installeren** of **Codex installeren**. Coodoo gebruikt de officiële installer van Anthropic of OpenAI. Je hebt geen beheerderswachtwoord nodig en hoeft geen terminal te openen. Daarna zoekt Coodoo de agent vanzelf opnieuw.
+- Niet gevonden? Klik op het dashboard op **Installeren**, of bij **Instellingen → Agents** op **Claude Code installeren** of **Codex installeren**. Coodoo gebruikt de officiële installer van Anthropic of OpenAI. Je hebt geen beheerderswachtwoord nodig en hoeft geen terminal te openen. Daarna zoekt Coodoo de agent vanzelf opnieuw.
 - Liever zelf? Onder de knop staat de opdracht die je in een terminal kunt plakken. Klik daarna op **Opnieuw zoeken**.
 - Staat het programma op een ongewone plek, vul dan bij **Instellingen → Agents → Geavanceerd** het **Pad naar CLI** in.
 
@@ -44,9 +44,19 @@ Coodoo werkt met een **fine-grained token** van GitHub: een sleutel die alleen m
 
 Het token wordt bewaard in de sleutelhanger van je besturingssysteem, niet in een bestand. De agents kunnen er nooit bij. Verloopt het token binnenkort, dan krijg je twee weken van tevoren een melding; je vervangt het met **Token vervangen**.
 
-> **Over Administration:** het token krijgt ook **Administration (lezen en schrijven)**. Coodoo gebruikt dat alleen om de regels van je [flow](GitHub-en-samenvoegen-(NL)) op GitHub te zetten en om [Dependabot aan te zetten](Repo-overzicht-(NL)); de [failsafes](Failsafes-(NL)) laten niets anders toe. Het token zelf kan daarmee wel een repository verwijderen, dus deel het nooit. Coodoo bewaart het versleuteld en de agents kunnen er niet bij. Gebruik je geen flow en zet je Dependabot zelf aan op GitHub, dan mag je deze permissie weglaten.
+> **Over Administration:** het token krijgt ook **Administration (lezen en schrijven)**. Coodoo gebruikt dat alleen om de regels van je [flow](GitHub-en-samenvoegen-(NL)) op GitHub te zetten en om [Dependabot aan te zetten](Dashboard-(NL)); de [failsafes](Failsafes-(NL)) laten niets anders toe. Het token zelf kan daarmee wel een repository verwijderen, dus deel het nooit. Coodoo bewaart het versleuteld en de agents kunnen er niet bij. Gebruik je geen flow en zet je Dependabot zelf aan op GitHub, dan mag je deze permissie weglaten.
 
 > **Over Pages:** met **Pages (lezen en schrijven)** zet Coodoo je project als [website](GitHub-en-samenvoegen-(NL)#website) op GitHub Pages en werkt het hem bij. Gebruik je dat niet, dan mag je deze permissie weglaten.
+
+### Organisaties
+
+Een fine-grained token geldt voor één eigenaar: je eigen account óf één organisatie. Werk je ook aan repositories van een organisatie (zoals een bedrijf), geef die organisatie dan een eigen token:
+
+1. Ga naar **Accounts**. Klik onder GitHub, bij **Organisaties**, op **Organisatie toevoegen**.
+2. Vul de naam van de organisatie in en klik op **Token aanmaken**. GitHub opent met de organisatie als *Resource owner* en de rechten al ingevuld. Kies **All repositories**.
+3. Plak het token en klik op **Opslaan**. Coodoo controleert of het token bij de repositories van die organisatie kan.
+
+Daarna kiest Coodoo per repository zelf het juiste token: voor klonen, pushen, pull requests, het dashboard en releases. Ook deze tokens staan versleuteld op je computer en verschijnen nergens in logs.
 
 ## Controleren of alles werkt
 

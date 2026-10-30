@@ -2,7 +2,7 @@ In dit hoofdstuk open je een project, geef je Coodoo een eerste doel en laat je 
 
 ## 1. Een project openen
 
-Klik op het welkomstscherm (of in het projectmenu linksboven) op **Project openen van GitHub**. Je hebt twee keuzes:
+Klik op het [dashboard](Dashboard-(NL)) op **Project toevoegen** (of in het projectmenu linksboven op **Project openen van GitHub**). Staat de repository al in de lijst op het dashboard, dan kan het ook met **Clonen en openen**. Je hebt twee keuzes:
 
 - **Bestaande repository**: zoek je repository bij **Zoek repository…** en klik op **Klonen en openen** (of dubbelklik).
 - **Nieuwe repository**: vul een **Naam** en eventueel een **Omschrijving** in. **Privé repository** staat standaard aan. Klik op **Aanmaken en openen**.

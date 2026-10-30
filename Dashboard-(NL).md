@@ -1,4 +1,14 @@
-Het **Repo-overzicht** laat in één scherm al je repositories op GitHub zien, met voor elk een gezondheidsscore. Je ziet meteen welke aandacht nodig hebben. Je opent het met het hartje in de linkerbalk, of zonder geopend project met **Repo-overzicht** op het welkomstscherm.
+Coodoo opent altijd op het **Dashboard**. Daar zie je in één scherm al je repositories op GitHub, met voor elk een gezondheidsscore. Je ziet meteen welke aandacht nodig hebben, en van hieruit open je een project. Links staat of Claude Code, Codex, git en GitHub klaar zijn.
+
+## Een project openen en sluiten
+
+- Repositories die al op deze computer staan, staan bovenaan met **Op deze computer**. Klik op **Openen**.
+- Staat een repository nog niet op deze computer, klik dan op **Clonen en openen**. Coodoo clonet hem naar deze computer en opent hem.
+- **Project toevoegen** (rechtsboven) maakt een nieuwe repository aan, of kiest er een uit de lijst van GitHub.
+- Klaar met een project? Klik linksboven op het dashboard-icoon, of kies in het projectmenu **Project sluiten**. Je komt weer op het dashboard. Draait de autopilot nog, dan werkt die gewoon door.
+- Het prullenbakje haalt een project weg uit Coodoo. Op GitHub blijft alles staan.
+
+Projecten op deze computer die je token niet kan lezen (bijvoorbeeld van een organisatie), staan erbij zonder score. Geef die organisatie een eigen token bij **Accounts → GitHub → Organisaties**; zie [Installatie](Wat-je-nodig-hebt-(NL)). Daarna verschijnen al haar repositories met score.
 
 Coodoo laat alle repositories zien waar je GitHub-token bij kan. Gearchiveerde repositories staan er niet bij.
 

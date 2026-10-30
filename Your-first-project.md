@@ -2,7 +2,7 @@ In this chapter you open a project, give Coodoo its first goal and let the autop
 
 ## 1. Opening a project
 
-On the welcome screen (or in the project menu in the top left), click **Open project from GitHub**. You have two choices:
+On the [dashboard](Dashboard), click **Add project** (or **Open project from GitHub** in the project menu in the top left). If the repository is already in the list on the dashboard, **Clone and open** works too. You have two choices:
 
 - **Existing repository**: find your repository with **Search repository…** and click **Clone and open** (or double-click it).
 - **New repository**: fill in a **Name** and, if you like, a **Description**. **Private repository** is on by default. Click **Create and open**.

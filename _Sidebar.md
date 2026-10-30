@@ -41,7 +41,7 @@
 **Insight**
 
 - [Statistics and usage](Statistics-and-usage)
-- [Repo overview](Repo-overview)
+- [Dashboard](Dashboard)
 - [Project map](Project-map)
 - [Team memory](Team-memory)
 
@@ -96,7 +96,7 @@
 **Inzicht**
 
 - [Statistieken en verbruik](Statistieken-en-verbruik-(NL))
-- [Repo-overzicht](Repo-overzicht-(NL))
+- [Dashboard](Dashboard-(NL))
 - [Projectkaart](Projectkaart-(NL))
 - [Teamgeheugen](Teamgeheugen-(NL))
 

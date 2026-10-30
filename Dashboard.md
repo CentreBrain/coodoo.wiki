@@ -1,4 +1,14 @@
-The **Repo overview** shows all your repositories on GitHub on one screen, each with a health score. You see right away which ones need attention. Open it with the heart in the left stripe, or, without an open project, with **Repo overview** on the welcome screen.
+Coodoo always opens on the **Dashboard**. It shows all your repositories on GitHub on one screen, each with a health score. You see right away which ones need attention, and from here you open a project. On the left you see whether Claude Code, Codex, git and GitHub are ready.
+
+## Opening and closing a project
+
+- Repositories that are already on this computer are at the top, marked **On this computer**. Click **Open**.
+- If a repository isn't on this computer yet, click **Clone and open**. Coodoo clones it to this computer and opens it.
+- **Add project** (top right) creates a new repository, or picks one from your list on GitHub.
+- Done with a project? Click the dashboard icon in the top left, or choose **Close project** in the project menu. You're back on the dashboard. If the autopilot is still running, it just keeps working.
+- The bin removes a project from Coodoo. Everything stays on GitHub.
+
+Projects on this computer that your token can't read (for example from an organization) are shown without a score. Give that organization its own token under **Accounts → GitHub → Organizations**; see [Installation](What-you-need). Then all its repositories appear with a score.
 
 Coodoo shows every repository your GitHub token can reach. Archived repositories are left out.
 

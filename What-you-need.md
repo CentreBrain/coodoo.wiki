@@ -18,9 +18,9 @@ The first time you start Coodoo, it asks for your **License key**. Paste it into
 
 ## Step 2: Claude Code and Codex
 
-Coodoo looks for the programs in the usual places by itself. The welcome screen shows right away whether they were found.
+Coodoo looks for the programs in the usual places by itself. The dashboard shows right away whether they were found.
 
-- Not found? Click **Install** on the welcome screen, or **Install Claude Code** or **Install Codex** under **Settings → Agents**. Coodoo uses the official installer from Anthropic or OpenAI. You don't need an administrator password or a terminal. Afterwards Coodoo looks for the agent again by itself.
+- Not found? Click **Install** on the dashboard, or **Install Claude Code** or **Install Codex** under **Settings → Agents**. Coodoo uses the official installer from Anthropic or OpenAI. You don't need an administrator password or a terminal. Afterwards Coodoo looks for the agent again by itself.
 - Prefer to do it yourself? The command to paste into a terminal is shown under the button. Then click **Search again**.
 - If the program is in an unusual place, fill in the **Path to CLI** under **Settings → Agents → Advanced**.
 
@@ -44,9 +44,19 @@ Coodoo works with a **fine-grained token** from GitHub: a key that can only do w
 
 The token is stored in your operating system's keychain, not in a file. The agents can never get to it. If the token is about to expire, you get a notice two weeks in advance; you replace it with **Replace token**.
 
-> **About Administration:** the token also gets **Administration (read and write)**. Coodoo only uses it to put your [flow](GitHub-and-merging)'s rules on GitHub and to [switch Dependabot on](Repo-overview); the [failsafes](Failsafes) allow nothing else. The token itself could delete a repository with it, so never share it. Coodoo keeps it encrypted and the agents can't reach it. If you don't use a flow and switch Dependabot on yourself on GitHub, you can leave this permission out.
+> **About Administration:** the token also gets **Administration (read and write)**. Coodoo only uses it to put your [flow](GitHub-and-merging)'s rules on GitHub and to [switch Dependabot on](Dashboard); the [failsafes](Failsafes) allow nothing else. The token itself could delete a repository with it, so never share it. Coodoo keeps it encrypted and the agents can't reach it. If you don't use a flow and switch Dependabot on yourself on GitHub, you can leave this permission out.
 
 > **About Pages:** with **Pages (read and write)** Coodoo puts your project online as a [website](GitHub-and-merging#website) on GitHub Pages and updates it. If you don't use that, you can leave this permission out.
+
+### Organizations
+
+A fine-grained token covers one owner: your own account or one organization. If you also work on repositories of an organization (such as a company), give that organization its own token:
+
+1. Go to **Accounts**. Under GitHub, at **Organizations**, click **Add organization**.
+2. Fill in the organization's name and click **Create token**. GitHub opens with the organization as *Resource owner* and the permissions filled in. Choose **All repositories**.
+3. Paste the token and click **Save**. Coodoo checks that the token reaches that organization's repositories.
+
+From then on Coodoo picks the right token per repository by itself: for cloning, pushing, pull requests, the dashboard and releases. These tokens are also stored encrypted on your computer and never show up in logs.
 
 ## Checking that everything works
 

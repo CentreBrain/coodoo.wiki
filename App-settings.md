@@ -72,8 +72,9 @@ Click the version number at the bottom for **About Coodoo and updates**.
 
 Coodoo checks for a new version shortly after starting, then every half hour, and when you come back to the window after a while. To check right away, open **About Coodoo and updates**.
 
-- **Windows**: the update downloads in the background. Click **Restart and update**; a running autopilot is paused first, so no work gets lost. After the restart, continue with **Resume**.
-- **macOS**: click **Download** and install the new version from the release page.
+The update downloads in the background, on Windows and on macOS. Click **Restart and update**; a running autopilot is paused first, so no work gets lost. After the restart, continue with **Resume**.
+
+Coodoo for macOS is signed and checked by Apple (notarized), so macOS opens it without a warning. Had a version from before 1.26.0? Install the new version yourself once from the release page; after that, updating happens by itself. If updating on the Mac fails once, you see **Download** again.
 
 ### Claude Code and Codex
 

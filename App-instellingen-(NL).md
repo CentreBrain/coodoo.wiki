@@ -72,8 +72,9 @@ Klik onderin op het versienummer voor **Over Coodoo en updates**.
 
 Coodoo kijkt kort na het starten, daarna elk half uur, en als je na een tijdje terugkomt in het venster of er een nieuwe versie is. Meteen kijken kan via **Over Coodoo en updates**.
 
-- **Windows**: de update wordt op de achtergrond gedownload. Klik op **Herstarten en bijwerken**; een lopende autopilot wordt eerst gepauzeerd, zodat er geen werk verloren gaat. Na de herstart ga je verder met **Hervatten**.
-- **macOS**: klik op **Downloaden** en installeer de nieuwe versie vanaf de releasepagina.
+De update wordt op de achtergrond gedownload, op Windows en op macOS. Klik op **Herstarten en bijwerken**; een lopende autopilot wordt eerst gepauzeerd, zodat er geen werk verloren gaat. Na de herstart ga je verder met **Hervatten**.
+
+Coodoo voor macOS is ondertekend en door Apple gecontroleerd (genotariseerd), dus macOS opent hem zonder waarschuwing. Had je een versie van vóór 1.26.0? Installeer de nieuwe versie dan één keer zelf vanaf de releasepagina; daarna gaat bijwerken vanzelf. Lukt het bijwerken op de Mac een keer niet, dan zie je weer **Downloaden**.
 
 ### Claude Code en Codex
 

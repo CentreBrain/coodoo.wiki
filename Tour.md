@@ -26,6 +26,7 @@ On the left, the right and the bottom left are buttons that open a window. Some 
 | **Goals** | panel | The queue and the history (you make new goals in the chat); see [Goals](Goals) |
 | **GitHub** | page | History, merging, branches and settings; see [GitHub](GitHub-and-merging) |
 | **Release** | page | Releasing a version; see [Release](Release) |
+| **Changelog** | page | What is new for your users per version, per language; see [Changelog](Changelog) |
 | **Project map** | page | A map of your code and the team's lessons; see [Project map](Project-map) |
 | **Statistics** | page | Time, tokens and costs; see [Statistics](Statistics-and-usage) |
 | **Documentation** | page | This guide |

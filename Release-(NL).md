@@ -8,6 +8,16 @@ Coodoo houdt versienummers bij volgens **semantic versioning**: `1.4.2` betekent
 - De nummers staan in `.coodoo/versions.json`, het enige teamgeheugenbestand dat wel in git staat.
 - Op het dashboard zie je ze bij **Onderdelen**.
 
+## Changelog voor gebruikers
+
+`CHANGELOG.md` is technisch. Daarnaast schrijft Coodoo bij elke nieuwe versie een changelog voor de mensen die je app gebruiken: alleen wat zij merken, in gewone taal, gegroepeerd onder Nieuw, Opgelost en Verbeterd.
+
+- Kies de talen bij **Autopilot-instellingen → Changelog voor gebruikers**. Standaard is dat Nederlands. Een taal die je later toevoegt, krijgt een item vanaf de volgende versie; oudere versies vul je aan op de pagina [Changelog](Changelog-(NL)).
+- Per taal staat de changelog in `changelog/nl.md`, `changelog/en.md` enzovoort, met de nieuwste versie bovenaan. De bestanden gaan mee in de versie-commit.
+- Merken gebruikers niets van een versie, bijvoorbeeld bij alleen onderhoud, dan staat er één neutrale zin.
+- Lukt het schrijven niet, dan gaat de versie gewoon door. Coodoo onthoudt in `.coodoo/versions.json` welk item nog ontbreekt.
+- Bij een release op GitHub wordt deze changelog de releasetekst: in de taal van Coodoo als je project die heeft, anders in de eerste gekozen taal.
+
 ## Eenmalig instellen
 
 De eerste keer klik je op **Eerst eenmalig instellen**. Je beantwoordt een paar vragen:

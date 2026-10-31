@@ -26,6 +26,7 @@ Links, rechts en linksonder staan knoppen die een venster openen. Sommige openen
 | **Doelen** | paneel | De wachtrij en de geschiedenis (nieuwe doelen maak je in de chat); zie [Doelen](Doelen-(NL)) |
 | **GitHub** | pagina | Geschiedenis, samenvoegen, branches en instellingen; zie [GitHub](GitHub-en-samenvoegen-(NL)) |
 | **Release** | pagina | Een versie uitbrengen; zie [Release](Release-(NL)) |
+| **Changelog** | pagina | Wat er per versie nieuw is voor je gebruikers, per taal; zie [Changelog](Changelog-(NL)) |
 | **Projectkaart** | pagina | Een kaart van je code en de lessen van het team; zie [Projectkaart](Projectkaart-(NL)) |
 | **Statistieken** | pagina | Tijd, tokens en kosten; zie [Statistieken](Statistieken-en-verbruik-(NL)) |
 | **Documentatie** | pagina | Deze uitleg |

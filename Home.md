@@ -33,6 +33,7 @@ Welcome to the Coodoo manual: the same help that is built into the app (press **
 
 - [GitHub and merging](GitHub-and-merging)
 - [Release](Release)
+- [Changelog](Changelog)
 
 **Tools for the agents**
 
@@ -90,6 +91,7 @@ De handleiding van Coodoo, dezelfde als in de app (druk op **F1**).
 
 - [GitHub en samenvoegen](GitHub-en-samenvoegen-(NL))
 - [Release](Release-(NL))
+- [Changelog](Changelog-(NL))
 
 **Gereedschap voor de agents**
 

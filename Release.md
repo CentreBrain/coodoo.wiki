@@ -8,6 +8,16 @@ Coodoo keeps track of version numbers using **semantic versioning**: `1.4.2` mea
 - The numbers are in `.coodoo/versions.json`, the only team memory file that does go into git.
 - On the dashboard you see them under **Components**.
 
+## Changelog for users
+
+`CHANGELOG.md` is technical. Next to it, Coodoo writes a changelog for the people who use your app with every new version: only what they notice, in plain language, grouped under New, Fixed and Improved.
+
+- Pick the languages under **Autopilot settings → Changelog for users**. Dutch is the default. A language you add later gets an entry from the next version on; older versions can be filled in on the [Changelog](Changelog) page.
+- Each language has its own file: `changelog/nl.md`, `changelog/en.md` and so on, newest version first. The files go into the version commit.
+- When users notice nothing in a version, for example with maintenance only, the entry has one neutral line.
+- When writing fails, the version still goes ahead. Coodoo records the missing entry in `.coodoo/versions.json`.
+- A release on GitHub uses this changelog as its release text: in Coodoo's language when your project has it, otherwise in the first language you picked.
+
 ## One-time setup
 
 The first time, click **First, a one-time setup**. You answer a few questions:

@@ -29,6 +29,7 @@
 
 - [GitHub and merging](GitHub-and-merging)
 - [Release](Release)
+- [Changelog](Changelog)
 
 **Tools for the agents**
 
@@ -84,6 +85,7 @@
 
 - [GitHub en samenvoegen](GitHub-en-samenvoegen-(NL))
 - [Release](Release-(NL))
+- [Changelog](Changelog-(NL))
 
 **Gereedschap voor de agents**
 

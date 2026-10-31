@@ -81,6 +81,7 @@ GitHub uses **Dependabot** to track whether the packages in your project have kn
 - The **Security** card on the dashboard shows the open alerts, with the version that fixes the vulnerability (**Fixed in …**) or **No patch available yet**.
 - If critical or high alerts are open, a red **Fix first** bar appears at the top with a **Fix now** button.
 - With **Security first** on (the default), Coodoo itself puts a goal to fix them at the front of the queue.
+- Below the alerts is **Fix … alerts**. It takes on all open alerts at once, medium and low ones included. Coodoo puts one goal with priority in the queue, with the critical alerts first. The autopilot updates the packages and checks that build and tests pass.
 - If Dependabot is off for your repository, you'll see **Turn on at GitHub**.
 
 ## See also

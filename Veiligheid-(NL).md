@@ -81,6 +81,7 @@ GitHub houdt met **Dependabot** bij of de pakketten in je project bekende lekken
 - De kaart **Beveiliging** op het dashboard toont de open meldingen, met de versie waarin het lek is opgelost (**Opgelost in …**) of **Nog geen patch beschikbaar**.
 - Staan er kritieke of hoge meldingen open, dan verschijnt bovenaan een rode balk **Eerst oplossen** met de knop **Nu oplossen**.
 - Met **Beveiliging eerst** aan (standaard) zet Coodoo zelf een doel om ze op te lossen vooraan in de wachtrij.
+- Onder de meldingen staat **… meldingen oplossen**. Daarmee pak je alle open meldingen in één keer aan, ook die van gemiddeld en laag niveau. Coodoo zet één doel met voorrang in de wachtrij, met de kritieke meldingen eerst. De autopilot werkt de packages bij en controleert dat build en tests slagen.
 - Staat Dependabot uit voor je repository, dan zie je **Aanzetten op GitHub**.
 
 ## Zie ook

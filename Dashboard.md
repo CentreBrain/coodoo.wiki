@@ -40,6 +40,12 @@ Click **Switch on Dependabot** at the repository, or **Switch on Dependabot for 
 
 For this your token needs the **Administration (read and write)** permission; a new token from Coodoo already has it. Coodoo never switches Dependabot off again; that can only be done on GitHub itself.
 
+## Fixing alerts
+
+Click a repository with open alerts and choose **Fix … alerts**. Coodoo puts one goal with priority in that project's queue and opens it. The autopilot updates the packages and checks that build and tests pass. If the repository isn't on this computer yet, the button says **Clone and fix**: Coodoo clones it first.
+
+At **Automatic security updates** you switch on GitHub's own security updates. GitHub then opens a pull request itself for every alert that has a newer version, even when Coodoo isn't running. This only works when the Dependabot alerts are on, and your token needs the **Administration** permission for it.
+
 ## More
 
 - **Alerts** opens the repository's security alerts on GitHub.

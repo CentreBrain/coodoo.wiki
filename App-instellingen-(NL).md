@@ -25,7 +25,7 @@ Coodoo bewaart je instellingen in je eigen **privé**-repository `coodoo-setting
 
 Wat bij één computer hoort, blijft daar: de projectmap, de paden naar Claude Code en Codex, poorten en je eigen diensten. De flow staat in het project zelf. Pas je op twee computers verschillende instellingen aan, dan wint per instelling de nieuwste.
 
-`coodoo-settings` moet privé blijven. Coodoo controleert dat bij elke synchronisatie. Is hij openbaar gemaakt, dan maakt Coodoo hem meteen weer privé en stuurt hij niets tot dat gelukt is. Je ziet dan een melding bij deze instelling. Met **Nu synchroniseren** haal je meteen de nieuwste instellingen op.
+`coodoo-settings` moet privé blijven. Coodoo controleert dat bij elke synchronisatie. Is hij openbaar gemaakt, dan maakt Coodoo hem meteen weer privé en stuurt hij niets tot dat gelukt is. Je ziet dan een melding bij deze instelling. Met **Nu synchroniseren**, of overal in Coodoo met **⌘⇧S** (Windows: **Ctrl+Shift+S**), haal je meteen de nieuwste instellingen op.
 
 Je token heeft hiervoor toegang tot **alle repositories** nodig, zodat het ook voor `coodoo-settings` geldt.
 

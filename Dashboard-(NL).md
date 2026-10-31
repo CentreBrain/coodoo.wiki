@@ -40,6 +40,12 @@ Klik op **Dependabot aanzetten** bij de repository, of bovenaan op **Dependabot 
 
 Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nodig; een nieuw token van Coodoo heeft die al. Dependabot weer uitzetten doet Coodoo nooit; dat kan alleen op GitHub zelf.
 
+## Meldingen oplossen
+
+Klik op een repository met open meldingen en kies **… meldingen oplossen**. Coodoo zet één doel met voorrang in de wachtrij van dat project en opent het. De autopilot werkt de packages bij en controleert dat build en tests slagen. Staat de repository nog niet op deze computer, dan heet de knop **Clonen en oplossen**: Coodoo clonet hem dan eerst.
+
+Bij **Automatische beveiligingsupdates** zet je GitHubs eigen beveiligingsupdates aan. GitHub maakt dan zelf een pull request voor elke melding waarvoor een nieuwere versie bestaat, ook als Coodoo niet draait. Dat werkt alleen als de Dependabot-meldingen aan staan, en je token heeft er de permissie **Administration** voor nodig.
+
 ## Verder
 
 - **Meldingen** opent de beveiligingsmeldingen van die repository op GitHub.

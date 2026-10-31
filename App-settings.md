@@ -25,7 +25,7 @@ Coodoo keeps your settings in your own **private** repository `coodoo-settings` 
 
 What belongs to one computer stays there: the project folder, the paths to Claude Code and Codex, ports and your own services. The flow is kept in the project itself. If you change different settings on two computers, the newest one wins per setting.
 
-`coodoo-settings` must stay private. Coodoo checks that on every sync. If it was made public, Coodoo makes it private again right away and sends nothing until that worked. You then see a notice at this setting. **Sync now** gets the newest settings straight away.
+`coodoo-settings` must stay private. Coodoo checks that on every sync. If it was made public, Coodoo makes it private again right away and sends nothing until that worked. You then see a notice at this setting. **Sync now**, or **⌘⇧S** (Windows: **Ctrl+Shift+S**) anywhere in Coodoo, gets the newest settings straight away.
 
 For this your token needs access to **all repositories**, so it also covers `coodoo-settings`.
 

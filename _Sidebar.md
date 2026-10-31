@@ -27,7 +27,7 @@
 
 **Code and versions**
 
-- [GitHub and merging](GitHub-and-merging)
+- [GitHub: pull, merge and flow](GitHub-pull,-merge-and-flow)
 - [Release](Release)
 - [Changelog](Changelog)
 
@@ -83,7 +83,7 @@
 
 **Code en versies**
 
-- [GitHub en samenvoegen](GitHub-en-samenvoegen-(NL))
+- [GitHub: pull, merge en flow](GitHub-pull,-merge-en-flow-(NL))
 - [Release](Release-(NL))
 - [Changelog](Changelog-(NL))
 

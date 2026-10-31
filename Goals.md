@@ -74,7 +74,7 @@ Click it for the report: what the app does that needs extra care, the risks that
 
 Say goal A (*Login page*) is done but not merged yet, and you add goal B (*Profile page*). Goal B needs A's work. Coodoo takes care of that: B starts from the finished goals that aren't in your main branch yet. In the log you see *Builds on …*.
 
-What this means when merging: if you merge B, A comes along automatically. See [Merging](GitHub-and-merging#merging).
+What this means when merging: if you merge B, A comes along automatically. See [Merge](GitHub-pull,-merge-and-flow#merge).
 
 If an earlier goal clashes with other work, Coodoo skips it and says so in the log.
 

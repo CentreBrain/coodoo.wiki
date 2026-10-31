@@ -51,7 +51,7 @@ You don't have to stay. You get a notification when a goal is done or has failed
 
 ## 6. Merging the work
 
-Every goal is on its own branch, like `coodoo/contact-form-a1b2c3d4`. If you're happy with it, go to **GitHub → Merge** and follow the three steps. Coodoo merges it, tests the whole thing and puts it on GitHub. See [GitHub and merging](GitHub-and-merging).
+Every goal is on its own branch, like `coodoo/contact-form-a1b2c3d4`. If you're happy with it, go to **GitHub → Merge** and follow the three steps. Coodoo merges it, tests the whole thing and puts it on GitHub. See [GitHub and merging](GitHub-pull,-merge-and-flow).
 
 ## Next steps
 

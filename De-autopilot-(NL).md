@@ -73,7 +73,7 @@ Mislukt een doel toch, dan staat het bij **Geschiedenis** als **Mislukt** met de
 
 ## Branches
 
-Staat **Eigen branch per doel** aan (standaard), dan werkt elk doel op een eigen branch, zoals `coodoo/inlogpagina-a1b2c3d4`, en blijft je hoofdbranch schoon tot jij het werk [samenvoegt](GitHub-en-samenvoegen-(NL)#samenvoegen). Bouwt een nieuw doel voort op een eerder doel dat nog niet is samengevoegd, dan start het vanaf dat werk. Zie [Voortbouwen op eerder werk](Doelen-(NL)#voortbouwen-op-eerder-werk).
+Staat **Eigen branch per doel** aan (standaard), dan werkt elk doel op een eigen branch, zoals `coodoo/inlogpagina-a1b2c3d4`, en blijft je hoofdbranch schoon tot jij het werk [mergt](GitHub-pull,-merge-en-flow-(NL)#merge). Bouwt een nieuw doel voort op een eerder doel dat nog niet is samengevoegd, dan start het vanaf dat werk. Zie [Voortbouwen op eerder werk](Doelen-(NL)#voortbouwen-op-eerder-werk).
 
 ## Commits op jouw naam
 

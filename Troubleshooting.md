@@ -42,7 +42,7 @@ With big tasks, a step can take half an hour or longer. After the **Time limit p
 ## Merging won't start
 
 - Is the autopilot paused? Wait until it's done or stop it.
-- Is there an open critical security problem? Have it fixed, or deliberately check **I understand the risk and want to merge it anyway**.
+- Is there an open critical security problem? Have it fixed, or deliberately check **I understand the risk and want to merge anyway**.
 
 ## A failsafe stepped in
 

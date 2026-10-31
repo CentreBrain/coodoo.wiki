@@ -47,14 +47,14 @@ Tijdens [App starten en bekijken](App-starten-en-bekijken-(NL)) vraagt Coodoo je
 
 | Ernst | Betekenis | Gevolg |
 |---|---|---|
-| **Kritiek** | Direct misbruik mogelijk, zoals een gelekte sleutel | Moet opgelost; blokkeert samenvoegen |
+| **Kritiek** | Direct misbruik mogelijk, zoals een gelekte sleutel | Moet opgelost; blokkeert mergen |
 | **Hoog** | Ernstig lek | Moet opgelost; de review keurt niet goed |
 | **Middel** | Moet beter | Advies aan de ontwikkelaar |
 | **Laag** | Kleinigheid | Ter informatie |
 
 Een kritiek of hoog probleem wordt **nooit goedgekeurd**, ook niet als de reviewer dat zou willen. De ontwikkelaar lost het op en de review volgt opnieuw.
 
-Staat er bij het [samenvoegen](GitHub-en-samenvoegen-(NL)#samenvoegen) nog een kritiek probleem open, dan waarschuwt Coodoo. Je kunt pas verder als je bewust aanvinkt: **Ik begrijp het risico en wil het toch samenvoegen**.
+Staat er bij het [mergen](GitHub-pull,-merge-en-flow-(NL)#merge) nog een kritiek probleem open, dan waarschuwt Coodoo. Je kunt pas verder als je bewust aanvinkt: **Ik begrijp het risico en wil het toch mergen**.
 
 ## Het hele project controleren
 
@@ -83,7 +83,7 @@ GitHub houdt met **Dependabot** bij of de pakketten in je project bekende lekken
 - Met **Beveiliging eerst** aan (standaard) zet Coodoo zelf een doel om ze op te lossen vooraan in de wachtrij.
 - Onder de meldingen staat **… meldingen oplossen**. Daarmee pak je alle open meldingen in één keer aan, ook die van gemiddeld en laag niveau. Coodoo zet één doel met voorrang in de wachtrij, met de kritieke meldingen eerst. De autopilot werkt de packages bij en controleert dat build en tests slagen.
 - GitHub sluit een melding pas een tijd nadat de fix op de standaardbranch (meestal `main`) staat, soms pas na een paar uur. Coodoo kijkt daarom zelf welke versies GitHub op die branch ziet. Valt een package niet meer in het kwetsbare bereik, dan staat er **Opgelost, wacht op GitHub**. Zo'n melding telt niet meer mee en krijgt geen nieuw doel.
-- Heeft je project een [flow](GitHub-en-samenvoegen-(NL)), dan staat een fix eerst op de eerste branch, bijvoorbeeld `development`. Coodoo toont dan **Opgelost op development**, met **Naar de Flow**. Pas na **Doorzetten** naar `main` sluit GitHub de melding.
+- Heeft je project een [flow](GitHub-pull,-merge-en-flow-(NL)), dan staat een fix eerst op de eerste branch, bijvoorbeeld `development`. Coodoo toont dan **Opgelost op development**, met **Naar de Flow**. Pas na **Promote** naar `main` sluit GitHub de melding.
 - Staat Dependabot uit voor je repository, dan zie je **Aanzetten op GitHub**.
 
 ## Zie ook

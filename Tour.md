@@ -6,7 +6,7 @@ From left to right:
 
 | Part | What it does |
 |---|---|
-| **Project menu** (your repository's name) | Switch between **Recent projects**, **Open project from GitHub…**, **Show project folder**, **Get newest version…** and **Remove from Coodoo…** |
+| **Project menu** (your repository's name) | Switch between **Recent projects**, **Open project from GitHub…**, **Show project folder**, **Pull…** and **Remove from Coodoo…** |
 | **Branch** | The branch your project folder is on right now, with ↑ (not pushed yet) and ↓ (still to pull) |
 | **Start app** | Starts your app; see [Starting your app](Starting-your-app) |
 | **Usage** | How much of your Claude and Codex subscriptions you've used; see [Usage and limits](Statistics-and-usage#usage-of-your-subscriptions) |
@@ -24,7 +24,7 @@ On the left, the right and the bottom left are buttons that open a window. Some 
 |---|---|---|
 | **Project** | panel | Your project's files. Click a file to read it (read only: the agents do the writing) |
 | **Goals** | panel | The queue and the history (you make new goals in the chat); see [Goals](Goals) |
-| **GitHub** | page | History, merging, branches and settings; see [GitHub](GitHub-and-merging) |
+| **GitHub** | page | History, merging, branches and settings; see [GitHub](GitHub-pull,-merge-and-flow) |
 | **Release** | page | Releasing a version; see [Release](Release) |
 | **Changelog** | page | What is new for your users per version, per language; see [Changelog](Changelog) |
 | **Project map** | page | A map of your code and the team's lessons; see [Project map](Project-map) |

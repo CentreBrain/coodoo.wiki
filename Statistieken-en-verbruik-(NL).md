@@ -22,7 +22,7 @@ Kies bovenaan de periode: **7 dagen**, **30 dagen** (standaard) of **Alles**. Me
 - **Per rol**: ontwikkeling, research, design, review;
 - **Per doel**: klik op een doel voor de stappen;
 - **Langste stappen** en **Mislukte stappen**;
-- **Voorbereiding** (research, design, plan) en **Samenvoegen en opleveren**.
+- **Voorbereiding** (research, design, plan) en **Mergen en opleveren**.
 
 ## Hoe de kosten berekend worden
 

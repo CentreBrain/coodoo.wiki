@@ -6,7 +6,7 @@ Van links naar rechts:
 
 | Onderdeel | Wat het doet |
 |---|---|
-| **Projectmenu** (naam van je repository) | Wisselen tussen **Recente projecten**, **Project openen van GitHub…**, **Toon projectmap**, **Nieuwste versie ophalen…** en **Verwijderen uit Coodoo…** |
+| **Projectmenu** (naam van je repository) | Wisselen tussen **Recente projecten**, **Project openen van GitHub…**, **Toon projectmap**, **Pull…** en **Verwijderen uit Coodoo…** |
 | **Branch** | De branch waar je projectmap nu op staat, met ↑ (nog niet gepusht) en ↓ (nog binnen te halen) |
 | **App starten** | Start je app; zie [Je app starten](Je-app-starten-(NL)) |
 | **Verbruik** | Hoeveel van je Claude- en Codex-abonnement je gebruikt hebt; zie [Verbruik en limieten](Statistieken-en-verbruik-(NL)#verbruik-van-je-abonnementen) |
@@ -24,7 +24,7 @@ Links, rechts en linksonder staan knoppen die een venster openen. Sommige openen
 |---|---|---|
 | **Project** | paneel | De bestanden van je project. Klik op een bestand om het te lezen (alleen lezen: de agents doen het schrijfwerk) |
 | **Doelen** | paneel | De wachtrij en de geschiedenis (nieuwe doelen maak je in de chat); zie [Doelen](Doelen-(NL)) |
-| **GitHub** | pagina | Geschiedenis, samenvoegen, branches en instellingen; zie [GitHub](GitHub-en-samenvoegen-(NL)) |
+| **GitHub** | pagina | Commit history, pull, merge, flow, GitHub Pages en instellingen; zie [GitHub](GitHub-pull,-merge-en-flow-(NL)) |
 | **Release** | pagina | Een versie uitbrengen; zie [Release](Release-(NL)) |
 | **Changelog** | pagina | Wat er per versie nieuw is voor je gebruikers, per taal; zie [Changelog](Changelog-(NL)) |
 | **Projectkaart** | pagina | Een kaart van je code en de lessen van het team; zie [Projectkaart](Projectkaart-(NL)) |

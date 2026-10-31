@@ -18,7 +18,7 @@ Coodoo is een softwareteam op je computer. Jij vertelt wat je wilt hebben, Coodo
 2. Je voegt een of meer **doelen** toe aan de wachtrij.
 3. Je start de **autopilot**.
 4. Coodoo werkt de doelen af: onderzoek, ontwerp, plan, bouwen, nakijken, testen.
-5. Klaar werk staat op een eigen branch. Met **Samenvoegen** zet je het in je hoofdbranch.
+5. Klaar werk staat op een eigen branch. Met **Merge** op de pagina GitHub zet je het in je hoofdbranch.
 
 Je kunt intussen gewoon meekijken: in het **Run**-venster zie je live wat de agents doen, en op het dashboard zie je de voortgang per taak.
 

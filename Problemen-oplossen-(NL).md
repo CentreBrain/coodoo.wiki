@@ -37,12 +37,12 @@ Bij grote taken kan een stap een half uur of langer duren. Na de **Time-out per 
 
 - Klik bij **GitHub → Instellingen → Rechten op GitHub** op **Controleren**. Ontbreekt een recht, maak dan een nieuw token met **Token aanmaken** bij **Accounts**.
 - Is het token verlopen? Vervang het bij **Accounts → Token vervangen**.
-- Is de branch beschermd? Bij samenvoegen opent Coodoo dan zelf een pull request.
+- Is de branch beschermd? Bij een merge opent Coodoo dan zelf een pull request.
 
-## Samenvoegen wil niet starten
+## Merge wil niet starten
 
 - Is de autopilot gepauzeerd? Wacht tot hij klaar is of stop hem.
-- Staat er een kritiek beveiligingsprobleem open? Laat het oplossen, of vink bewust **Ik begrijp het risico en wil het toch samenvoegen** aan.
+- Staat er een kritiek beveiligingsprobleem open? Laat het oplossen, of vink bewust **Ik begrijp het risico en wil het toch mergen** aan.
 
 ## Een failsafe greep in
 

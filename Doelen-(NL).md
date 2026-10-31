@@ -74,7 +74,7 @@ Klik erop voor het rapport: wat de app doet dat zorg vraagt, de risico's die bek
 
 Stel: doel A (*Inlogpagina*) is klaar maar nog niet samengevoegd, en je voegt doel B toe (*Profielpagina*). Doel B heeft het werk van A nodig. Coodoo regelt dat zelf: B start vanaf de afgeronde doelen die nog niet in je hoofdbranch staan. In het logboek zie je *Bouwt voort op …*.
 
-Gevolg bij het samenvoegen: voeg je B samen, dan gaat A automatisch mee. Zie [Samenvoegen](GitHub-en-samenvoegen-(NL)#samenvoegen).
+Gevolg bij het mergen: merge je B, dan gaat A automatisch mee. Zie [Merge](GitHub-pull,-merge-en-flow-(NL)#merge).
 
 Botst een eerder doel met ander werk, dan slaat Coodoo het over en meldt dat in het logboek.
 

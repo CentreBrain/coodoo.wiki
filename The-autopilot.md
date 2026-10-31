@@ -73,7 +73,7 @@ If a goal fails anyway, it shows up under **History** as **Failed**, with the re
 
 ## Branches
 
-If **Own branch per goal** is on (the default), each goal works on its own branch, like `coodoo/login-page-a1b2c3d4`, and your main branch stays clean until you [merge](GitHub-and-merging#merging) the work. If a new goal builds on an earlier goal that hasn't been merged yet, it starts from that work. See [Building on earlier work](Goals#building-on-earlier-work).
+If **Own branch per goal** is on (the default), each goal works on its own branch, like `coodoo/login-page-a1b2c3d4`, and your main branch stays clean until you [merge](GitHub-pull,-merge-and-flow#merge) the work. If a new goal builds on an earlier goal that hasn't been merged yet, it starts from that work. See [Building on earlier work](Goals#building-on-earlier-work).
 
 ## Commits in your name
 

@@ -19,7 +19,7 @@ The terminal stays in your project. Coodoo checks every line first and refuses:
 - `sudo` and other commands that affect your whole computer;
 - starting a separate shell (`bash -c …`, `curl … | sh`); a script from your project is fine;
 - removing the whole project or the `.git` folder;
-- destructive git commands (see [Failsafes](Failsafes)) and `git push`: pushing goes through the [GitHub page](GitHub-and-merging), so your flow and the key checks keep applying.
+- destructive git commands (see [Failsafes](Failsafes)) and `git push`: pushing goes through the [GitHub page](GitHub-pull,-merge-and-flow), so your flow and the key checks keep applying.
 
 The terminal doesn't get keys from the [vault](Project-vault). Where a key still shows up in the output, you see `REDACTED`.
 

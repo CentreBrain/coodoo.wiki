@@ -19,7 +19,7 @@ De terminal blijft in je project. Coodoo bekijkt elke regel eerst en weigert:
 - `sudo` en andere opdrachten die over je hele computer gaan;
 - een losse shell starten (`bash -c …`, `curl … | sh`); een script uit je project mag wel;
 - het hele project of de map `.git` weggooien;
-- destructieve git-opdrachten (zie [Failsafes](Failsafes-(NL))) en `git push`: pushen gaat via de [GitHub-pagina](GitHub-en-samenvoegen-(NL)), zodat je flow en de controle op sleutels blijven gelden.
+- destructieve git-opdrachten (zie [Failsafes](Failsafes-(NL))) en `git push`: pushen gaat via de [GitHub-pagina](GitHub-pull,-merge-en-flow-(NL)), zodat je flow en de controle op sleutels blijven gelden.
 
 Sleutels uit de [kluis](Projectkluis-(NL)) krijgt de terminal niet. Waar toch een sleutel in de uitvoer staat, zie je `REDACTED`.
 

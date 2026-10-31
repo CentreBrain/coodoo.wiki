@@ -29,6 +29,6 @@ The top of the page shows what the agent is doing and how far it got. **Stop** c
 
 ## Committing
 
-What you change or have written on the page goes into the files in your project folder. Commit it with **Commit yourself** on the [GitHub](GitHub-and-merging) page, or let it go along with the autopilot's next version commit.
+What you change or have written on the page goes into the files in your project folder. Commit it with **Commit & push** on the [GitHub](GitHub-pull,-merge-and-flow#commit-push) page, or let it go along with the autopilot's next version commit.
 
 > **Note:** the changelog is not published anywhere. To show it in your app or on a website, the texts are ready in the `changelog` folder.

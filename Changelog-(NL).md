@@ -29,6 +29,6 @@ Bovenaan de pagina zie je wat de agent doet en hoe ver hij is. Met **Stoppen** b
 
 ## Vastleggen
 
-Wat je op de pagina verandert of laat schrijven, komt in de bestanden in je projectmap. Leg het vast met **Zelf vastleggen** op de pagina [GitHub](GitHub-en-samenvoegen-(NL)), of laat het meegaan met de volgende versie-commit van de autopilot.
+Wat je op de pagina verandert of laat schrijven, komt in de bestanden in je projectmap. Commit het met **Commit & push** op de pagina [GitHub](GitHub-pull,-merge-en-flow-(NL)#commit-push), of laat het meegaan met de volgende versie-commit van de autopilot.
 
 > **Let op:** de changelog wordt niet gepubliceerd. Wil je hem in je app of op een website tonen, dan staan de teksten klaar in de map `changelog`.

@@ -44,6 +44,8 @@ For this your token needs the **Administration (read and write)** permission; a 
 
 Click a repository with open alerts and choose **Fix … alerts**. Coodoo puts one goal with priority in that project's queue and opens it. The autopilot updates the packages and checks that build and tests pass. If the repository isn't on this computer yet, the button says **Clone and fix**: Coodoo clones it first.
 
+Alerts that are already fixed on the default branch, but that GitHub hasn't closed yet, don't count in the score. You see them as **… fixed** on the card and as **Fixed, waiting for GitHub** in the details panel. GitHub closes them by itself, sometimes only after a few hours.
+
 At **Automatic security updates** you switch on GitHub's own security updates. GitHub then opens a pull request itself for every alert that has a newer version, even when Coodoo isn't running. This only works when the Dependabot alerts are on, and your token needs the **Administration** permission for it.
 
 ## More

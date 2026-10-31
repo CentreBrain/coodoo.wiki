@@ -82,6 +82,8 @@ GitHub houdt met **Dependabot** bij of de pakketten in je project bekende lekken
 - Staan er kritieke of hoge meldingen open, dan verschijnt bovenaan een rode balk **Eerst oplossen** met de knop **Nu oplossen**.
 - Met **Beveiliging eerst** aan (standaard) zet Coodoo zelf een doel om ze op te lossen vooraan in de wachtrij.
 - Onder de meldingen staat **… meldingen oplossen**. Daarmee pak je alle open meldingen in één keer aan, ook die van gemiddeld en laag niveau. Coodoo zet één doel met voorrang in de wachtrij, met de kritieke meldingen eerst. De autopilot werkt de packages bij en controleert dat build en tests slagen.
+- GitHub sluit een melding pas een tijd nadat de fix op de standaardbranch (meestal `main`) staat, soms pas na een paar uur. Coodoo kijkt daarom zelf welke versies GitHub op die branch ziet. Valt een package niet meer in het kwetsbare bereik, dan staat er **Opgelost, wacht op GitHub**. Zo'n melding telt niet meer mee en krijgt geen nieuw doel.
+- Heeft je project een [flow](GitHub-en-samenvoegen-(NL)), dan staat een fix eerst op de eerste branch, bijvoorbeeld `development`. Coodoo toont dan **Opgelost op development**, met **Naar de Flow**. Pas na **Doorzetten** naar `main` sluit GitHub de melding.
 - Staat Dependabot uit voor je repository, dan zie je **Aanzetten op GitHub**.
 
 ## Zie ook

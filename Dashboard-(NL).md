@@ -44,6 +44,8 @@ Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nod
 
 Klik op een repository met open meldingen en kies **… meldingen oplossen**. Coodoo zet één doel met voorrang in de wachtrij van dat project en opent het. De autopilot werkt de packages bij en controleert dat build en tests slagen. Staat de repository nog niet op deze computer, dan heet de knop **Clonen en oplossen**: Coodoo clonet hem dan eerst.
 
+Meldingen die al opgelost zijn op de standaardbranch, maar die GitHub nog niet heeft gesloten, tellen niet mee in de score. Je ziet ze als **… opgelost** op de kaart en als **Opgelost, wacht op GitHub** in het detailpaneel. GitHub sluit ze vanzelf, soms pas na een paar uur.
+
 Bij **Automatische beveiligingsupdates** zet je GitHubs eigen beveiligingsupdates aan. GitHub maakt dan zelf een pull request voor elke melding waarvoor een nieuwere versie bestaat, ook als Coodoo niet draait. Dat werkt alleen als de Dependabot-meldingen aan staan, en je token heeft er de permissie **Administration** voor nodig.
 
 ## Verder

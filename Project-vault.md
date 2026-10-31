@@ -31,9 +31,10 @@ If you work on the same project on more computers, the vault can come along with
 ### How it works
 
 - Every computer has its own key pair. The secret part stays in that computer's keychain and goes nowhere.
-- The vault goes to GitHub **encrypted**, in the file `.coodoo/vault.enc` on a branch of its own: `coodoo-vault`. That branch is not part of your flow or your code. Nothing on GitHub is readable, not even the names of keys. Even with a public repository, nobody can do anything with it.
+- The vault goes to GitHub **encrypted**, in your own private repository `coodoo-settings` (see [On all your computers](App-settings#on-all-your-computers)), in the project's folder: `settings/<owner>/<repo>/vault.enc`. So it never ends up in the project itself, not even when that is public. Nothing on GitHub is readable, not even the names of keys.
+- Did you already use the shared vault with an earlier version? Then it was on the `coodoo-vault` branch of the project. Coodoo moves it to `coodoo-settings` by itself. You may delete that old branch on GitHub yourself afterwards.
 - Only computers you link yourself can open the vault.
-- Every change is **signed** by the computer that made it. Coodoo only takes over changes from computers you approved. Someone who may write to your repository can't read the vault, and can't put keys of their own in it either.
+- Every change is **signed** by the computer that made it. Coodoo only takes over changes from computers you approved. Someone who may write to `coodoo-settings` can't read the vault, and can't put keys of their own in it either.
 - Changes go back and forth by themselves. If you change a key on two computers, the newest change wins. A removed key also disappears on your other computers.
 
 ### The first computer

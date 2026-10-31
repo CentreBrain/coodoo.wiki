@@ -100,7 +100,7 @@ Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nod
 
 ### Op meer computers
 
-De flow staat ook in `.coodoo/flow.json`. Dat bestand gaat met de volgende commit op de eerste branch naar GitHub, zodat je andere computers dezelfde flow krijgen.
+De flow staat op GitHub, zodat al je computers dezelfde flow hebben. Bij **Opslaan** zet Coodoo hem als `.coodoo/flow.json` op de eerste branch, en als regels in de instellingen van de repository. Open je het project op een andere computer, dan leest Coodoo de flow van GitHub: uit de regels, en de volgorde uit het bestand. Heb je de flow ergens anders veranderd, dan neemt Coodoo die nieuwe flow vanzelf over.
 
 ## Website
 

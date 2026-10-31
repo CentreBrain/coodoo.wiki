@@ -15,6 +15,20 @@ De instellingen voor Coodoo zelf, voor alle projecten, vind je onder het tandwie
 
 **Systeemmeldingen**: meldingen als een doel klaar of mislukt is, de wachtrij leeg is, een failsafe ingrijpt, er updates zijn of je GitHub-token bijna verloopt. Staat standaard aan.
 
+### Op al je computers
+
+Coodoo bewaart je instellingen in je eigen **privé**-repository `coodoo-settings` op GitHub. Werk je op een andere computer, dan haalt Coodoo ze daar vanzelf op, en je hoeft niets opnieuw in te stellen. Coodoo maakt de repository zelf aan, de eerste keer dat hij hem nodig heeft.
+
+- `settings/global/settings.json`: de instellingen van de app, zoals modellen, denkniveau, context, thema, taal en meldingen.
+- `settings/<eigenaar>/<repo>/settings.json`: de instellingen van een project, zoals rollen, fases, release en MCP-servers. Geheime waarden staan daar niet in.
+- `settings/<eigenaar>/<repo>/vault.enc`: de [gedeelde kluis](Projectkluis-(NL)#op-meer-computers) van het project, versleuteld.
+
+Wat bij één computer hoort, blijft daar: de projectmap, de paden naar Claude Code en Codex, poorten en je eigen diensten. De flow staat in het project zelf. Pas je op twee computers verschillende instellingen aan, dan wint per instelling de nieuwste.
+
+`coodoo-settings` moet privé blijven. Coodoo controleert dat bij elke synchronisatie. Is hij openbaar gemaakt, dan maakt Coodoo hem meteen weer privé en stuurt hij niets tot dat gelukt is. Je ziet dan een melding bij deze instelling. Met **Nu synchroniseren** haal je meteen de nieuwste instellingen op.
+
+Je token heeft hiervoor toegang tot **alle repositories** nodig, zodat het ook voor `coodoo-settings` geldt.
+
 ### Projectmap
 
 Waar Coodoo projecten neerzet als je ze opent of aanmaakt. Standaard `~/CoodooProjects`. Wijzig met **Kies…**.

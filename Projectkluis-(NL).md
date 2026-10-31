@@ -31,9 +31,10 @@ Werk je aan hetzelfde project op meer computers, dan kan de kluis mee, zonder da
 ### Zo werkt het
 
 - Elke computer heeft een eigen sleutelpaar. Het geheime deel blijft in de sleutelhanger van die computer en gaat nergens heen.
-- De kluis gaat **versleuteld** naar GitHub, in het bestand `.coodoo/vault.enc` op een eigen branch: `coodoo-vault`. Die branch komt niet in je flow en niet in je code. Op GitHub staat niets leesbaars, ook geen namen van sleutels. Ook bij een openbare repository kan niemand er iets mee.
+- De kluis gaat **versleuteld** naar GitHub, in je eigen privé-repository `coodoo-settings` (zie [Op al je computers](App-instellingen-(NL)#op-al-je-computers)), in de map van het project: `settings/<eigenaar>/<repo>/vault.enc`. Hij komt dus niet in het project zelf, ook niet als dat openbaar is. Op GitHub staat niets leesbaars, ook geen namen van sleutels.
+- Gebruikte je de gedeelde kluis al met een eerdere versie? Dan stond hij op de branch `coodoo-vault` van het project. Coodoo verhuist hem vanzelf naar `coodoo-settings`. Die oude branch mag je daarna zelf op GitHub verwijderen.
 - Alleen computers die je zelf koppelt, kunnen de kluis openen.
-- Elke wijziging is **ondertekend** door de computer die hem maakte. Coodoo neemt alleen wijzigingen over van computers die jij hebt goedgekeurd. Iemand die in je repository mag schrijven, kan de kluis dus niet lezen en er ook geen eigen sleutels in zetten.
+- Elke wijziging is **ondertekend** door de computer die hem maakte. Coodoo neemt alleen wijzigingen over van computers die jij hebt goedgekeurd. Iemand die in `coodoo-settings` mag schrijven, kan de kluis dus niet lezen en er ook geen eigen sleutels in zetten.
 - Wijzigingen gaan vanzelf heen en weer. Pas je een sleutel op twee computers aan, dan wint de nieuwste wijziging. Een verwijderde sleutel verdwijnt ook op je andere computers.
 
 ### De eerste computer

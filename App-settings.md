@@ -15,6 +15,20 @@ The settings for Coodoo itself, for all projects, are under the gear icon at the
 
 **System notifications**: notifications when a goal is done or failed, the queue is empty, a failsafe steps in, there are updates or your GitHub token is about to expire. On by default.
 
+### On all your computers
+
+Coodoo keeps your settings in your own **private** repository `coodoo-settings` on GitHub. When you work on another computer, Coodoo gets them there by itself, and you don't have to set anything up again. Coodoo creates the repository itself, the first time it needs it.
+
+- `settings/global/settings.json`: the app's settings, such as models, effort, context, theme, language and notifications.
+- `settings/<owner>/<repo>/settings.json`: a project's settings, such as roles, phases, release and MCP servers. Secret values are not in it.
+- `settings/<owner>/<repo>/vault.enc`: the project's [shared vault](Project-vault#on-more-computers), encrypted.
+
+What belongs to one computer stays there: the project folder, the paths to Claude Code and Codex, ports and your own services. The flow is kept in the project itself. If you change different settings on two computers, the newest one wins per setting.
+
+`coodoo-settings` must stay private. Coodoo checks that on every sync. If it was made public, Coodoo makes it private again right away and sends nothing until that worked. You then see a notice at this setting. **Sync now** gets the newest settings straight away.
+
+For this your token needs access to **all repositories**, so it also covers `coodoo-settings`.
+
 ### Project folder
 
 Where Coodoo puts projects when you open or create them. By default `~/CoodooProjects`. Change it with **Choose…**.

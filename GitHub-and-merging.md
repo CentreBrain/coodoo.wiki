@@ -100,7 +100,7 @@ For this your token needs the **Administration (read and write)** permission; a 
 
 ### On more than one computer
 
-The flow is also in `.coodoo/flow.json`. That file goes to GitHub with the next commit on the first branch, so your other computers get the same flow.
+The flow is kept on GitHub, so all your computers have the same flow. On **Save** Coodoo puts it as `.coodoo/flow.json` on the first branch, and as rules in the repository's settings. When you open the project on another computer, Coodoo reads the flow from GitHub: from the rules, with the order from the file. Changed the flow somewhere else? Then Coodoo takes the new flow over by itself.
 
 ## Website
 

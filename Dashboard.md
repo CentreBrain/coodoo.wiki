@@ -17,7 +17,7 @@ Coodoo shows every repository your GitHub token can reach. Archived repositories
 With **Add category** you divide the dashboard, for example by client or by kind of project. Every category is a block of its own with its repositories, the lowest score first.
 
 - **Putting a repository in a category**: drag the card onto the category, or choose the category in the repository's details panel. A repository is in one category at a time.
-- **Renaming**: double-click the name, or use the pencil that appears when you hover over the header. The arrows move a category up or down.
+- **Renaming**: double-click the name, or use the pencil that appears when you hover over the header. You change the order by dragging a category by its header up or down.
 - **Deleting**: the repositories go to **No category**; nothing is lost.
 - The arrow in front of the name collapses or expands a category.
 

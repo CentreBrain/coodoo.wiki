@@ -21,7 +21,7 @@ De autopilot start alleen als er een doel in de wachtrij staat. Maak een doel in
 
 ## Een agent zit aan zijn limiet
 
-Je ziet het bovenin bij het verbruik. Coodoo wacht dan, of laat de andere agent het overnemen als **Terugvallen** aan staat. Klik op het verbruik om te zien wanneer de limiet weer vrijkomt. Zie [Verbruik van je abonnementen](Statistieken-en-verbruik-(NL)#verbruik-van-je-abonnementen).
+Je ziet het bovenin bij het verbruik. Coodoo wacht dan, of laat de andere agent het overnemen als **Terugvallen** aan staat. Klik op het verbruik om te zien wanneer de reset is. Zie [Verbruik van je abonnementen](Statistieken-en-verbruik-(NL)#verbruik-van-je-abonnementen).
 
 ## Een stap duurt heel lang
 

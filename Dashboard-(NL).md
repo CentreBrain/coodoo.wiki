@@ -17,7 +17,7 @@ Coodoo laat alle repositories zien waar je GitHub-token bij kan. Gearchiveerde r
 Met **Categorie toevoegen** deel je het dashboard op, bijvoorbeeld per klant of per soort project. Elke categorie is een eigen blok met zijn repositories, de laagste score bovenaan.
 
 - **Een repository in een categorie zetten**: sleep de kaart naar de categorie, of kies de categorie in het detailpaneel van de repository. Een repository staat in één categorie tegelijk.
-- **Naam wijzigen**: dubbelklik op de naam, of gebruik het potloodje dat verschijnt als je de muis op de kop houdt. Met de pijltjes zet je categorieën hoger of lager.
+- **Naam wijzigen**: dubbelklik op de naam, of gebruik het potloodje dat verschijnt als je de muis op de kop houdt. De volgorde wijzig je door een categorie aan zijn kop naar boven of beneden te slepen.
 - **Verwijderen**: de repositories gaan dan naar **Zonder categorie**; er gaat niets verloren.
 - Met het pijltje voor de naam klap je een categorie in of uit.
 

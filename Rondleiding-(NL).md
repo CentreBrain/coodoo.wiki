@@ -6,7 +6,7 @@ Van links naar rechts:
 
 | Onderdeel | Wat het doet |
 |---|---|
-| **Projectmenu** (naam van je repository) | Wisselen tussen **Recente projecten**, **Project openen van GitHub…**, **Toon projectmap**, **Pull…** en **Verwijderen uit Coodoo…** |
+| **Projectmenu** (naam van je repository) | Wisselen tussen je 3 **Recente projecten** en **Alle projecten**, **Project openen van GitHub…**, **Project sluiten** en **Verwijderen uit Coodoo…** |
 | **Branch** | De branch waar je projectmap nu op staat, met ↑ (nog niet gepusht) en ↓ (nog binnen te halen) |
 | **App starten** | Start je app; zie [Je app starten](Je-app-starten-(NL)) |
 | **Verbruik** | Hoeveel van je Claude- en Codex-abonnement je gebruikt hebt; zie [Verbruik en limieten](Statistieken-en-verbruik-(NL)#verbruik-van-je-abonnementen) |

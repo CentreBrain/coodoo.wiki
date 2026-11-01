@@ -31,7 +31,7 @@ Did you change something yourself, for example with `npm update` in the [termina
 
 ### Pull
 
-Do you work on more than one computer, for example a PC at home and a laptop? With **Pull** you bring in the work from your other computer, without your work on this computer being overwritten. The project menu at the top left (**Pull…**) and the *newer on GitHub* notice at the top of the page also bring you here.
+Do you work on more than one computer, for example a PC at home and a laptop? With **Pull** you bring in the work from your other computer, without your work on this computer being overwritten. The *behind* notice at the top of the page and the **Next step** on **Overview** also bring you here.
 
 1. **What's new.** Coodoo checks GitHub and shows side by side what's new on GitHub and what's only on this computer. If the same file was changed on both computers, you see it right away.
 2. **Agent checks it.** An agent reads both sides and tells you in plain words what's coming in, what's only here, and whether they clash: **Safe**, **Small chance of a clash** or **Watch out**. It changes nothing.
@@ -180,4 +180,4 @@ At the bottom is the **Changes** panel with the files that are now different fro
 
 ## Bringing in changes from GitHub
 
-Did you (or someone else) change something on GitHub? In the project menu at the top left, choose **Pull…**. See [Pull](GitHub-pull,-merge-and-flow#pull).
+Did you (or someone else) change something on GitHub? On the **GitHub** page, open the **Changes** tab and use **Pull**. See [Pull](GitHub-pull,-merge-and-flow#pull).

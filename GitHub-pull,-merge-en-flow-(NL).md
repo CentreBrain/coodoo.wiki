@@ -31,7 +31,7 @@ Heb je zelf iets veranderd, bijvoorbeeld met `npm update` in de [terminal](Termi
 
 ### Pull
 
-Werk je op meer computers, bijvoorbeeld een pc thuis en een laptop? Dan haal je met **Pull** het werk van je andere computer binnen, zonder dat je werk op deze computer wordt overschreven. Ook het projectmenu linksboven (**Pull…**) en de melding *nieuwer op GitHub* bovenaan de pagina brengen je hier.
+Werk je op meer computers, bijvoorbeeld een pc thuis en een laptop? Dan haal je met **Pull** het werk van je andere computer binnen, zonder dat je werk op deze computer wordt overschreven. Ook de melding *achter* bovenaan de pagina en de **Volgende stap** op **Overzicht** brengen je hier.
 
 1. **Wat is er nieuw.** Coodoo kijkt op GitHub en zet naast elkaar wat er nieuw is op GitHub en wat er alleen op deze computer staat. Is in hetzelfde bestand op beide computers gewerkt, dan zie je dat meteen.
 2. **Agent kijkt het na.** Een agent leest beide kanten en vertelt in gewone taal wat er binnenkomt, wat er alleen hier staat en of dat botst: **Veilig**, **Kleine kans op botsing** of **Let op**. Hij verandert niets.
@@ -179,4 +179,4 @@ Onderin staat het venster **Wijzigingen** met de bestanden die nu anders zijn da
 
 ## Iets van GitHub binnenhalen
 
-Heb je zelf (of iemand anders) iets op GitHub veranderd? Kies in het projectmenu linksboven **Pull…**. Zie [Pull](GitHub-pull,-merge-en-flow-(NL)#pull).
+Heb je zelf (of iemand anders) iets op GitHub veranderd? Open op de pagina **GitHub** het tabblad **Changes** en gebruik **Pull**. Zie [Pull](GitHub-pull,-merge-en-flow-(NL)#pull).

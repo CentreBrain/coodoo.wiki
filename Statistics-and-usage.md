@@ -40,8 +40,19 @@ At the top of the app, next to the status, there are two small bars per agent:
 - **5h**: the 5-hour block. Claude and Codex limit how much you can use within five hours.
 - **7d**: your usage this week.
 
-Click them for **Usage of your subscriptions**. For each agent you see **5-hour block** and **This week**, with the percentage used, **Resets in … ·** the time it frees up again, and when it was checked. **Check again now** fetches the latest numbers.
+Click them for **Usage of your subscriptions**. For each agent you see **5-hour block** and **This week**, with the percentage used, the **Reset** (hover over it for how long it still takes), and when it was checked. **Check again now** fetches the latest numbers.
 
 Coodoo checks shortly after starting, every five minutes, and after every autopilot step.
+
+### The pace
+
+Every bar has a **line**: where your usage would be now if you spread it evenly over the block or the week. A week has 7 days, so about 14% belongs to each day. Halfway through the week, the line is at 50%.
+
+- Is your usage **under the line**, then you'll make it through the week. The bar is blue, and the overview says **Under pace**. Hover over that label for the forecast, for example *23% expected now. At this speed you end at 41%*.
+- Is it **above**, the bar turns orange, the line red, and it says **Above pace**, with in the tooltip where you end up at this speed or when it is full.
+
+### Stay within the pace
+
+At the bottom of **Usage of your subscriptions** you turn on **Stay within the pace** with **5u** (the 5-hour block), **7d** (the week), or both. When an agent your project uses goes above the line, the autopilot pauses. The step in progress continues where it was on resume. As soon as usage is back under the line (the line moves along with time), or the block or week starts over, the autopilot goes on by itself. The project's dashboard tells you why it paused. The setting goes to your other computers through `coodoo-settings`.
 
 > **Tip:** If an agent hits its limit, the autopilot waits or lets the other agent take over (with **Fallback**). See [Autopilot](The-autopilot#when-an-agent-gets-stuck).

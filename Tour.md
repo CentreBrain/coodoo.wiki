@@ -6,7 +6,7 @@ From left to right:
 
 | Part | What it does |
 |---|---|
-| **Project menu** (your repository's name) | Switch between **Recent projects**, **Open project from GitHub…**, **Show project folder**, **Pull…** and **Remove from Coodoo…** |
+| **Project menu** (your repository's name) | Switch between your 3 **Recent projects** and **All projects**, **Open project from GitHub…**, **Close project** and **Remove from Coodoo…** |
 | **Branch** | The branch your project folder is on right now, with ↑ (not pushed yet) and ↓ (still to pull) |
 | **Start app** | Starts your app; see [Starting your app](Starting-your-app) |
 | **Usage** | How much of your Claude and Codex subscriptions you've used; see [Usage and limits](Statistics-and-usage#usage-of-your-subscriptions) |

@@ -12,6 +12,17 @@ Projects on this computer that your token can't read (for example from an organi
 
 Coodoo shows every repository your GitHub token can reach. Archived repositories are left out.
 
+## Categories
+
+With **Add category** you divide the dashboard, for example by client or by kind of project. Every category is a block of its own with its repositories, the lowest score first.
+
+- **Putting a repository in a category**: drag the card onto the category, or choose the category in the repository's details panel. A repository is in one category at a time.
+- **Renaming**: double-click the name, or use the pencil that appears when you hover over the header. The arrows move a category up or down.
+- **Deleting**: the repositories go to **No category**; nothing is lost.
+- The arrow in front of the name collapses or expands a category.
+
+The grouping is a setting, so like your other settings it goes to all your computers through your private repository `coodoo-settings` (see [On all your computers](App-settings#on-all-your-computers)).
+
 ## The score
 
 Every repository starts at **100** points. Points go off for what makes it vulnerable:

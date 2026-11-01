@@ -12,6 +12,17 @@ Projecten op deze computer die je token niet kan lezen (bijvoorbeeld van een org
 
 Coodoo laat alle repositories zien waar je GitHub-token bij kan. Gearchiveerde repositories staan er niet bij.
 
+## Categorieën
+
+Met **Categorie toevoegen** deel je het dashboard op, bijvoorbeeld per klant of per soort project. Elke categorie is een eigen blok met zijn repositories, de laagste score bovenaan.
+
+- **Een repository in een categorie zetten**: sleep de kaart naar de categorie, of kies de categorie in het detailpaneel van de repository. Een repository staat in één categorie tegelijk.
+- **Naam wijzigen**: dubbelklik op de naam, of gebruik het potloodje dat verschijnt als je de muis op de kop houdt. Met de pijltjes zet je categorieën hoger of lager.
+- **Verwijderen**: de repositories gaan dan naar **Zonder categorie**; er gaat niets verloren.
+- Met het pijltje voor de naam klap je een categorie in of uit.
+
+De indeling is een instelling, en gaat dus net als je andere instellingen via je privé-repository `coodoo-settings` naar al je computers (zie [Op al je computers](App-instellingen-(NL)#op-al-je-computers)).
+
 ## De score
 
 Elke repository begint met **100** punten. Er gaat af voor wat hem kwetsbaar maakt:

@@ -64,6 +64,8 @@ Je abonnement en wanneer het verloopt. **Nu controleren** kijkt de licentie opni
 
 Verloopt je licentie, dan pauzeren alle autopilots en staat de app achter het licentiescherm tot je een geldige sleutel invoert.
 
+Zonder internet blijft Coodoo **3 dagen** werken na de laatste geslaagde controle. Daarna gaat hij op slot, maar je sleutel blijft op deze computer staan: je ziet **Verbinding maken…**, Coodoo probeert het vanzelf opnieuw en gaat weer open zodra er verbinding is. Je hoeft je sleutel dan niet opnieuw in te voeren. Komt je laptop uit de slaapstand, dan wacht Coodoo eerst tot het internet terug is voordat hij de licentie controleert.
+
 ## Updates
 
 Klik onderin op het versienummer voor **Over Coodoo en updates**.

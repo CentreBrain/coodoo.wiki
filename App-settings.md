@@ -65,7 +65,7 @@ Your subscription and when it expires. **Check now** checks the license again; *
 
 If your license expires, all autopilots pause and the app stays behind the license screen until you enter a valid key.
 
-Without internet, Coodoo keeps working for **3 days** after the last successful check. After that it locks, but your key stays on this computer: you see **Connecting…**, Coodoo tries again by itself and opens as soon as there is a connection. You don't have to enter your key again. When your laptop wakes from sleep, Coodoo first waits for the internet to be back before it checks the license.
+Without internet, Coodoo keeps working for **3 days** after the last successful check. After that it locks, but your key stays on this computer: you see **Connecting…**, Coodoo tries again by itself and opens as soon as there is a connection. You don't have to enter your key again. When your laptop wakes from sleep, Coodoo first waits for the internet to be back before it checks the license. A Wi-Fi login page (hotel, train) or a problem at the license server also counts as no connection. Coodoo only asks for a key when the license server says your key is not (or no longer) valid.
 
 ## Updates
 

@@ -16,6 +16,10 @@ Coodoo does the work with two AI programs and GitHub. Below you'll find what nee
 
 The first time you start Coodoo, it asks for your **License key**. Paste it into the field and click **Activate**. No key yet? Click **Buy a license**: a license costs €19.99 per year (excl. VAT) and you pay in your browser. Without a valid license, the app stays blurred behind the license screen. You can find your license later under **Settings → License**.
 
+### Working with AI
+
+After the license, Coodoo shows the **AI disclaimer** once. It says that AI can make mistakes, that you check what the team makes yourself, and that Coodoo and CentreBrain are not liable for those mistakes. Tick that you understand and click **I agree**. Without your agreement the team cannot start. You can read the text again under **Settings → General → AI**. If the text changes in substance, Coodoo asks for your agreement once more.
+
 ## Step 2: Claude Code and Codex
 
 Coodoo looks for the programs in the usual places by itself. The dashboard shows right away whether they were found.

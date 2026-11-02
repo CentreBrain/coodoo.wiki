@@ -22,6 +22,7 @@ Coodoo bewaart je instellingen in je eigen **privé**-repository `coodoo-setting
 - `settings/global/settings.json`: de instellingen van de app, zoals modellen, denkniveau, context, thema, taal en meldingen.
 - `settings/<eigenaar>/<repo>/settings.json`: de instellingen van een project, zoals rollen, fases, release en MCP-servers. Geheime waarden staan daar niet in.
 - `settings/<eigenaar>/<repo>/vault.enc`: de [gedeelde kluis](Projectkluis-(NL)#op-meer-computers) van het project, versleuteld.
+- `settings/global/vault.enc`: je Cloudflare-sleutels, versleuteld (zie [Delen met anderen](Je-app-starten-(NL))).
 
 Wat bij één computer hoort, blijft daar: de projectmap, de paden naar Claude Code en Codex, poorten en je eigen diensten. De flow staat in het project zelf. Pas je op twee computers verschillende instellingen aan, dan wint per instelling de nieuwste.
 

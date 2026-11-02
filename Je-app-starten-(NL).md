@@ -47,7 +47,28 @@ Bij **Tunnel instellen…** kies je tussen:
 | Soort | Wat je krijgt |
 |---|---|
 | **Snel adres** | Geen account nodig. Je krijgt elke keer een nieuw adres op `trycloudflare.com`. Handig om even snel iets te laten zien. |
+| **Willekeurig subdomein** | Elke keer een nieuw adres op je eigen domein, zoals `k7x2-dienstkaartje.mijnsite.nl`. Het DNS-record verdwijnt weer als je app stopt. Hiervoor koppel je je Cloudflare-account. |
 | **Vast adres** | Je eigen adres, zoals `test.mijnsite.nl`, dat steeds hetzelfde blijft. Hiervoor heb je een (gratis) Cloudflare-account met je eigen domein nodig; je voegt ze toe in **Instellingen → Cloudflare**. |
+
+### Willekeurige subdomeinen
+
+Koppel je je Cloudflare-account, dan kan Coodoo een app delen op een willekeurig subdomein van je eigen domein, zoals `k7x2-dienstkaartje.mijnsite.nl`.
+
+- Elk project krijgt de eerste keer een eigen tunnel in je account. Die tunnel gebruikt Coodoo daarna steeds opnieuw.
+- Bij **Delen via tunnel** maakt Coodoo een nieuw subdomein en zet er een DNS-record voor neer dat naar de tunnel van het project wijst.
+- Stopt je app (of de tunnel, of Coodoo), dan haalt Coodoo dat DNS-record meteen weer weg. Bleef er een staan, bijvoorbeeld na een crash of zonder internet, dan ruimt Coodoo het op bij de volgende start.
+- Meerdere projecten kunnen tegelijk gedeeld worden, elk op een eigen subdomein.
+
+Je account koppelen doe je in **Instellingen → Cloudflare**, bij **Cloudflare-account**:
+
+1. Klik op **API-tokens openen**, dan op **Create Token**, en bij **Custom token** op **Get started**.
+2. Geef het token een naam en voeg bij **Permissions** drie regels toe: `Account · Cloudflare Tunnel · Edit`, `Zone · DNS · Edit` en `Zone · Zone · Read`.
+3. Kies bij **Zone Resources** de domeinen die Coodoo mag gebruiken. Klik op **Continue to summary** en **Create Token**.
+4. Kopieer het token, plak het in Coodoo en klik op **Koppelen**. Coodoo bewaart het versleuteld op deze computer.
+
+Daarna kies je per project bij **Tunnel instellen…** de optie **Willekeurig subdomein op** met je domein.
+
+Coodoo verwijdert alleen DNS-records die het zelf heeft gemaakt; zie [Failsafes](Failsafes-(NL)). Je andere records en tunnels blijven altijd staan.
 
 ### Vaste adressen
 
@@ -64,7 +85,18 @@ Elk vast adres krijgt van Coodoo een eigen poort op je computer (`localhost:4780
 
 Coodoo kiest bij het toevoegen een poort die op dat moment vrij is. Gebruikt later een ander programma die poort, dan zie je in **Instellingen → Cloudflare** een waarschuwing met de knop **Andere poort**. Coodoo zoekt dan een vrije poort en vertelt welk adres je in Cloudflare bij **Service URL** moet zetten. Dat laatste moet je zelf doen, want die instelling staat in Cloudflare.
 
-De lijst met adressen gaat via je instellingen mee naar je andere computers. De sleutels niet: op een andere computer zie je **Sleutel ontbreekt**, en daar plak je de opdracht nog één keer.
+De lijst met adressen gaat via je instellingen mee naar je andere computers.
+
+### Op al je computers
+
+Het API-token en de sleutels van je vaste adressen kunnen versleuteld mee naar je andere computers. Dat gaat net als bij de [gedeelde kluis](Projectkluis-(NL)#op-meer-computers) van een project, maar dan voor Coodoo zelf.
+
+1. Klik in **Instellingen → Cloudflare**, bij **Op al je computers**, op **Delen met mijn andere computers**. De sleutels gaan versleuteld naar je privé-repository `coodoo-settings` (`settings/global/vault.enc`).
+2. Op je andere computer klik je op dezelfde plek op **Deze computer koppelen**. Er verschijnt een code.
+3. Keur die computer goed op de eerste computer, nadat je hebt gecontroleerd dat de code op beide schermen gelijk is.
+
+Daarna gaan nieuwe en gewijzigde sleutels vanzelf naar al je gekoppelde computers. Op GitHub staat niets leesbaars. Een computer die je niet zelf hebt gekoppeld, kan de sleutels niet openen.
+
 
 Zet **Tunnel vanzelf starten zodra de app draait** aan als je de tunnel altijd wilt hebben wanneer je app draait.
 

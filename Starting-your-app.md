@@ -47,7 +47,28 @@ Under **Set up tunnel…** you choose between:
 | Kind | What you get |
 |---|---|
 | **Quick address** | No account needed. You get a new address on `trycloudflare.com` every time. Handy for showing something quickly. |
+| **Random subdomain** | A new address on your own domain every time, like `k7x2-dienstkaartje.mysite.com`. The DNS record goes again when your app stops. This needs your Cloudflare account linked. |
 | **Fixed address** | Your own address, like `test.mysite.com`, that stays the same. This needs a (free) Cloudflare account with your own domain; you add them in **Settings → Cloudflare**. |
+
+### Random subdomains
+
+Once you link your Cloudflare account, Coodoo can share an app on a random subdomain of your own domain, like `k7x2-dienstkaartje.mysite.com`.
+
+- The first time, every project gets a tunnel of its own in your account. Coodoo uses that tunnel again every time after that.
+- On **Share through tunnel**, Coodoo makes a new subdomain and puts a DNS record on it that points to the project's tunnel.
+- When your app stops (or the tunnel, or Coodoo), Coodoo removes that DNS record straight away. If one stayed behind, for example after a crash or without internet, Coodoo cleans it up at the next start.
+- Several projects can be shared at the same time, each on a subdomain of its own.
+
+You link your account in **Settings → Cloudflare**, under **Cloudflare account**:
+
+1. Click **Open API tokens**, then **Create Token**, and **Get started** next to **Custom token**.
+2. Give the token a name and add three lines under **Permissions**: `Account · Cloudflare Tunnel · Edit`, `Zone · DNS · Edit` and `Zone · Zone · Read`.
+3. Under **Zone Resources**, choose the domains Coodoo may use. Click **Continue to summary** and **Create Token**.
+4. Copy the token, paste it into Coodoo and click **Link**. Coodoo stores it encrypted on this computer.
+
+Then, for each project, choose **Random subdomain on** with your domain under **Set up tunnel…**.
+
+Coodoo only removes DNS records it made itself; see [Failsafes](Failsafes). Your other records and tunnels always stay.
 
 ### Fixed addresses
 
@@ -64,7 +85,18 @@ Coodoo gives each fixed address a port of its own on your computer (`localhost:4
 
 When you add an address, Coodoo picks a port that is free at that moment. If another program uses that port later, **Settings → Cloudflare** shows a warning with the button **Other port**. Coodoo then finds a free port and tells you which address to set as **Service URL** in Cloudflare. You do that last step yourself, because that setting lives in Cloudflare.
 
-The list of addresses travels with your settings to your other computers. The keys do not: on another computer you see **Key missing**, and you paste the command there once more.
+The list of addresses travels with your settings to your other computers.
+
+### On all your computers
+
+The API token and the keys of your fixed addresses can travel encrypted to your other computers. It works like a project's [shared vault](Project-vault#on-more-computers), but for Coodoo itself.
+
+1. In **Settings → Cloudflare**, under **On all your computers**, click **Share with my other computers**. The keys go encrypted to your private repository `coodoo-settings` (`settings/global/vault.enc`).
+2. On your other computer, click **Link this computer** in the same place. A code appears.
+3. Approve that computer on the first computer, after checking that the code is the same on both screens.
+
+After that, new and changed keys go to all your linked computers by themselves. Nothing on GitHub is readable. A computer you did not link yourself cannot open the keys.
+
 
 Turn on **Start the tunnel by itself once the app runs** if you always want the tunnel while your app runs.
 

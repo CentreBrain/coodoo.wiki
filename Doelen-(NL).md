@@ -78,4 +78,4 @@ Gevolg bij het mergen: merge je B, dan gaat A automatisch mee. Zie [Merge](GitHu
 
 Botst een eerder doel met ander werk, dan slaat Coodoo het over en meldt dat in het logboek.
 
-Heeft het team na een doel nog een opdracht voor je klaargezet, dan staat die als kaart onder het doel in de geschiedenis; zie [Opdrachten](Opdrachten-(NL)).
+Heeft het team na een doel nog een opdracht voor je klaargezet, dan zie je dat meteen. Bovenaan het venster **Doelen** staat een geel blok **Coodoo heeft je nodig**, met de kaart om de opdracht te laten uitvoeren. Het Doelen-icoon krijgt een gele teller, het projectoverzicht een gele balk, en je krijgt een melding. Is de opdracht gelukt of klik je op **Niet nodig**, dan verdwijnt het blok. Zie [Opdrachten](Opdrachten-(NL)).

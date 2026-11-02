@@ -5,7 +5,7 @@ Soms moet er in je project een opdracht draaien, zoals `npm run db:migrate` of `
 Een opdracht verschijnt als kaart met een korte uitleg en de knop **Laat Coodoo dit doen**:
 
 - in de [Chat](Chat-(NL)), als de agent voorstelt iets uit te voeren;
-- bij een afgerond [doel](Doelen-(NL)), als het team iets voor je klaarzette (bijvoorbeeld nadat je een sleutel hebt ingevuld);
+- bovenaan het venster [Doelen](Doelen-(NL)), bij **Coodoo heeft je nodig**, als het team na een doel iets voor je klaarzette (bijvoorbeeld nadat je een sleutel hebt ingevuld);
 - in het venster [App](Je-app-starten-(NL)), als je app eenmalig iets nodig heeft voor de eerste start.
 
 ## Uitvoeren

@@ -78,4 +78,4 @@ What this means when merging: if you merge B, A comes along automatically. See [
 
 If an earlier goal clashes with other work, Coodoo skips it and says so in the log.
 
-When the team left a command for you after a goal, it shows as a card under the goal in the history; see [Commands](Commands).
+When the team left a command for you after a goal, you see it straight away. A yellow **Coodoo needs you** block appears at the top of the **Goals** window, with the card to have the command run. The Goals icon gets a yellow counter, the project overview a yellow bar, and you get a notification. Once the command succeeded or you click **Not needed**, the block goes away. See [Commands](Commands).

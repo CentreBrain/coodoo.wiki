@@ -5,7 +5,7 @@ Sometimes a command has to run in your project, such as `npm run db:migrate` or 
 A command shows up as a card with a short explanation and the **Let Coodoo do this** button:
 
 - in the [Chat](Chat), when the agent suggests running something;
-- with a finished [goal](Goals), when the team left something ready for you (for example after you fill in a key);
+- at the top of the [Goals](Goals) window, under **Coodoo needs you**, when the team left something ready for you after a goal (for example after you fill in a key);
 - in the [App](Starting-your-app) panel, when your app needs something once before its first start.
 
 ## Running it

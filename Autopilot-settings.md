@@ -40,7 +40,7 @@ A few project settings live somewhere else, because they fit better there:
 
 | Setting | Where |
 |---|---|
-| **Own branch per goal** and **Import issues** | **GitHub → Settings** |
+| **Own branch per goal** and **Show issues** | **GitHub → Settings** |
 | The default branch (**Make default**) | **GitHub → Settings → Branches** |
 | Who has which role | **Team** panel |
 | **Start command** | **App** panel |

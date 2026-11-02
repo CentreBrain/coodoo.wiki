@@ -1,4 +1,4 @@
-Op de pagina **GitHub** (knop links) beheer je alles rond je code op GitHub. De pagina heeft vier tabbladen: **Overzicht**, **Changes**, **Branches** en **GitHub Pages**. De instellingen voor GitHub open je met het tandwieltje rechtsboven. De tabbladen en knoppen gebruiken de Engelse woorden die je ook op GitHub zelf tegenkomt. Klik op zo'n woord voor uitleg, of zoek het op in de [woordenlijst](Woordenlijst-(NL)). Bij **Uitleg bij GitHub-termen** in de instellingen kies je **Beginner** (een korte regel onder elke knop) of **Gevorderd** (alleen het woord; de uitleg verschijnt als je de muis erop houdt).
+Op de pagina **GitHub** (knop links) beheer je alles rond je code op GitHub. De pagina heeft vijf tabbladen: **Overzicht**, **Changes**, **Branches**, **Issues** en **GitHub Pages**. De instellingen voor GitHub open je met het tandwieltje rechtsboven. De tabbladen en knoppen gebruiken de Engelse woorden die je ook op GitHub zelf tegenkomt. Klik op zo'n woord voor uitleg, of zoek het op in de [woordenlijst](Woordenlijst-(NL)). Bij **Uitleg bij GitHub-termen** in de instellingen kies je **Beginner** (een korte regel onder elke knop) of **Gevorderd** (alleen het woord; de uitleg verschijnt als je de muis erop houdt).
 
 ## Hoe Coodoo met branches werkt
 
@@ -124,6 +124,10 @@ Een merge kan niet starten terwijl de autopilot gepauzeerd is: wacht tot hij kla
 
 `main`, `master`, de standaardbranch van je repository en die van Coodoo kun je nooit verwijderen.
 
+## Issues
+
+Op het tabblad **Issues** staan de open issues van je repository op GitHub, bijvoorbeeld meldingen van je testers. Klik bij een issue op **Bespreken**: de chat leest het issue met de reacties en bedenkt samen met jou een aanpak. Daarna maakt de chat er een doel van. Dezelfde lijst staat ook in het paneel **Doelen**. Zie [Doelen](Doelen-(NL)#issues-van-github).
+
 ## GitHub Pages
 
 Op het tabblad **GitHub Pages** zet je je project gratis online als website. De website komt altijd van de laatste branch van je [flow](GitHub-pull,-merge-en-flow-(NL)#flow), je live versie.
@@ -167,7 +171,7 @@ Klik rechtsboven op het **tandwieltje** voor de instellingen voor GitHub.
 ### GitHub
 
 - **Eigen branch per doel**: aan (standaard) of uit; zie hierboven.
-- **Issues importeren**: een label om alleen bepaalde issues als doel te importeren, bijvoorbeeld `coodoo`. Leeg betekent alle open issues. Zie [Doelen](Doelen-(NL)#issues-van-github-importeren).
+- **Issues tonen**: een label om alleen bepaalde issues te tonen in **Doelen**, bijvoorbeeld `coodoo`. Leeg betekent alle open issues. Zie [Doelen](Doelen-(NL)#issues-van-github).
 
 ### Rechten op GitHub
 

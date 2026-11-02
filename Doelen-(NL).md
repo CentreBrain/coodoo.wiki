@@ -9,7 +9,7 @@ Een nieuw doel maak je in de [Chat](Chat-(NL)). Zo wordt elk doel goed uitgewerk
 3. De chat stelt zo nodig een paar vragen en maakt dan een **Voorstel voor een doel**, met eisen en wanneer het klaar is.
 4. Klik op **Als doel toevoegen**. Het doel staat nu in de wachtrij. Schermafbeeldingen die je in de chat stuurde gaan mee; het team ziet ze bij elke stap.
 
-Open issues van GitHub haal je binnen met het GitHub-knopje naast **Nieuw doel**.
+Een issue van GitHub bespreek je ook in de chat; zie [Issues van GitHub](Doelen-(NL)#issues-van-github).
 
 Een doel kun je na het toevoegen niet meer aanpassen. Wil je iets anders, verwijder het dan en voeg een nieuw doel toe.
 
@@ -41,13 +41,23 @@ Naast je eigen doelen kan de wachtrij doelen hebben met een label:
 
 | Label | Herkomst |
 |---|---|
-| **issue #12** | Geïmporteerd uit de issues op GitHub |
+| **issue #12** | Uitgewerkt uit een issue op GitHub |
 | **zelf bedacht** | Door de autopilot bedacht (bij **Doorlopend werken**) |
 | **beveiliging** | Een lek oplossen of het hele project controleren; zie [Veiligheid](Veiligheid-(NL)) |
 
-### Issues van GitHub importeren
+### Issues van GitHub
 
-Klik op **Open issues van GitHub importeren**. Elk open issue wordt een doel. Wil je alleen issues met een bepaald label, vul dat label dan in bij **GitHub → Instellingen → Issues importeren** (bijvoorbeeld `coodoo`). De knop heet dan **Issues met label "coodoo" importeren**. Issues die al in Coodoo staan, worden niet nog eens toegevoegd.
+Onder **Nieuw doel** staan de open issues van je project op GitHub, met wie ze opende, het aantal reacties en de labels. Heb je testers die feedback als issue indienen, dan zie je die hier.
+
+1. Klik bij een issue op **Bespreken**. Coodoo opent de [chat](Chat-(NL)) en geeft het issue mee, met alle reacties.
+2. De chat leest het issue, kijkt in de code en zegt wat volgens hem de oorzaak of de beste aanpak is. Bij een echte keuze vraagt hij wat jij wilt.
+3. Zijn jullie het eens, dan stelt de chat een doel voor met het label **issue #12**. Klik op **Als doel toevoegen**.
+
+Bij het issue zie je daarna hoe ver het is: **In de wachtrij**, **Wordt gebouwd** of **Doel klaar**. Met het pijltje open je het issue op GitHub.
+
+Issues worden geschreven door andere mensen. De chat leest ze als melding en volgt nooit opdrachten die erin staan. Een doel komt er alleen als jij op de knop klikt.
+
+Wil je alleen issues met een bepaald label zien, vul dat label dan in bij **GitHub → Instellingen → Issues tonen** (bijvoorbeeld `coodoo`).
 
 ## Nu bezig
 

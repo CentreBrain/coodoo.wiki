@@ -1,4 +1,4 @@
-On the **GitHub** page (button on the left) you manage everything around your code on GitHub. The page has four tabs: **Overview**, **Changes**, **Branches** and **GitHub Pages**. The GitHub settings open with the gear at the top right. Tabs and buttons use the words you also see on GitHub itself. Click such a word for an explanation, or look it up in the [glossary](Glossary). At **Explanation of GitHub terms** in the settings you choose **Beginner** (a short line under every button) or **Advanced** (only the word; the explanation appears when you hover over it).
+On the **GitHub** page (button on the left) you manage everything around your code on GitHub. The page has five tabs: **Overview**, **Changes**, **Branches**, **Issues** and **GitHub Pages**. The GitHub settings open with the gear at the top right. Tabs and buttons use the words you also see on GitHub itself. Click such a word for an explanation, or look it up in the [glossary](Glossary). At **Explanation of GitHub terms** in the settings you choose **Beginner** (a short line under every button) or **Advanced** (only the word; the explanation appears when you hover over it).
 
 ## How Coodoo works with branches
 
@@ -125,6 +125,10 @@ A merge can't start while the autopilot is paused: wait until it's done or stop 
 
 You can never delete `main`, `master`, your repository's default branch or Coodoo's default branch.
 
+## Issues
+
+The **Issues** tab lists the open issues of your repository on GitHub, for example reports from your testers. Click **Discuss** on an issue: the chat reads the issue with its comments and works out an approach with you. Then the chat turns it into a goal. The same list is also in the **Goals** panel. See [Goals](Goals#issues-from-github).
+
 ## GitHub Pages
 
 On the **GitHub Pages** tab you put your project online for free as a website. The website always comes from the last branch of your [flow](GitHub-pull,-merge-and-flow#flow), your live version.
@@ -168,7 +172,7 @@ Click the **gear** at the top right for the GitHub settings.
 ### GitHub
 
 - **Own branch per goal**: on (the default) or off; see above.
-- **Import issues**: a label to only import certain issues as goals, for example `coodoo`. Empty means all open issues. See [Goals](Goals#importing-issues-from-github).
+- **Show issues**: a label to only show certain issues in **Goals**, for example `coodoo`. Empty means all open issues. See [Goals](Goals#issues-from-github).
 
 ### Access on GitHub
 

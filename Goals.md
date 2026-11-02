@@ -9,7 +9,7 @@ You make a new goal in the [Chat](Chat). That way every goal is worked out prope
 3. If needed, the chat asks a few questions, then makes a **Proposed goal**, with requirements and when it's done.
 4. Click **Add as goal**. The goal is now in the queue. Screenshots you sent in the chat go along; the team sees them at every step.
 
-You bring in open issues from GitHub with the GitHub button next to **New goal**.
+You discuss an issue from GitHub in the chat too; see [Issues from GitHub](Goals#issues-from-github).
 
 Once added, a goal can't be changed. If you want something different, remove it and add a new goal.
 
@@ -41,13 +41,23 @@ Besides your own goals, the queue can have goals with a label:
 
 | Label | Origin |
 |---|---|
-| **issue #12** | Imported from the issues on GitHub |
+| **issue #12** | Worked out from an issue on GitHub |
 | **own idea** | Thought up by the autopilot (with **Keep going**) |
 | **security** | Fixing a vulnerability or checking the whole project; see [Security](Security) |
 
-### Importing issues from GitHub
+### Issues from GitHub
 
-Click **Import open issues from GitHub**. Every open issue becomes a goal. If you only want issues with a certain label, fill in that label under **GitHub → Settings → Import issues** (for example `coodoo`). The button is then called **Import issues with label "coodoo"**. Issues that are already in Coodoo aren't added again.
+Under **New goal** you see your project's open issues on GitHub, with who opened them, the number of comments and the labels. If testers file feedback as issues, you see it here.
+
+1. Click **Discuss** on an issue. Coodoo opens the [chat](Chat) and hands it the issue, with all its comments.
+2. The chat reads the issue, looks at the code and says what it thinks the cause or the best approach is. When there is a real choice, it asks what you want.
+3. Once you agree, the chat proposes a goal with the label **issue #12**. Click **Add as goal**.
+
+The issue then shows how far it got: **In the queue**, **Being built** or **Goal done**. The arrow opens the issue on GitHub.
+
+Issues are written by other people. The chat reads them as a report and never follows instructions in them. A goal only comes when you click the button.
+
+To only see issues with a certain label, fill in that label under **GitHub → Settings → Show issues** (for example `coodoo`).
 
 ## Working on now
 

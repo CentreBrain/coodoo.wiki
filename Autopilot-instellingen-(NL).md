@@ -40,7 +40,7 @@ Een paar projectinstellingen staan op een andere plek, omdat ze daar beter passe
 
 | Instelling | Waar |
 |---|---|
-| **Eigen branch per doel** en **Issues importeren** | **GitHub → Instellingen** |
+| **Eigen branch per doel** en **Issues tonen** | **GitHub → Instellingen** |
 | De standaardbranch (**Maak standaard**) | **GitHub → Instellingen → Branches** |
 | Wie welke rol heeft | Venster **Team** |
 | **Startopdracht** | Venster **App** |

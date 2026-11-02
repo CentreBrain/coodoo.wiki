@@ -33,6 +33,41 @@ Coodoo found nothing, or got it wrong? Click **Let Claude find out** (or Codex).
 
 If you know it, fill in the command under **Start command**, for example `npm run dev`. Leave the field empty to let Coodoo decide again.
 
+## Sharing with others (Cloudflare Tunnel)
+
+Want someone else to test your website, even when they are not on your network? Start your app and, in the **App** window, click **Share through tunnel** next to **Share**. Coodoo creates an https address through Cloudflare that points to the app on your computer. The button next to it copies the address, so you can pass it on.
+
+- Anyone with the address can use your app while the tunnel is on. Only send it to people who may take a look.
+- The tunnel stops with **Stop tunnel**, when your app stops and when you quit Coodoo.
+- The first time, Coodoo installs Cloudflare's program. It comes from Cloudflare itself and Coodoo checks the download.
+- Only a website can be shared; a desktop app cannot.
+
+Under **Set up tunnel…** you choose between:
+
+| Kind | What you get |
+|---|---|
+| **Quick address** | No account needed. You get a new address on `trycloudflare.com` every time. Handy for showing something quickly. |
+| **Fixed address** | Your own address, like `test.mysite.com`, that stays the same. This needs a (free) Cloudflare account with your own domain; you add them in **Settings → Cloudflare**. |
+
+### Fixed addresses
+
+You manage fixed addresses in one place: **Settings → Cloudflare**. You can add as many as you like there. For each project you choose under **Set up tunnel…** which address it uses, or you keep the quick address.
+
+Adding a fixed address:
+
+1. In **Settings → Cloudflare**, click **Add fixed address** and then **Open Cloudflare**. Go to **Zero Trust → Networks → Tunnels**, click **Create a tunnel**, choose **Cloudflared** and give the tunnel a name.
+2. Cloudflare shows a command to install the tunnel. Copy that whole command and paste it into Coodoo. Coodoo takes the key out of it and stores it encrypted on this computer; you never see it again.
+3. In Cloudflare, click **Next** and add an address: choose a subdomain and your domain. Under **Service** choose **HTTP**, with as URL the address Coodoo shows (for example `localhost:47801`).
+4. Enter the same address in Coodoo, optionally give it a name and click **Save**.
+
+Coodoo gives each fixed address a port of its own on your computer (`localhost:47801`, `47802`…). Coodoo passes that port on to the app of the project that uses the address at that moment. So you change nothing in Cloudflare when you give an address to another project. One address can only be used by one project at a time.
+
+When you add an address, Coodoo picks a port that is free at that moment. If another program uses that port later, **Settings → Cloudflare** shows a warning with the button **Other port**. Coodoo then finds a free port and tells you which address to set as **Service URL** in Cloudflare. You do that last step yourself, because that setting lives in Cloudflare.
+
+The list of addresses travels with your settings to your other computers. The keys do not: on another computer you see **Key missing**, and you paste the command there once more.
+
+Turn on **Start the tunnel by itself once the app runs** if you always want the tunnel while your app runs.
+
 ## Is something missing?
 
 If your app needs Node.js, Python or Java and it isn't on your computer, you'll see that under [Requirements](Requirements). Coodoo installs it with one click.

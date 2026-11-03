@@ -15,6 +15,18 @@ Under **Settings → Programs** (or **Manage** next to Programs on the dashboard
 - **Make standard**: the version Coodoo uses when a project asks for nothing in particular;
 - **Remove**: a version Coodoo installed. Coodoo leaves what was already on your computer alone.
 
+### Services: MySQL, PostgreSQL, Laravel Herd and Docker
+
+Under **Services** in Programs are the databases Coodoo can run itself, without Docker and without an admin password:
+
+- **MySQL** (8.4, the long-term-support version, from mysql.com) and **PostgreSQL** (from Maven Central). Install a version just like a language.
+- The server only listens on your own computer (`127.0.0.1`), with user `root` (MySQL) or `postgres` (PostgreSQL) and no password. The port is 3306 or 5432, or the next free one if that's taken.
+- Choose the database in the **App** panel under **Services**. On **Start app**, Coodoo starts the server and creates a database named after your project folder. Your app settings get `DB_HOST`, `DB_PORT`, `DB_DATABASE` and `DB_USERNAME` suggested.
+- The service's page shows whether it's running, with **Start** and **Stop**. It stops when you quit Coodoo.
+- The data lives per version line in Coodoo's folder. It's kept when you remove or update a version.
+- **Laravel Herd** and **Docker Desktop** have their own installer that asks for your password. So Coodoo doesn't install them itself, but sees whether they're there and takes you to the official site.
+- Once Coodoo finds Herd, the **Laravel Herd** page shows **Services per project**. There you change the port of a service that isn't Coodoo's (Herd Pro, DBngin, Docker) or add your own service.
+
 ### Updates and patches
 
 Every day, Coodoo checks for a newer **patch** of the versions it installed. A patch is a security or bug fix within the same version, such as Node 22.23.4 to 22.23.5 or PHP 8.4.23 to 8.4.24.

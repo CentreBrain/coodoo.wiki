@@ -8,13 +8,14 @@ Ingebouwd zijn:
 |---|---|
 | **Laravel Herd** | Gebruikt de PHP en Composer van Herd. Je app staat op `http://projectnaam.test`. Niet nodig voor PHP zelf: dat zet Coodoo ook klaar onder [Benodigdheden](Benodigdheden-(NL)). |
 | **Docker** | Start `docker compose up -d` voordat je app start, en zet het weer stil als je Coodoo afsluit. |
-| **MySQL**, **PostgreSQL**, **Redis** | Kijkt of de database reageert (poort 3306, 5432 of 6379). Die draait in Herd Pro, DBngin of Docker. |
+| **MySQL**, **PostgreSQL** | Heeft Coodoo een eigen MySQL of PostgreSQL ([Programma's](Benodigdheden-(NL))), dan start Coodoo die en maakt een database voor je project. Anders kijkt Coodoo of de database reageert (poort 3306 of 5432) in Herd Pro, DBngin of Docker. |
+| **Redis** | Kijkt of Redis reageert (poort 6379). Die draait in Herd Pro, DBngin of Docker. |
 
-Onder **Instellingen → Services** zie je welke op deze computer gevonden zijn en of ze draaien.
+Onder **Instellingen → Programma's** zie je in de catalogus welke op deze computer staan. Op de pagina van **Laravel Herd**, bij **Services per project**, zie je of de services draaien.
 
 ### Een andere poort
 
-Gebruikt Herd of je database een andere poort, bijvoorbeeld Herd op 8080 of MySQL op 3307? Klik in **Instellingen → Services** op het potlood bij de service en vul de poort in. Coodoo kijkt dan op die poort of de service draait, en gebruikt hem in het adres (`http://projectnaam.test:8080`) en in de voorstellen voor `.env`. Met **Terug naar …** zet je de gewone poort terug.
+Gebruikt Herd of je database een andere poort, bijvoorbeeld Herd op 8080 of MySQL op 3307? Klik in **Instellingen → Programma's**, op de pagina van **Laravel Herd** bij **Services per project**, op het potlood bij de service en vul de poort in. Coodoo kijkt dan op die poort of de service draait, en gebruikt hem in het adres (`http://projectnaam.test:8080`) en in de voorstellen voor `.env`. Met **Terug naar …** zet je de gewone poort terug.
 
 ## Een service voor je project kiezen
 
@@ -34,7 +35,7 @@ Met **Kiezen…** zet je services aan of uit.
 
 ## Een eigen service
 
-Gebruik je iets anders, zoals DBngin, MAMP of een eigen script? Klik in **Instellingen → Services** op **Eigen service toevoegen** en vul in wat je weet:
+Gebruik je iets anders, zoals DBngin, MAMP of een eigen script? Klik in **Instellingen → Programma's**, op de pagina van **Laravel Herd** bij **Services per project**, op **Eigen service toevoegen** en vul in wat je weet:
 
 - **Map met programma's**: komt vooraan in PATH, voor de agents en je app;
 - **Starten** en **Stoppen**: opdrachten in de projectmap (`{name}` is de naam van de projectmap);

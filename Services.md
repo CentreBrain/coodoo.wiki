@@ -8,13 +8,14 @@ Built in are:
 |---|---|
 | **Laravel Herd** | Uses Herd's PHP and Composer. Your app is at `http://projectname.test`. Not needed for PHP itself: Coodoo also gets that ready under [Requirements](Requirements). |
 | **Docker** | Runs `docker compose up -d` before your app starts, and stops it again when you quit Coodoo. |
-| **MySQL**, **PostgreSQL**, **Redis** | Checks that the database answers (port 3306, 5432 or 6379). It runs in Herd Pro, DBngin or Docker. |
+| **MySQL**, **PostgreSQL** | If Coodoo has its own MySQL or PostgreSQL ([Programs](Requirements)), Coodoo starts it and creates a database for your project. Otherwise Coodoo checks that the database answers (port 3306 or 5432) in Herd Pro, DBngin or Docker. |
+| **Redis** | Checks that Redis answers (port 6379). It runs in Herd Pro, DBngin or Docker. |
 
-Under **Settings → Services** you see which were found on this computer and whether they run.
+Under **Settings → Programs**, the catalogue shows which are on this computer. On the **Laravel Herd** page, under **Services per project**, you see whether the services run.
 
 ### Another port
 
-Does Herd or your database use another port, for example Herd on 8080 or MySQL on 3307? In **Settings → Services**, click the pencil next to the service and fill in the port. Coodoo then checks that port to see whether the service runs, and uses it in the address (`http://projectname.test:8080`) and in the suggestions for `.env`. With **Back to …** you put the usual port back.
+Does Herd or your database use another port, for example Herd on 8080 or MySQL on 3307? In **Settings → Programs**, on the **Laravel Herd** page under **Services per project**, click the pencil next to the service and fill in the port. Coodoo then checks that port to see whether the service runs, and uses it in the address (`http://projectname.test:8080`) and in the suggestions for `.env`. With **Back to …** you put the usual port back.
 
 ## Choosing a service for your project
 
@@ -34,7 +35,7 @@ With **Choose…** you turn services on or off.
 
 ## Your own service
 
-Using something else, such as DBngin, MAMP or your own script? In **Settings → Services**, click **Add your own service** and fill in what you know:
+Using something else, such as DBngin, MAMP or your own script? In **Settings → Programs**, on the **Laravel Herd** page under **Services per project**, click **Add your own service** and fill in what you know:
 
 - **Folder with programs**: goes first on PATH, for the agents and your app;
 - **Start** and **Stop**: commands in the project folder (`{name}` is the project folder's name);

@@ -15,6 +15,18 @@ Onder **Instellingen → Programma's** (of **Beheren** bij Programma's op het da
 - **Standaard maken**: de versie die Coodoo gebruikt als een project niets bijzonders vraagt;
 - **Weghalen**: een versie die Coodoo heeft geïnstalleerd. Wat al op je computer stond, laat Coodoo met rust.
 
+### Services: MySQL, PostgreSQL, Laravel Herd en Docker
+
+Onder **Services** in Programma's staan de databases die Coodoo zelf kan draaien, zonder Docker en zonder beheerderswachtwoord:
+
+- **MySQL** (8.4, de versie met lange ondersteuning, van mysql.com) en **PostgreSQL** (van Maven Central). Installeer een versie zoals een taal.
+- De server luistert alleen op je eigen computer (`127.0.0.1`), met gebruiker `root` (MySQL) of `postgres` (PostgreSQL) en geen wachtwoord. De poort is 3306 of 5432, of de eerstvolgende vrije als die al bezet is.
+- Kies de database in het venster **App** onder **Services**. Bij **App starten** start Coodoo de server en maakt een database met de naam van je projectmap. Je app-instellingen krijgen `DB_HOST`, `DB_PORT`, `DB_DATABASE` en `DB_USERNAME` voorgesteld.
+- Op de pagina van de service zie je of hij draait, met **Starten** en **Stoppen**. Bij het afsluiten van Coodoo stopt hij.
+- De gegevens staan per versielijn in Coodoo's map. Ze blijven bewaard als je een versie weghaalt of bijwerkt.
+- **Laravel Herd** en **Docker Desktop** hebben een eigen installatieprogramma dat om je wachtwoord vraagt. Coodoo installeert ze dus niet zelf, maar ziet of ze er zijn en brengt je naar de officiële site.
+- Zodra Coodoo Herd vindt, staat op de pagina van **Laravel Herd** het blok **Services per project**. Daar pas je de poort aan van een service die niet van Coodoo is (Herd Pro, DBngin, Docker) of voeg je een eigen service toe.
+
 ### Updates en patches
 
 Coodoo kijkt elke dag of er een nieuwere **patch** is van de versies die het heeft geïnstalleerd. Een patch is een veiligheids- of foutoplossing binnen dezelfde versie, zoals Node 22.23.4 naar 22.23.5 of PHP 8.4.23 naar 8.4.24.

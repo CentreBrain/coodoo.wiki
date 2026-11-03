@@ -6,7 +6,7 @@ Built in are:
 
 | Service | What Coodoo does with it |
 |---|---|
-| **Laravel Herd** | Uses Herd's PHP and Composer. Your app is at `http://projectname.test`. |
+| **Laravel Herd** | Uses Herd's PHP and Composer. Your app is at `http://projectname.test`. Not needed for PHP itself: Coodoo also gets that ready under [Requirements](Requirements). |
 | **Docker** | Runs `docker compose up -d` before your app starts, and stops it again when you quit Coodoo. |
 | **MySQL**, **PostgreSQL**, **Redis** | Checks that the database answers (port 3306, 5432 or 6379). It runs in Herd Pro, DBngin or Docker. |
 

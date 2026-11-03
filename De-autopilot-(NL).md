@@ -35,7 +35,7 @@ Heeft het doel een scherm, dan bedenkt de ontwerper hoe het eruit moet zien: ind
 De ontwikkelaar maakt een technisch ontwerp en een plan met taken. Hij schrijft ook op:
 
 - wat de app doet dat extra zorg vraagt (inloggen, betalen, persoonsgegevens…) en welke risico's daarbij horen; zie [Veiligheid](Veiligheid-(NL));
-- welke programma's nodig zijn (Node.js, Python, Java); Coodoo zet die klaar voordat de eerste taak begint; zie [Benodigdheden](Benodigdheden-(NL)).
+- welke programma's nodig zijn (Node.js, Python, Java, PHP); Coodoo zet die klaar voordat de eerste taak begint; zie [Benodigdheden](Benodigdheden-(NL)).
 
 Staat **Plannen vooraf** uit (Autopilot-instellingen), dan valt deze stap weg: het hele doel is dan één taak, en de ontwikkelaar begint er meteen aan.
 

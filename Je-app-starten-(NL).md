@@ -102,7 +102,7 @@ Zet **Tunnel vanzelf starten zodra de app draait** aan als je de tunnel altijd w
 
 ## Ontbreekt er iets?
 
-Heeft je app Node.js, Python of Java nodig en staat dat niet op je computer, dan zie je dat bij [Benodigdheden](Benodigdheden-(NL)). Coodoo installeert het met één klik.
+Heeft je app Node.js, Python, Java of PHP nodig en staat dat niet op je computer, dan zie je dat bij [Benodigdheden](Benodigdheden-(NL)). Coodoo installeert het met één klik.
 
 Mist je app een instelling of sleutel (een `.env`-bestand), dan zie je dat hier met de knop **Invullen**; zie [Instellingen van je app](Instellingen-van-je-app-(NL)).
 

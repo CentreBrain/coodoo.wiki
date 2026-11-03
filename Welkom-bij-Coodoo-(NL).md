@@ -9,7 +9,7 @@ Coodoo is een softwareteam op je computer. Jij vertelt wat je wilt hebben, Coodo
 - **Zelf testen en kijken.** Na elke taak start Coodoo je app, opent hem en kijkt of hij werkt, net als een mens zou doen. Werkt hij niet, dan repareert de ontwikkelaar dat eerst.
 - **Veiligheid als een ervaren ontwikkelaar.** Coodoo let op wachtwoorden in de code, lekken in onderdelen, bekende foute patronen en wat je app per ongeluk weggeeft.
 - **Netjes op GitHub.** Elk doel krijgt zijn eigen branch, commits staan op jouw naam en klaar werk voeg je met een paar klikken samen.
-- **Alles wat nodig is.** Mist je project Node.js, Python of Java, dan zet Coodoo dat zelf klaar.
+- **Alles wat nodig is.** Mist je project Node.js, Python, Java of PHP, dan zet Coodoo dat zelf klaar.
 - **Beschermd.** Vaste veiligheidsregels (failsafes) zorgen dat de agents nooit je repository verwijderen, geschiedenis herschrijven of sleutels lekken.
 
 ## Hoe het in het kort werkt

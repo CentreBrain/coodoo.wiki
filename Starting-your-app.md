@@ -102,7 +102,7 @@ Turn on **Start the tunnel by itself once the app runs** if you always want the 
 
 ## Is something missing?
 
-If your app needs Node.js, Python or Java and it isn't on your computer, you'll see that under [Requirements](Requirements). Coodoo installs it with one click.
+If your app needs Node.js, Python, Java or PHP and it isn't on your computer, you'll see that under [Requirements](Requirements). Coodoo installs it with one click.
 
 If your app is missing a setting or key (an `.env` file), you see it here with the **Fill in** button; see [Your app's settings](Your-app's-settings).
 

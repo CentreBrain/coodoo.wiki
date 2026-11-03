@@ -35,7 +35,7 @@ If the goal has a screen, the designer works out how it should look: layout, col
 The developer makes a technical design and a plan with tasks. It also writes down:
 
 - what the app does that needs extra care (logging in, payments, personal data…) and which risks come with it; see [Security](Security);
-- which programs are needed (Node.js, Python, Java); Coodoo sets those up before the first task starts; see [Requirements](Requirements).
+- which programs are needed (Node.js, Python, Java, PHP); Coodoo sets those up before the first task starts; see [Requirements](Requirements).
 
 With **Plan first** off (Autopilot settings), this step is skipped: the whole goal is one task, and the developer starts on it right away.
 

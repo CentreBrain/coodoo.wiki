@@ -1,9 +1,31 @@
-Om je app te bouwen en te draaien zijn vaak programma's nodig, zoals **Node.js** voor een website, **Python** voor een script of **Java** voor een Android-app. Je hoeft niet uit te zoeken welke en hoe je ze installeert: Coodoo doet dat.
+Om je app te bouwen en te draaien zijn vaak programma's nodig, zoals **Node.js** voor een website, **Python** voor een script, **Java** voor een Android-app of **PHP** voor een Laravel-app. Je hoeft niet uit te zoeken welke en hoe je ze installeert: Coodoo doet dat.
 
 ## Hoe Coodoo weet wat nodig is
 
-- Uit je project zelf: bijvoorbeeld `.nvmrc` of `package.json` (Node.js), `pyproject.toml` of `requirements.txt` (Python), Gradle of Maven (Java).
+- Uit je project zelf: bijvoorbeeld `.nvmrc` of `package.json` (Node.js), `pyproject.toml` of `requirements.txt` (Python), Gradle of Maven (Java), `composer.json` of `artisan` (PHP).
 - Uit het plan: bij elk doel schrijft de ontwikkelaar op wat het werk nodig heeft, met de versie en de reden.
+- Van jou: begin je een nieuw project zonder bestanden, bijvoorbeeld een Laravel-app, klik dan onderaan Benodigdheden op **+ PHP** (of een ander programma). Met **Weghalen** haal je het weer weg.
+
+## Programma's: voor heel Coodoo
+
+Onder **Instellingen → Programma's** (of **Beheren** bij Programma's op het dashboard) zie je Node.js, Python, Java en PHP voor heel Coodoo, ook zonder open project:
+
+- welke versies er op je computer staan, en of Coodoo ze heeft geïnstalleerd;
+- **Installeren**: kies een versie, bijvoorbeeld PHP 8.4 of Node 22. Je kunt meerdere versies naast elkaar hebben;
+- **Standaard maken**: de versie die Coodoo gebruikt als een project niets bijzonders vraagt;
+- **Weghalen**: een versie die Coodoo heeft geïnstalleerd. Wat al op je computer stond, laat Coodoo met rust.
+
+### Updates en patches
+
+Coodoo kijkt elke dag of er een nieuwere **patch** is van de versies die het heeft geïnstalleerd. Een patch is een veiligheids- of foutoplossing binnen dezelfde versie, zoals Node 22.23.4 naar 22.23.5 of PHP 8.4.23 naar 8.4.24.
+
+- Op de tegel staat dan **Update**, en bij de versie de knop **Bijwerken naar …**. De nieuwe patch komt in de plaats van de oude; was de oude de standaard, dan wordt de nieuwe dat.
+- Met **Patches vanzelf installeren** (standaard aan) doet Coodoo dat zelf, op de achtergrond. Niet terwijl de autopilot of je app draait. De oude patch gaat weg bij de volgende start van Coodoo, en je krijgt een melding wat er is bijgewerkt.
+- Met **Nu controleren** kijkt Coodoo meteen.
+- Een nieuwe hoofdversie, zoals Node 24 naast 22, kies je altijd zelf.
+- Bij PHP werkt Coodoo Composer mee bij. Op een Mac en Linux komen nieuwe PHP-patches met elke nieuwe versie van Coodoo; op Windows ziet Coodoo ze meteen.
+
+Alles blijft binnen Coodoo, een beetje zoals bij Docker. De programma's staan in Coodoo's eigen map en alleen Coodoo gebruikt ze: de agents, de terminal in Coodoo, App starten en de opdrachtknoppen krijgen de juiste versie vooraan in hun PATH. Je eigen Terminal en de rest van je computer merken er niets van.
 
 ## Het venster Benodigdheden
 
@@ -17,10 +39,24 @@ Klik op **Installeren** voor één programma, of op **Alles klaarzetten** voor a
 
 ## Veilig en netjes
 
-- Coodoo installeert alleen van de **officiële bron**: nodejs.org, Eclipse Temurin (adoptium.net) voor Java, en Python via uv.
-- Elk bestand wordt gecontroleerd met een controlesom.
+- Coodoo installeert alleen van een **vaste, bekende bron**: nodejs.org, Eclipse Temurin (adoptium.net) voor Java, Python via uv, PHP van static-php-cli (static-php.dev) op een Mac en Linux, en de officiële builds van windows.php.net op Windows, en Composer van getcomposer.org.
+- Elk bestand wordt gecontroleerd met een controlesom. Voor PHP staan die controlesommen in Coodoo zelf; een nieuwere PHP komt dus met een nieuwere Coodoo.
 - Alles komt in Coodoo's **eigen map**. Er is geen beheerderswachtwoord nodig en er verandert niets aan je systeem.
 - De agents en je app gebruiken automatisch de versie die bij je project hoort.
+
+## PHP en Laravel
+
+Voor een PHP-project heb je **geen Laravel Herd** nodig. Coodoo zet PHP en Composer klaar:
+
+- Staat er al een passende PHP op je computer (van Herd, Homebrew of een andere), dan gebruikt Coodoo die.
+- Anders installeert Coodoo zelf PHP 8.3, 8.4 of 8.5, afhankelijk van wat `composer.json` vraagt, met Composer erbij. Dat werkt op een Mac, op Linux en op Windows. Op Windows heeft PHP de Microsoft Visual C++ Runtime nodig; die staat op de meeste pc's al, en anders zegt Coodoo waar je hem haalt.
+- **App starten** start een Laravel-app met `composer run dev` (of `php artisan serve`). Je app staat dan op `http://127.0.0.1:8000`. Ontbreken de onderdelen of de `.env`, dan regelt Coodoo dat eerst.
+
+### Extensies
+
+PHP heeft losse onderdelen, **extensies**, zoals `intl` of `gd`. Coodoo leest uit `composer.json` en `composer.lock` welke je project nodig heeft, en kiest een PHP die ze allemaal heeft. De PHP van Coodoo heeft de gangbare extensies, waaronder `intl`, `gd`, `zip`, `sodium` en de databases MySQL, PostgreSQL en SQLite. Op een Mac en Linux zitten ook `imagick` en `redis` erin; op Windows niet.
+
+Heeft geen enkele PHP een extensie die je project nodig heeft, dan zie je dat in Benodigdheden, met welke extensie het is. Installeer dan Laravel Herd en kies het onder [Services](Services-(NL)). De agents weten welke extensies er zijn en kiezen bij nieuwe code pakketten die daarmee werken.
 
 ## Zelf installeren tijdens de autopilot
 

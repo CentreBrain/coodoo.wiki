@@ -9,7 +9,7 @@ Coodoo is a software team on your computer. You say what you want, and Coodoo ha
 - **Testing and looking for itself.** After every task, Coodoo starts your app, opens it and checks whether it works, just like a person would. If it doesn't work, the developer fixes that first.
 - **Security like an experienced developer.** Coodoo watches for passwords in the code, holes in dependencies, known bad patterns and what your app gives away by accident.
 - **Tidy on GitHub.** Every goal gets its own branch, commits are in your name, and you merge finished work with a few clicks.
-- **Everything it needs.** If your project is missing Node.js, Python or Java, Coodoo sets it up for you.
+- **Everything it needs.** If your project is missing Node.js, Python, Java or PHP, Coodoo sets it up for you.
 - **Protected.** Fixed safety rules (failsafes) make sure the agents never delete your repository, rewrite history or leak keys.
 
 ## How it works in short

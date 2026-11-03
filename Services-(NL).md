@@ -6,7 +6,7 @@ Ingebouwd zijn:
 
 | Service | Wat Coodoo ermee doet |
 |---|---|
-| **Laravel Herd** | Gebruikt de PHP en Composer van Herd. Je app staat op `http://projectnaam.test`. |
+| **Laravel Herd** | Gebruikt de PHP en Composer van Herd. Je app staat op `http://projectnaam.test`. Niet nodig voor PHP zelf: dat zet Coodoo ook klaar onder [Benodigdheden](Benodigdheden-(NL)). |
 | **Docker** | Start `docker compose up -d` voordat je app start, en zet het weer stil als je Coodoo afsluit. |
 | **MySQL**, **PostgreSQL**, **Redis** | Kijkt of de database reageert (poort 3306, 5432 of 6379). Die draait in Herd Pro, DBngin of Docker. |
 

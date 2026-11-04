@@ -33,6 +33,10 @@ Kies bovenaan de periode: **7 dagen**, **30 dagen** (standaard) of **Alles**. Me
 
 De gegevens staan in `.coodoo/logs/steps.jsonl` in je project.
 
+### Op al je computers
+
+Werk je op meer computers aan hetzelfde project, dan telt de pagina Statistieken het werk van al die computers mee. Elke computer zet zijn eigen stappen in je privé-repository [coodoo-settings](App-instellingen-(NL)#op-al-je-computers), één bestand per maand, en haalt die van de andere computers op. Zo wordt niets dubbel geteld. Dat gebeurt samen met je instellingen, elke vijf minuten of met **Nu synchroniseren**. Sleutels en tokens gaan nooit mee: die maakt Coodoo onleesbaar voordat er iets weggaat.
+
 ## Verbruik van je abonnementen
 
 Bovenin de app, naast de status, staan per agent twee balkjes:

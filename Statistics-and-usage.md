@@ -33,6 +33,10 @@ Pick the period at the top: **7 days**, **30 days** (default) or **All**. Use th
 
 The data is in `.coodoo/logs/steps.jsonl` in your project.
 
+### On all your computers
+
+If you work on the same project on more than one computer, the Statistics page counts the work of all of them. Each computer puts its own steps in your private repository [coodoo-settings](App-settings#on-all-your-computers), one file per month, and fetches those of the other computers. That way nothing is counted twice. It happens together with your settings, every five minutes or with **Sync now**. Keys and tokens never go along: Coodoo makes them unreadable before anything leaves.
+
 ## Usage of your subscriptions
 
 At the top of the app, next to the status, there are two small bars per agent:

@@ -27,6 +27,19 @@ Under **Services** in Programs are the databases Coodoo can run itself, without 
 - **Laravel Herd** and **Docker Desktop** have their own installer that asks for your password. So Coodoo doesn't install them itself, but sees whether they're there and takes you to the official site.
 - Once Coodoo finds Herd, the **Laravel Herd** page shows **Services per project**. There you change the port of a service that isn't Coodoo's (Herd Pro, DBngin, Docker) or add your own service.
 
+### Games and 3D: Blender and Unity
+
+Under **Games and 3D** you'll find **Blender** and **Unity**. You install them yourself; Coodoo then finds them by itself and lets the agents work with them, always without a window.
+
+- **Blender** (from blender.org): the agents use it to run Python scripts, make and edit models, export them for a game (for example as `.glb`) and render an image to look at their own work.
+- **Unity** you install with **Unity Hub**, with your own Unity account. The agents write the C# code, let Unity check it and run the tests. Coodoo uses, per project, exactly the Unity version it was made with. If that version isn't on your computer, Coodoo doesn't run Unity on that project, because another version would convert the whole project; install that version through Unity Hub.
+- If Unity reports a license error, sign in to Unity Hub once.
+- The files Unity makes itself (`Library/`, `Temp/`, `Logs/` …) and Blender's backups (`.blend1`) never go into git: Coodoo puts them in `.gitignore`.
+- Blender doesn't run in the agents' sandbox, because it can't reach the graphics card there. Coodoo runs Blender for the agents in a sandbox of its own: Blender may use the graphics card, but it only writes inside the project and has no internet. That also goes for the scripts the agents write for Blender.
+- For Unity, the agents' sandbox only opens up for the folders where Unity keeps its own settings, and for Unity's license and package servers. Nothing else.
+- On the **Preview** page (in the left sidebar) you see the 3D models in your project (`.glb` and `.gltf`). You turn them with the mouse, zoom by scrolling and move them by right-dragging. Below them are the renders the agents made to check their work, newest first. A new export or render shows up by itself.
+- Large files, such as textures, sound and models of more than a few MB, don't belong in git just like that. That needs Git LFS, and Coodoo doesn't handle that yet.
+
 ### Updates and patches
 
 Every day, Coodoo checks for a newer **patch** of the versions it installed. A patch is a security or bug fix within the same version, such as Node 22.23.4 to 22.23.5 or PHP 8.4.23 to 8.4.24.

@@ -27,6 +27,19 @@ Onder **Services** in Programma's staan de databases die Coodoo zelf kan draaien
 - **Laravel Herd** en **Docker Desktop** hebben een eigen installatieprogramma dat om je wachtwoord vraagt. Coodoo installeert ze dus niet zelf, maar ziet of ze er zijn en brengt je naar de officiële site.
 - Zodra Coodoo Herd vindt, staat op de pagina van **Laravel Herd** het blok **Services per project**. Daar pas je de poort aan van een service die niet van Coodoo is (Herd Pro, DBngin, Docker) of voeg je een eigen service toe.
 
+### Games en 3D: Blender en Unity
+
+Onder **Games en 3D** staan **Blender** en **Unity**. Die installeer je zelf; Coodoo vindt ze daarna vanzelf en laat de agents ermee werken, altijd zonder venster.
+
+- **Blender** (van blender.org): de agents draaien er Python-scripts mee, maken en bewerken modellen, exporteren ze voor een game (bijvoorbeeld als `.glb`) en renderen een plaatje om hun werk zelf te bekijken.
+- **Unity** installeer je met **Unity Hub**, met je eigen Unity-account. De agents schrijven de C#-code, laten Unity die controleren en draaien de tests. Coodoo gebruikt per project precies de Unity-versie waarmee het gemaakt is. Staat die versie niet op je computer, dan draait Coodoo Unity niet op dat project, want een andere versie zet het hele project om; installeer dan die versie via Unity Hub.
+- Meldt Unity een licentiefout, log dan één keer in bij Unity Hub.
+- De bestanden die Unity zelf maakt (`Library/`, `Temp/`, `Logs/` …) en de reservekopieën van Blender (`.blend1`) gaan nooit mee in git: Coodoo zet ze in `.gitignore`.
+- Blender draait niet in de zandbak van de agents, want daar kan hij niet bij de grafische kaart. Coodoo draait Blender voor de agents in een eigen zandbak: Blender mag de grafische kaart gebruiken, maar schrijft alleen in het project en heeft geen internet. Dat geldt ook voor de scripts die de agents voor Blender schrijven.
+- Voor Unity gaat de zandbak van de agents alleen open voor de mappen waarin Unity zijn eigen instellingen bewaart, en voor de licentie- en pakketservers van Unity. Verder niets.
+- Op de pagina **Preview** (in de zijbalk links) zie je de 3D-modellen in je project (`.glb` en `.gltf`). Je draait ze met de muis rond, zoomt met scrollen en schuift door rechts te slepen. Daaronder staan de renders die de agents maakten om hun werk te controleren, de nieuwste eerst. Een nieuwe export of render verschijnt vanzelf.
+- Grote bestanden, zoals textures, geluid en modellen van meer dan een paar MB, horen niet zomaar in git. Daarvoor is Git LFS nodig, en dat regelt Coodoo nog niet.
+
 ### Updates en patches
 
 Coodoo kijkt elke dag of er een nieuwere **patch** is van de versies die het heeft geïnstalleerd. Een patch is een veiligheids- of foutoplossing binnen dezelfde versie, zoals Node 22.23.4 naar 22.23.5 of PHP 8.4.23 naar 8.4.24.

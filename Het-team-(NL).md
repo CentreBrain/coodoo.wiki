@@ -23,11 +23,28 @@ Per agent zie je:
 - **Versie**, en een melding als er een nieuwere versie is; zie [Updates](App-instellingen-(NL)#updates);
 - **Invoer** en **Uitvoer**: de tokens van dit project;
 - **Kosten**: wat het werk ongeveer kostte; zie [Statistieken](Statistieken-en-verbruik-(NL));
-- **Context**: hoe vol het geheugen van de agent was bij de laatste stap.
+- **Context**: hoe vol het geheugen van de agent was bij de laatste stap;
+- **Hulpagents**: de tokens van zijn hulpagents, apart van die van hemzelf (alleen als hij ze gebruikte).
 
 ### Context en compacteren
 
 Een AI kan maar een beperkte hoeveelheid tekst tegelijk overzien: het **contextvenster**. Als dat vol raakt, vat de agent zijn gesprek samen (**compacteren**) zodat hij verder kan. De kaart toont hoe vaak dat gebeurde en wanneer voor het laatst. Hoe groot het venster is en wanneer er gecompacteerd wordt, stel je in bij [Instellingen → Context](App-instellingen-(NL)#context).
+
+## Hulpagents
+
+Bij **onderzoek** en **code review** mag Claude hulpagents starten. Een hulpagent krijgt één vraag, bijvoorbeeld "waar zit de login-code", zoekt het antwoord op en geeft alleen dat antwoord terug. Zo blijft het geheugen van Claude zelf leeg voor het echte werk, en kan hij een paar dingen tegelijk laten uitzoeken.
+
+Hulpagents zijn aan vaste grenzen gebonden:
+
+- Ze **lezen alleen**: ze kunnen geen bestanden aanpassen en geen opdrachten uitvoeren.
+- Ze werken op een **lichter model**, zodat ze weinig van je abonnement gebruiken.
+- **Hooguit 3 tegelijk en 10 per stap.** Vraagt Claude er meer, dan weigert Coodoo dat en doet Claude het zelf.
+- Een hulpagent kan **zelf geen hulpagents starten**.
+- Bij **ontwikkeling** en **design** zijn er geen hulpagents: twee agents die tegelijk dezelfde bestanden aanpassen, zitten elkaar in de weg. Codex gebruikt geen hulpagents.
+
+Op de agentkaart zie je tijdens een stap welke hulpagents bezig zijn, wat ze nu doen en hoeveel er van de 10 al gebruikt zijn. In het venster **Run** staan ze ingesprongen onder de agent: wanneer ze startten, wanneer ze klaar waren en hun antwoord. Ook een geweigerde hulpagent staat daar, met de reden.
+
+Wil je geen hulpagents, zet ze dan uit bij **Instellingen → Agents → Hulpagents**.
 
 ## Model en denkkracht
 

@@ -32,19 +32,48 @@ Een AI kan maar een beperkte hoeveelheid tekst tegelijk overzien: het **contextv
 
 ## Hulpagents
 
-Bij **onderzoek** en **code review** mag Claude hulpagents starten. Een hulpagent krijgt één vraag, bijvoorbeeld "waar zit de login-code", zoekt het antwoord op en geeft alleen dat antwoord terug. Zo blijft het geheugen van Claude zelf leeg voor het echte werk, en kan hij een paar dingen tegelijk laten uitzoeken.
+Bij **onderzoek** en **code review** mag Claude hulpagents starten. Een hulpagent krijgt één taak, geeft alleen het antwoord terug, en houdt zo het geheugen van Claude zelf vrij voor het echte werk. Er zijn twee soorten, elk op het model dat bij het werk past. Dit is de standaard:
+
+| Soort | Model | Waarvoor | Wanneer |
+|---|---|---|---|
+| **Verkenner** | Haiku, het lichtste en goedkoopste | Opzoeken: "waar zit de login-code", "welke bestanden gebruiken dit" | Bij onderzoek en review |
+| **Controleur** | Eén stap lichter dan Claude zelf, hooguit Sonnet | Nadenken over één afgebakend stuk: "is deze query veilig", "welke randgevallen mist deze functie" | Alleen bij review |
+
+Claude begint altijd met een verkenner. Een controleur komt alleen in actie voor wat echt nadenken vraagt, of als een verkenner het niet zeker wist. Een hulpagent is nooit zwaarder dan Claude zelf: draait Claude op Sonnet, dan wordt de controleur Haiku.
 
 Hulpagents zijn aan vaste grenzen gebonden:
 
 - Ze **lezen alleen**: ze kunnen geen bestanden aanpassen en geen opdrachten uitvoeren.
-- Ze werken op een **lichter model**, zodat ze weinig van je abonnement gebruiken.
-- **Hooguit 3 tegelijk en 10 per stap.** Vraagt Claude er meer, dan weigert Coodoo dat en doet Claude het zelf.
-- Een hulpagent kan **zelf geen hulpagents starten**.
-- Bij **ontwikkeling** en **design** zijn er geen hulpagents: twee agents die tegelijk dezelfde bestanden aanpassen, zitten elkaar in de weg. Codex gebruikt geen hulpagents.
+- **Verkenners:** hooguit 3 tegelijk en 10 per stap. **Controleurs:** hooguit 1 tegelijk en 3 per stap. Vraagt Claude er meer, dan weigert Coodoo dat en doet Claude het zelf.
+- Alleen de twee soorten van Coodoo mogen starten. Een hulpagent kan **zelf geen hulpagents starten**.
+- Standaard zijn er bij **ontwikkeling** en **design** geen hulpagents.
 
-Op de agentkaart zie je tijdens een stap welke hulpagents bezig zijn, wat ze nu doen en hoeveel er van de 10 al gebruikt zijn. In het venster **Run** staan ze ingesprongen onder de agent: wanneer ze startten, wanneer ze klaar waren en hun antwoord. Ook een geweigerde hulpagent staat daar, met de reden.
+Op de agentkaart zie je tijdens een stap welke hulpagents bezig zijn, met hun soort en model, wat ze nu doen, en hoeveel er per soort al gebruikt zijn. In het venster **Run** staan ze ingesprongen onder de agent: wanneer ze startten, wanneer ze klaar waren en hun antwoord. Ook een geweigerde hulpagent staat daar, met de reden.
 
-Wil je geen hulpagents, zet ze dan uit bij **Instellingen → Agents → Hulpagents**.
+### Zelf instellen
+
+Bij **Instellingen → Agents → Hulpagents** pas je de standaard aan. Per soort kies je:
+
+- het **model**: **Automatisch** (de regel hierboven), **Haiku**, **Sonnet** of **Opus**. Een zwaarder model geeft betere antwoorden, maar kost meer van je abonnement;
+- hoeveel er **tegelijk** mogen lopen (1 tot 5) en hoeveel **per stap** (1 tot 20);
+- bij welke **rollen** ze mogen: onderzoek, review, ontwikkeling en design. Zet je alle rollen uit, dan staat die soort uit. Hulpagents lezen alleen, dus ook bij ontwikkeling zitten ze de bouwer niet in de weg.
+
+Met de schakelaar **Hulpagents** zet je ze helemaal uit; Claude doet dan alles zelf. **Standaard herstellen** zet alles terug zoals hierboven.
+
+### Hulpagents bij Codex
+
+Bovenaan het blok kies je **Claude Code** of **Codex**: beide hebben hun eigen instellingen, met dezelfde standaard. Codex heeft vier soorten modellen, van zwaar naar licht: **Astra**, **Sol**, **Terra** en **Luna**. **Automatisch** zet een verkenner op Luna en een controleur één stap lichter dan Codex zelf.
+
+Codex heeft zelf al hulpagents en zet die standaard aan, op zijn eigen zware model. Coodoo zet ze uit in elke stap waar jij geen hulpagents hebt gekozen.
+
+Bij Codex kan Coodoo minder afdwingen dan bij Claude:
+
+- er is geen maximum **per stap**;
+- **Tegelijk** geldt voor alle soorten samen;
+- een hulpagent heeft dezelfde rechten als de stap. Coodoo vraagt hem alleen te lezen, maar kan het niet tegenhouden als hij toch iets aanpast;
+- de ingebouwde hulpagents van Codex kan Coodoo niet weigeren. Codex krijgt de opdracht alleen die van Coodoo te gebruiken.
+
+In het Team-paneel en het venster **Run** zie je ook de hulpagents van Codex, met hun soort, hun antwoord en hun tokens.
 
 ## Model en denkkracht
 

@@ -38,6 +38,7 @@
 - [Project vault](Project-vault)
 - [Your app's settings](Your-app's-settings)
 - [Services](Services)
+- [Remote control](Remote-control)
 
 **Insight**
 
@@ -94,6 +95,7 @@
 - [Projectkluis](Projectkluis-(NL))
 - [Instellingen van je app](Instellingen-van-je-app-(NL))
 - [Services](Services-(NL))
+- [Remote control](Remote-control-(NL))
 
 **Inzicht**
 

@@ -1,5 +1,7 @@
 Coodoo's screen looks like a development environment such as IntelliJ: a bar at the top, narrow strips with buttons along the sides, and tabs in the middle. Below we go through all of it.
 
+> **Rather in the app itself?** Click **Tour of the app** at the top of the documentation, or **Tour** on the welcome screen. Coodoo then highlights each part step by step. The tour is optional: Coodoo offers it once, and you can always skip or stop it.
+
 ## The bar at the top
 
 From left to right:

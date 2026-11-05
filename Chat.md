@@ -36,6 +36,17 @@ When the chat turns it into a goal, the image goes along: the agents see it at e
 
 > **Note:** the first time, macOS asks for permission for **Screen Recording**. Coodoo explains where to give it. After that, Coodoo has to restart once.
 
+## Talking instead of typing
+
+Click the **microphone** next to the text box and talk. Click again to stop: your text appears in the text box, so you can read it over or change it before you send it. **Esc** throws a recording away.
+
+- Coodoo turns your voice into text with **Whisper**, on your own computer. Your recording goes nowhere, and it works without internet too.
+- It works in almost any language. By default Coodoo expects the language Coodoo itself is in. If you speak another language, choose it under **Settings → General → Language you speak**. With **Automatic**, Whisper chooses by itself, but Dutch with many English technical words is then sometimes taken for English.
+- The first time, Coodoo fetches the speech model (about 250 MB). After that it starts right away.
+- A recording stops by itself after five minutes.
+- On a Mac, macOS asks the first time whether Coodoo may use the microphone. If you said no, turn it on in **System Settings → Privacy & Security → Microphone**. On Windows it's under **Settings → Privacy & security → Microphone**.
+- On a Mac with an Intel chip, Coodoo's speech recognition doesn't work. Use macOS dictation there: click in the text box and press the **Fn** key twice.
+
 ## From idea to goal
 
 You always make new goals here, in the chat. Say what you want or brainstorm about it. Once the idea is clear, the chat suggests a goal: a **Proposed goal** card with a title and a worked-out description, with requirements and when it's done.

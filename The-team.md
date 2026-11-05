@@ -32,19 +32,48 @@ An AI can only keep a limited amount of text in view at once: the **context wind
 
 ## Helper agents
 
-When **researching** and during **code review**, Claude may start helper agents. A helper agent gets one question, for example "where is the login code", looks up the answer and returns only that answer. That keeps Claude's own memory free for the real work, and lets it have a few things looked up at the same time.
+When **researching** and during **code review**, Claude may start helper agents. A helper agent gets one task and returns only the answer, which keeps Claude's own memory free for the real work. There are two kinds, each on the model that suits the work. This is the standard:
+
+| Kind | Model | For | When |
+|---|---|---|---|
+| **Explorer** | Haiku, the lightest and cheapest | Looking things up: "where is the login code", "which files use this" | Research and review |
+| **Checker** | One step lighter than Claude itself, at most Sonnet | Thinking over one bounded piece: "is this query safe", "which edge cases does this function miss" | Review only |
+
+Claude always starts with an explorer. A checker only comes in for what really needs thinking over, or when an explorer wasn't sure. A helper is never stronger than Claude itself: if Claude runs on Sonnet, the checker becomes Haiku.
 
 Helper agents have fixed limits:
 
 - They **only read**: they can't change files or run commands.
-- They run on a **lighter model**, so they use little of your subscription.
-- **At most 3 at the same time and 10 per step.** If Claude asks for more, Coodoo refuses and Claude does it itself.
-- A helper agent **can't start helper agents** of its own.
-- There are no helper agents for **development** and **design**: two agents changing the same files at the same time get in each other's way. Codex doesn't use helper agents.
+- **Explorers:** at most 3 at the same time and 10 per step. **Checkers:** at most 1 at the same time and 3 per step. If Claude asks for more, Coodoo refuses and Claude does it itself.
+- Only Coodoo's two kinds may start. A helper agent **can't start helper agents** of its own.
+- By default there are no helper agents for **development** and **design**.
 
-During a step, the agent card shows which helper agents are running, what they're doing now and how many of the 10 have been used. In the **Run** window they appear indented under the agent: when they started, when they finished and their answer. A refused helper agent is there too, with the reason.
+During a step, the agent card shows which helper agents are running, with their kind and model, what they're doing now, and how many of each kind have been used. In the **Run** window they appear indented under the agent: when they started, when they finished and their answer. A refused helper agent is there too, with the reason.
 
-If you don't want helper agents, switch them off under **Settings → Agents → Helper agents**.
+### Setting it yourself
+
+Under **Settings → Agents → Helper agents** you adjust the standard. For each kind you choose:
+
+- the **model**: **Automatic** (the rule above), **Haiku**, **Sonnet** or **Opus**. A stronger model gives better answers, but uses more of your subscription;
+- how many may run **at the same time** (1 to 5) and how many **per step** (1 to 20);
+- for which **roles** they may run: research, review, development and design. If you switch all roles off, that kind is off. Helper agents only read, so even during development they don't get in the builder's way.
+
+The **Helper agents** switch turns them off entirely; Claude then does everything itself. **Restore the standard** puts everything back as above.
+
+### Helper agents with Codex
+
+At the top of the block you choose **Claude Code** or **Codex**: each has its own settings, with the same standard. Codex has four kinds of models, from heavy to light: **Astra**, **Sol**, **Terra** and **Luna**. **Automatic** puts an explorer on Luna and a checker one step lighter than Codex itself.
+
+Codex has helper agents of its own and switches them on by default, on its own heavy model. Coodoo switches them off in every step where you didn't choose helper agents.
+
+With Codex, Coodoo can enforce less than with Claude:
+
+- there's no maximum **per step**;
+- **At the same time** counts all kinds together;
+- a helper agent has the same rights as the step. Coodoo asks it to only read, but can't stop it if it changes something anyway;
+- Coodoo can't refuse Codex's built-in helper agents. Codex is told to use only Coodoo's.
+
+In the Team panel and the **Run** window you also see Codex's helper agents, with their kind, their answer and their tokens.
 
 ## Model and effort
 

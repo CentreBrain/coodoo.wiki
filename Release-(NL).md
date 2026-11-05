@@ -31,6 +31,32 @@ De branch waaruit je uitbrengt, meestal `main`.
 - **Op deze computer**: gratis. Vul het **Bouwcommando** in, of klik op **Voorstel invullen** zodat Coodoo het voorstelt.
 - **Op GitHub (Actions)**: GitHub bouwt het. Vul de **Naam van de workflow** in (standaard `release.yml`). De workflow moet met de hand te starten zijn (`workflow_dispatch`) en een invoer `tag` hebben.
 
+### Voor welke platformen? (desktop-apps)
+
+Herkent Coodoo een desktop-app, dan kies je hier voor welke platformen hij gebouwd wordt: **Windows**, **macOS** en **Linux**, ook meerdere tegelijk. Coodoo stelt het bouwcommando en de bestanden voor de release dan zelf samen; die hoef je niet in te vullen. Wil je dat toch zelf doen, zet dan alle platformen uit.
+
+Coodoo herkent:
+
+| Soort app | Wat op welke computer kan |
+|---|---|
+| **Electron (electron-builder)** | macOS op een Mac; Windows op Windows en op een Mac; Linux op Linux |
+| **Electron (Forge)**, **Tauri**, **Flutter** | Alleen het platform van de computer waarop je bouwt |
+| **.NET** | Alle platformen vanaf elke computer, behalve WPF en Windows Forms (alleen Windows) |
+
+Bij elk platform staat of het **Op deze computer** kan. Wat hier niet kan, slaat Coodoo bij een release over; dat bouw je op een andere computer, of met GitHub Actions. Flutter- en .NET-builds gaan als zip in de release.
+
+### Ondertekenen
+
+Een ondertekende app opent zonder waarschuwing van macOS of Windows. Kies per platform welk certificaat erbij hoort:
+
+- **macOS: Developer ID**, om de app te ondertekenen;
+- **macOS: notarisatie bij Apple**, zodat macOS hem zonder vragen opent;
+- **Windows: codesigning-certificaat**.
+
+Coodoo kan ondertekenen voor **Electron (electron-builder)**, en voor macOS bij **Tauri**. Zonder certificaat wordt de app gewoon gebouwd, maar niet ondertekend.
+
+De certificaten zelf voeg je toe bij **Instellingen → Certificaten**. Ze gelden voor al je projecten. Je kiest er een bestand voor (.p12 of .pfx met het wachtwoord, of voor de notarisatie een .p8-sleutel met de Key ID en de Issuer ID). Coodoo controleert of het wachtwoord past en bewaart bestand en wachtwoord versleuteld in de kluis van Coodoo. Via coodoo-settings komen ze ook op je andere gekoppelde computers. Coodoo laat ze nooit meer zien; tijdens het bouwen staan ze even in een afgeschermde tijdelijke map, die daarna weer weg is.
+
 ### Welke bestanden komen in de release?
 
 Patronen voor de bestanden die mee moeten, zoals `dist/*.dmg` of `build/*.zip`.
@@ -46,6 +72,17 @@ Heeft de build sleutels nodig (bijvoorbeeld om je app te ondertekenen)? Kies per
 | **GitHub, in deze repository** | Niets extra |
 | **GitHub, in een andere repository** | De **Repository**, en een token: **Mijn GitHub-login in Coodoo** of een token uit de kluis |
 | **Eigen opslag (S3)** | Bucket, **Regio**, eventueel het **Adres van de opslag** (voor Cloudflare R2, DigitalOcean Spaces of MinIO), een **Map in de bucket** (standaard `{tag}/`) en de toegangssleutels uit de kluis |
+
+## Als een build mislukt
+
+Mislukt het bouwen, dan laat Coodoo direct een agent uitzoeken wat er misging. Je ziet het onder de melding op de Release-pagina, eerst als **zoekt uit wat er misging…**, daarna met:
+
+- **Wat er misging**: de oorzaak, in gewone taal;
+- **Zo los je het op** of **Zo lost het team het op**: de stappen.
+
+De agent leest het logboek en je project, maar past niets aan. Sleutels en wachtwoorden staan in het logboek al als `REDACTED`, dus die ziet hij niet.
+
+Zit de oplossing in de code of de build-instellingen van je project, dan staat er een knop **Laat het team het oplossen**. Die zet de oplossing als doel in de wachtrij; start daarna de autopilot en probeer de release opnieuw. Ligt het buiten je project (een programma dat ontbreekt, een certificaat, inloggen), dan zegt de agent wat jij moet doen.
 
 ## Een versie uitbrengen
 

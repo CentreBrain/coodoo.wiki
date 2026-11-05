@@ -1,5 +1,7 @@
 Het scherm van Coodoo lijkt op dat van een ontwikkelomgeving zoals IntelliJ: een balk bovenin, smalle stroken met knoppen aan de zijkanten, en in het midden tabbladen. Hieronder lopen we alles langs.
 
+> **Liever in de app zelf?** Klik bovenaan de documentatie op **Rondleiding door de app**, of op **Rondleiding** in het welkomstscherm. Coodoo licht dan elk onderdeel stap voor stap op. De rondleiding is vrijblijvend: Coodoo biedt hem één keer aan, en je kunt hem altijd overslaan of stoppen.
+
 ## De balk bovenin
 
 Van links naar rechts:

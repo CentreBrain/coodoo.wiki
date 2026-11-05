@@ -16,6 +16,26 @@ A command shows up as a card with a short explanation and the **Let Coodoo do th
 
 Coodoo uses the Node, Python or Java it installed for this project (see [Requirements](Requirements)), and the keys from [Your app's settings](Your-app's-settings).
 
+
+## Several commands from the team
+
+When two or more commands wait under **Coodoo needs you**, a light agent looks them over first. It only reads in your project and changes nothing.
+
+- **In order, numbered.** The commands are in the order they must run, for example installing first and then updating the database. Each one says why in one sentence.
+- **Run all** runs them one by one, in that order. If one fails, Coodoo stops there and shows which one it was. The commands after it don't run then.
+- **Probably not needed any more.** Commands that were already done, are duplicates or became unnecessary through later work are listed apart at the bottom, with the reason. They only go away when you click **Skip** or **Skip all**: the agent can be wrong.
+- When a new command comes in, Coodoo looks the list over again. With **Look again** you do that yourself.
+
+## When the work waits for a command
+
+The team says for each command whether the next work has to wait for it, such as a database migration that later goals build on. Such a command shows **Work waits for this**.
+
+- The autopilot then **pauses** after that goal, and you get a notification, also on your phone with [Remote control](Remote-control).
+- Once you run the command or click **Not needed**, **the autopilot carries on by itself**.
+- Want to go on without the command first? Click **Start**. The autopilot only pauses again at a next command the work waits for.
+
+Other commands don't hold the autopilot up: they stay ready until you have time.
+
 ## What Coodoo won't run
 
 Coodoo checks every command first. It only runs developer tools (such as npm, npx, pnpm, yarn, pip, python or cargo) and refuses:

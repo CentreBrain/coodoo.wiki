@@ -36,6 +36,17 @@ Maakt de chat er een doel van, dan gaat de afbeelding mee: de agents zien hem bi
 
 > **Let op:** de eerste keer vraagt macOS om toestemming voor **Schermopname**. Coodoo legt uit waar je die geeft. Daarna moet Coodoo één keer opnieuw starten.
 
+## Inspreken in plaats van typen
+
+Klik op de **microfoon** naast het tekstvak en praat. Klik nog een keer om te stoppen: je tekst verschijnt in het tekstvak, zodat je hem nog kunt nalezen of aanpassen voordat je hem verstuurt. Met **Esc** gooi je een opname weg.
+
+- Coodoo zet je stem om in tekst met **Whisper**, op je eigen computer. Je opname gaat nergens heen en het werkt ook zonder internet.
+- Het werkt in bijna elke taal. Standaard verwacht Coodoo de taal waarin Coodoo zelf staat. Spreek je een andere taal, kies die dan bij **Instellingen → Algemeen → Taal van je stem**. Met **Automatisch** kiest Whisper zelf, maar Nederlands met veel Engelse vakwoorden houdt het dan soms voor Engels.
+- De eerste keer haalt Coodoo het spraakmodel op (ongeveer 250 MB). Daarna start het direct.
+- Een opname stopt vanzelf na vijf minuten.
+- Op een Mac vraagt macOS de eerste keer of Coodoo de microfoon mag gebruiken. Zei je nee, zet het dan aan bij **Systeeminstellingen → Privacy en beveiliging → Microfoon**. Op Windows staat het bij **Instellingen → Privacy en beveiliging → Microfoon**.
+- Op een Mac met een Intel-chip werkt de spraakherkenning van Coodoo niet. Gebruik daar het dicteren van macOS: klik in het tekstvak en druk twee keer op de **Fn**-toets.
+
 ## Van idee naar doel
 
 Nieuwe doelen maak je altijd hier, in de chat. Vertel wat je wilt of brainstorm erover. Als het idee helder is, stelt de chat een doel voor: een kaart **Voorstel voor een doel** met een titel en een uitgewerkte omschrijving, met eisen en wanneer het klaar is.

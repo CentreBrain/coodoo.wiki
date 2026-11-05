@@ -31,6 +31,32 @@ The branch you release from, usually `main`.
 - **On this computer**: free. Fill in the **Build command**, or click **Fill in a suggestion** to have Coodoo suggest one.
 - **On GitHub (Actions)**: GitHub builds it. Fill in the **Workflow name** (`release.yml` by default). The workflow has to be startable by hand (`workflow_dispatch`) and have a `tag` input.
 
+### For which platforms? (desktop apps)
+
+If Coodoo recognises a desktop app, you choose here which platforms to build it for: **Windows**, **macOS** and **Linux**, several at once too. Coodoo then puts the build command and the release files together itself; you don't need to fill them in. If you'd rather do that yourself, switch all platforms off.
+
+Coodoo recognises:
+
+| Kind of app | What can be built where |
+|---|---|
+| **Electron (electron-builder)** | macOS on a Mac; Windows on Windows and on a Mac; Linux on Linux |
+| **Electron (Forge)**, **Tauri**, **Flutter** | Only the platform of the computer you build on |
+| **.NET** | Every platform from any computer, except WPF and Windows Forms (Windows only) |
+
+Each platform shows whether it works **On this computer**. What can't be built here, Coodoo skips in a release; you build that on another computer, or with GitHub Actions. Flutter and .NET builds go into the release as a zip.
+
+### Signing
+
+A signed app opens without a warning from macOS or Windows. Choose per platform which certificate goes with it:
+
+- **macOS: Developer ID**, to sign the app;
+- **macOS: notarization by Apple**, so macOS opens it without questions;
+- **Windows: code-signing certificate**.
+
+Coodoo can sign for **Electron (electron-builder)**, and for macOS with **Tauri**. Without a certificate the app is still built, just not signed.
+
+You add the certificates themselves under **Settings → Certificates**. They're for all your projects. You choose a file for each (a .p12 or .pfx with its password, or for notarization a .p8 key with the Key ID and the Issuer ID). Coodoo checks that the password fits and keeps the file and password encrypted in Coodoo's vault. Through coodoo-settings they reach your other linked computers too. Coodoo never shows them again; while building they sit briefly in a shielded temporary folder, which is removed afterwards.
+
 ### Which files go into the release?
 
 Patterns for the files that should be included, like `dist/*.dmg` or `build/*.zip`.
@@ -46,6 +72,17 @@ Does the build need keys (for example to sign your app)? For each variable, pick
 | **GitHub, in this repository** | Nothing extra |
 | **GitHub, in another repository** | The **Repository**, and a token: **My GitHub login in Coodoo** or a token from the vault |
 | **Your own storage (S3)** | Bucket, **Region**, optionally the **Storage address** (for Cloudflare R2, DigitalOcean Spaces or MinIO), a **Folder in the bucket** (`{tag}/` by default) and the access keys from the vault |
+
+## When a build fails
+
+If building fails, Coodoo has an agent find out right away what went wrong. You see it under the message on the Release page, first as **is finding out what went wrong…**, then with:
+
+- **What went wrong**: the cause, in plain language;
+- **How to fix it** or **How the team fixes it**: the steps.
+
+The agent reads the log and your project, but changes nothing. Keys and passwords are already shown as `REDACTED` in the log, so it doesn't see them.
+
+If the fix is in your project's code or build settings, there's a **Let the team fix it** button. It puts the fix in the queue as a goal; then start the autopilot and try the release again. If it's outside your project (a missing program, a certificate, signing in), the agent tells you what to do.
 
 ## Releasing a version
 

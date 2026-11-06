@@ -15,6 +15,12 @@ Een website opent met **Openen in je browser**. Een desktop-app opent vanzelf in
 
 In het venster **App** zie je ook wat de app laat zien terwijl hij draait (de uitvoer). Verder: **Stoppen** en **Opnieuw starten**. Sluit je Coodoo af, dan stopt je app ook.
 
+## Poort bezet?
+
+Gebruikt een ander programma de poort van je app al, dan start Coodoo je app vanzelf opnieuw op de eerstvolgende vrije poort. In de uitvoer staat bijvoorbeeld: "Poort 3000 is bezet; Coodoo start de app opnieuw op poort 3001". De nieuwe poort geeft Coodoo door op de manier die het programma begrijpt: `PORT` voor de meeste Node-apps, `--port` voor Vite, Next, Nuxt, Astro en Angular, en het poortnummer voor Django en Laravel.
+
+Luistert je app vast naar één poort, dan lukt dat niet. Coodoo zegt dat dan. Vraag het team de app de poort uit `PORT` te laten lezen, of stop het programma dat de poort gebruikt.
+
 ## Hoe weet Coodoo hoe je app start?
 
 Elk project start anders. Coodoo zoekt het in deze volgorde uit:

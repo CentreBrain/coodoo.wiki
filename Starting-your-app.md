@@ -15,6 +15,12 @@ A website opens with **Open in your browser**. A desktop app opens by itself in 
 
 In the **App** panel you also see what the app prints while it runs (the output). There are also **Stop** and **Restart**. When you quit Coodoo, your app stops too.
 
+## Port taken?
+
+If another program already uses your app's port, Coodoo starts your app again by itself on the next free port. The output says, for example: "Port 3000 is taken; Coodoo starts the app again on port 3001". Coodoo hands the new port over the way the program understands it: `PORT` for most Node apps, `--port` for Vite, Next, Nuxt, Astro and Angular, and the port number for Django and Laravel.
+
+If your app always listens on one fixed port, that doesn't work. Coodoo says so. Ask the team to have the app read its port from `PORT`, or stop the program that uses the port.
+
 ## How does Coodoo know how your app starts?
 
 Every project starts differently. Coodoo figures it out in this order:

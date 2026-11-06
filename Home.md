@@ -17,6 +17,7 @@ Welcome to the Coodoo manual: the same help that is built into the app (press **
 
 - [The autopilot](The-autopilot)
 - [Goals](Goals)
+- [Tasks](Tasks)
 - [The team](The-team)
 - [Chat](Chat)
 - [Starting your app](Starting-your-app)
@@ -76,6 +77,7 @@ De handleiding van Coodoo, dezelfde als in de app (druk op **F1**).
 
 - [De autopilot](De-autopilot-(NL))
 - [Doelen](Doelen-(NL))
+- [Taken](Taken-(NL))
 - [Het team](Het-team-(NL))
 - [Chat](Chat-(NL))
 - [Je app starten](Je-app-starten-(NL))

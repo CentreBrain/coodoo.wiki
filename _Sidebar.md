@@ -13,6 +13,7 @@
 
 - [The autopilot](The-autopilot)
 - [Goals](Goals)
+- [Tasks](Tasks)
 - [The team](The-team)
 - [Chat](Chat)
 - [Starting your app](Starting-your-app)
@@ -70,6 +71,7 @@
 
 - [De autopilot](De-autopilot-(NL))
 - [Doelen](Doelen-(NL))
+- [Taken](Taken-(NL))
 - [Het team](Het-team-(NL))
 - [Chat](Chat-(NL))
 - [Je app starten](Je-app-starten-(NL))

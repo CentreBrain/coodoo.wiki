@@ -27,6 +27,22 @@ If a file is in git (it goes to GitHub), only the first way is possible.
 
 Coodoo doesn't show a value that looks like a key. You see **Leave as it is**. With **To the vault** the value goes into the vault and Coodoo takes it out of the file; from then on Coodoo only hands it over at start.
 
+## Linking Firebase
+
+If your app uses Firebase, you'll see a Firebase card at the top of the window. Coodoo takes care of the keys; you don't copy or paste anything.
+
+1. **Sign in with Google.** You sign in on Google's own sign-in page. Coodoo keeps the sign-in encrypted on this computer and never sees your password.
+2. **Choose a Firebase project.** Pick an existing project or let Coodoo create a new one.
+3. Coodoo adds your Android, iOS and web app to Firebase if they aren't there yet, and fetches their configuration:
+   - **Keys** (API keys, `google-services.json`, `GoogleService-Info.plist`) go to the [Project vault](Project-vault). Coodoo only hands them over when it starts or builds your app.
+   - **Ordinary details** like the project ID and app ID go into `.env` as plain values.
+   - If your app has no Firebase settings yet, Coodoo adds the usual names to `.env.example`, so the agents know what they're called.
+   - Coodoo only puts `google-services.json` and `GoogleService-Info.plist` in your project while building and removes them afterwards. If your project makes the file itself from an example, Coodoo only hands over the key.
+   - The fingerprint (SHA-1) of your test builds is added to the Android app, so Google sign-in works.
+4. **Server key** (only if your server or scripts use `firebase-admin`): download the service account file in the Firebase console and choose it in Coodoo. It goes into the vault without you seeing it, and Coodoo offers to move the downloaded file to the Trash. If your app asks for `GOOGLE_APPLICATION_CREDENTIALS`, Coodoo puts the file in its own folder when starting, not in your project. The service account only goes along when you click **Start app** yourself, not when the team looks at your app, runs a command or builds for the phone.
+
+Firebase files are in `.gitignore`. Coodoo stops a commit with a Firebase key or a service account in it, even if the key isn't in the vault yet.
+
 ## On more than one computer
 
 Which setting uses which vault key is kept in `.coodoo/env.json` (names only, never values) and goes to GitHub. The vault itself is separate on each computer. On another computer you therefore see which key is missing from the vault, and you add it there.

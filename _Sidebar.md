@@ -17,6 +17,7 @@
 - [The team](The-team)
 - [Chat](Chat)
 - [Starting your app](Starting-your-app)
+- [Phone](Phone)
 - [Commands](Commands)
 - [Terminal](Terminal)
 
@@ -75,6 +76,7 @@
 - [Het team](Het-team-(NL))
 - [Chat](Chat-(NL))
 - [Je app starten](Je-app-starten-(NL))
+- [Telefoon](Telefoon-(NL))
 - [Opdrachten](Opdrachten-(NL))
 - [Terminal](Terminal-(NL))
 

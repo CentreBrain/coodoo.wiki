@@ -1,0 +1,46 @@
+Bouw je een mobiele app, dan zie je hem in het paneel **Telefoon** live op een virtuele Android-telefoon of op je eigen Android-telefoon, naast je werk. Je kunt erop tikken, vegen en typen, net als op een echte telefoon.
+
+Dit werkt voor apps met **Expo**, **React Native**, **Flutter**, **Tauri v2** en voor gewone **Android-projecten** (Kotlin of Java). iOS volgt later.
+
+## Eenmalig: Android installeren
+
+1. Open een project en klik rechts op **Telefoon**.
+2. Lees de licentievoorwaarden van de Android SDK van Google (via **Lees ze**) en vink aan dat je akkoord gaat.
+3. Klik op **Android installeren**.
+
+Coodoo installeert dan de officiële Android-tools van Google, de emulator, een telefoonbeeld en een virtuele telefoon. Dat is eenmalig een paar GB en kan even duren. Heeft Coodoo nog geen Java 17 of nieuwer, dan installeert het Java 21 erbij.
+
+Heb je Android Studio al, dan gebruikt Coodoo die tools en maakt het alleen de virtuele telefoon erbij.
+
+## De telefoon gebruiken
+
+- **Telefoon starten** zet de virtuele telefoon aan. De eerste keer duurt dat even.
+- **Klik** op het scherm om te tikken, **sleep** om te vegen. Klik op het scherm en **typ** om tekst in te voeren; Enter en Backspace werken ook.
+- Onder het scherm staan **Terug**, **Home**, **Recente apps** en **Draaien**.
+- **Uitzetten** zet de telefoon uit. Sluit je Coodoo, dan gaat hij ook uit.
+
+## Je eigen telefoon koppelen
+
+Wil je je app op een echte telefoon testen? Klik bovenin het paneel op **Telefoon koppelen**. Eenmalig zet je op je telefoon de ontwikkelaarsopties aan: ga naar **Instellingen › Over de telefoon** en tik 7 keer op **Buildnummer**.
+
+- **Met kabel**: zet in **Ontwikkelaarsopties** de optie **USB-foutopsporing** aan en sluit de telefoon aan met een USB-kabel. Tik op je telefoon op **Toestaan**.
+- **QR-code** (Android 11 of nieuwer): zet in **Ontwikkelaarsopties** de optie **Draadloze foutopsporing** aan, tik op **Apparaat koppelen met QR-code** en scan de code in Coodoo. Je telefoon en computer moeten op hetzelfde wifi-netwerk zitten.
+- **Met code** (Android 11 of nieuwer): tik bij **Draadloze foutopsporing** op **Apparaat koppelen met koppelingscode** en neem het IP-adres met poort en de code van zes cijfers over in Coodoo.
+
+Gekoppelde telefoons staan bovenin het paneel naast **Virtuele telefoon**. Klik er een aan: je ziet het scherm in Coodoo en kunt erop tikken, vegen en typen. **Bouwen en starten** zet je app op de telefoon die je gekozen hebt. Een telefoon via wifi koppel je los met **Ontkoppelen**; een telefoon aan de kabel haal je los door de kabel eruit te halen.
+
+De namen van de menu's kunnen per merk iets verschillen.
+
+## Je app bouwen en starten
+
+Onder de telefoon staat welk soort app Coodoo in je project ziet en op welke telefoon hij komt. Klik op **Bouwen en starten**:
+
+- **Expo**: Coodoo start je app in Expo Go op de telefoon. Heeft je project een dev build (`expo-dev-client`), dan bouwt Coodoo die.
+- **React Native**: met `react-native run-android`.
+- **Flutter**: met `flutter run`. Met **Herladen** zie je wijzigingen meteen. Flutter moet op je computer staan.
+- **Tauri v2**: met `tauri android dev`. Coodoo installeert Rust en de Android NDK erbij als die ontbreken.
+- **Android-project**: Coodoo bouwt en installeert de app met Gradle en opent hem.
+
+Bij Expo, React Native en Tauri zie je wijzigingen van de agents vanzelf terug. Met **Uitvoer** zie je wat er tijdens het bouwen gebeurt. Lukt het niet, dan staat daar waarom. Met **Vraag het Coodoo** stuur je de melding naar de chat, zodat Coodoo helpt het op te lossen.
+
+Staat de app al op je telefoon met een andere handtekening, bijvoorbeeld uit de Play Store, dan kan Android hem niet vervangen. Coodoo zegt dat en biedt **Oude versie verwijderen en opnieuw bouwen**. De gegevens van die app op je telefoon gaan dan verloren.

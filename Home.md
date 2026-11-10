@@ -21,6 +21,7 @@ Welcome to the Coodoo manual: the same help that is built into the app (press **
 - [The team](The-team)
 - [Chat](Chat)
 - [Starting your app](Starting-your-app)
+- [Phone](Phone)
 - [Commands](Commands)
 - [Terminal](Terminal)
 
@@ -81,6 +82,7 @@ De handleiding van Coodoo, dezelfde als in de app (druk op **F1**).
 - [Het team](Het-team-(NL))
 - [Chat](Chat-(NL))
 - [Je app starten](Je-app-starten-(NL))
+- [Telefoon](Telefoon-(NL))
 - [Opdrachten](Opdrachten-(NL))
 - [Terminal](Terminal-(NL))
 

@@ -73,6 +73,34 @@ Heeft de build sleutels nodig (bijvoorbeeld om je app te ondertekenen)? Kies per
 | **GitHub, in een andere repository** | De **Repository**, en een token: **Mijn GitHub-login in Coodoo** of een token uit de kluis |
 | **Eigen opslag (S3)** | Bucket, **Regio**, eventueel het **Adres van de opslag** (voor Cloudflare R2, DigitalOcean Spaces of MinIO), een **Map in de bucket** (standaard `{tag}/`) en de toegangssleutels uit de kluis |
 
+## Een mobiele app (Android en iOS)
+
+Heeft je project een mobiele app (Tauri v2, Expo, React Native, Flutter of een Android-project), dan staat bij **Hoe wordt de app gebouwd?** een blok **Mobiel**. Kies **Android**, **iOS** of allebei.
+
+### Android
+
+Coodoo bouwt een **AAB** voor Google Play en een **APK** om zelf te installeren, met het versienummer van de release.
+
+Elke Android-app wordt ondertekend met een **uploadsleutel**:
+
+- **Uploadsleutel maken**: Coodoo maakt er een en zet hem in de [Projectkluis](Projectkluis-(NL)). Hij komt nooit in je project, en via de gedeelde kluis staat hij ook op je andere computers.
+- **Ik heb al een sleutel**: staat je app al in Google Play, kies dan het sleutelbestand dat je daar al voor gebruikt, en vul het wachtwoord in. Coodoo controleert het en zet het in de kluis.
+
+Coodoo vervangt een uploadsleutel nooit: met een andere sleutel kun je je app in Google Play niet meer bijwerken. Coodoo laat de SHA-1-vingerafdruk van de sleutel zien. Die heb je nodig in Google Play en Firebase.
+
+Installeer eerst Android in het [Telefoon-paneel](Telefoon-(NL)), als je dat nog niet hebt gedaan.
+
+### iOS
+
+Hiervoor heb je nodig:
+
+- een **Mac met Xcode** uit de App Store (de Command Line Tools zijn niet genoeg);
+- een **Apple Developer-account**;
+- een **App Store Connect API-sleutel** in Coodoo's certificaten (dezelfde soort als voor de notarisatie van een macOS-app);
+- je **Team ID** (op developer.apple.com bij Membership).
+
+Xcode regelt de certificaten en profielen dan zelf. Coodoo bouwt een **IPA** en stuurt die naar **TestFlight**. Na de verwerking bij Apple, meestal een kwartier, staat hij daar. Heeft je project CocoaPods nodig, dan installeert Coodoo dat met Homebrew.
+
 ## Als een build mislukt
 
 Mislukt het bouwen, dan laat Coodoo direct een agent uitzoeken wat er misging. Je ziet het onder de melding op de Release-pagina, eerst als **zoekt uit wat er misging…**, daarna met:

@@ -31,6 +31,18 @@ Gekoppelde telefoons staan bovenin het paneel naast **Virtuele telefoon**. Klik 
 
 De namen van de menu's kunnen per merk iets verschillen.
 
+## Coodoo kijkt mee op de telefoon
+
+De agents kunnen je app op de telefoon zelf bekijken en bedienen: een screenshot nemen, de knoppen en teksten op het scherm lezen, tikken, scrollen, typen en de foutmeldingen en crashes van je app lezen. Zo kan de chat naar een scherm kijken als je vraagt "wat is er mis met het inlogscherm?", en kan het team controleren wat het in je app heeft veranderd.
+
+- Je app moet op de telefoon staan: klik eerst op **Bouwen en starten**.
+- Standaard gebruiken de agents alleen de **virtuele telefoon**.
+- Je **eigen telefoon** alleen als je hem kiest en **Coodoo mag deze telefoon bedienen** aanzet. Dat geldt tot je hem loskoppelt of Coodoo sluit.
+- Ook dan blijven ze **in je app**. Staat een andere app vooraan, zoals het startscherm, WhatsApp of Instellingen, dan tikt Coodoo niet en opent je app weer. Home en Recente apps kunnen ze niet gebruiken.
+- Ze typen alleen verzonnen testgegevens, nooit een sleutel uit de kluis.
+- **Na elke taak loopt het team zelf door je app**, net als bij een web-app. Coodoo zet de nieuwste versie op de telefoon, of laadt hem opnieuw als hij al draait. Daarna opent het de app, scrolt door het eerste scherm en tikt de tabbladen onderin langs, met een screenshot van elk scherm. Een crash, een leeg scherm of fouten in het logboek gaan naar de ontwikkelaar en de reviewer. Is er geen telefoon die de agents mogen gebruiken, dan start Coodoo de virtuele telefoon. Staat **App starten en bekijken** uit in de instellingen van de autopilot, dan slaat Coodoo dit over.
+- Terwijl een agent de telefoon bedient, zie je bovenin het paneel wat hij doet. Met **Stoppen** mag geen enkele agent de telefoon nog bedienen, tot je op **Weer toestaan** klikt.
+
 ## Je app bouwen en starten
 
 Onder de telefoon staat welk soort app Coodoo in je project ziet en op welke telefoon hij komt. Klik op **Bouwen en starten**:

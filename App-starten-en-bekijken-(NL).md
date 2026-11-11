@@ -16,6 +16,18 @@ Coodoo start je app (bijvoorbeeld met `npm run dev`) en opent de pagina's in een
 
 Daarnaast vraagt hij de app, zoals een aanvaller zou doen, om bestanden die nooit openbaar mogen zijn: `.env` en `.git`. Zie [Veiligheid](Veiligheid-(NL)#de-draaiende-app).
 
+### Een mobiele app
+
+Is Android in het [Telefoon-paneel](Telefoon-(NL)) geïnstalleerd, dan zet Coodoo de nieuwste versie van je app op een telefoon en loopt erdoorheen. Het gebruikt de virtuele telefoon, of je eigen telefoon als je dat hebt toegestaan. Hij kijkt:
+
+- of de app **opent** en open blijft;
+- of hij **crasht**, ook als hij op een tabblad tikt;
+- of een scherm niet **leeg** blijft;
+- welke **fouten** de app in zijn logboek zet;
+- hoe het eruitziet: een **schermafbeelding** van het eerste scherm, na het scrollen, en van elk tabblad onderin.
+
+Coodoo blijft daarbij in je eigen app. Zie [Coodoo kijkt mee op de telefoon](Telefoon-(NL)#coodoo-kijkt-mee-op-de-telefoon).
+
 ### Een opdrachtregelprogramma
 
 Coodoo voert het uit met `--help` en kijkt of het netjes antwoordt.

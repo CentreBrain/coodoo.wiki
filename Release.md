@@ -73,6 +73,34 @@ Does the build need keys (for example to sign your app)? For each variable, pick
 | **GitHub, in another repository** | The **Repository**, and a token: **My GitHub login in Coodoo** or a token from the vault |
 | **Your own storage (S3)** | Bucket, **Region**, optionally the **Storage address** (for Cloudflare R2, DigitalOcean Spaces or MinIO), a **Folder in the bucket** (`{tag}/` by default) and the access keys from the vault |
 
+## A mobile app (Android and iOS)
+
+If your project has a mobile app (Tauri v2, Expo, React Native, Flutter or an Android project), **How is the app built?** shows a **Mobile** block. Choose **Android**, **iOS** or both.
+
+### Android
+
+Coodoo builds an **AAB** for Google Play and an **APK** to install yourself, with the release's version number.
+
+Every Android app is signed with an **upload key**:
+
+- **Make upload key**: Coodoo makes one and puts it in the [Project vault](Project-vault). It never goes into your project, and through the shared vault it's on your other computers too.
+- **I already have a key**: if your app is already in Google Play, choose the key file you already use there and fill in its password. Coodoo checks it and puts it in the vault.
+
+Coodoo never replaces an upload key: with a different key you can no longer update your app in Google Play. Coodoo shows the key's SHA-1 fingerprint, which you need in Google Play and Firebase.
+
+Install Android in the [Phone panel](Phone) first, if you haven't yet.
+
+### iOS
+
+For this you need:
+
+- a **Mac with Xcode** from the App Store (the Command Line Tools aren't enough);
+- an **Apple Developer account**;
+- an **App Store Connect API key** in Coodoo's certificates (the same kind as for notarizing a macOS app);
+- your **Team ID** (on developer.apple.com under Membership).
+
+Xcode then takes care of certificates and profiles itself. Coodoo builds an **IPA** and sends it to **TestFlight**, where it shows up after Apple has processed it, usually in about fifteen minutes. If your project needs CocoaPods, Coodoo installs it with Homebrew.
+
 ## When a build fails
 
 If building fails, Coodoo has an agent find out right away what went wrong. You see it under the message on the Release page, first as **is finding out what went wrong…**, then with:

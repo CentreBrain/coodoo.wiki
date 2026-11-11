@@ -16,6 +16,18 @@ Coodoo starts your app (for example with `npm run dev`) and opens the pages in a
 
 On top of that, it asks the app for files that should never be public, the way an attacker would: `.env` and `.git`. See [Security](Security#the-running-app).
 
+### A mobile app
+
+If Android is installed in the [Phone panel](Phone), Coodoo puts the newest version of your app on a phone and walks through it. It uses the virtual phone, or your own phone if you allowed that. It checks:
+
+- whether the app **opens** and stays open;
+- whether it **crashes**, also when it taps a tab;
+- whether a screen stays **empty**;
+- which **errors** the app writes to its log;
+- what it looks like: a **screenshot** of the first screen, after scrolling, and of each tab at the bottom.
+
+Coodoo stays inside your own app while doing this. See [Coodoo looks along on the phone](Phone#coodoo-looks-along-on-the-phone).
+
 ### A command-line program
 
 Coodoo runs it with `--help` and checks that it answers properly.

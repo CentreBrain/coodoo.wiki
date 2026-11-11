@@ -31,6 +31,18 @@ Linked phones appear at the top of the panel next to **Virtual phone**. Click on
 
 Menu names can differ a little per brand.
 
+## Coodoo looks along on the phone
+
+The agents can look at and operate your app on the phone themselves: take a screenshot, read the buttons and texts on the screen, tap, scroll, type, and read your app's errors and crashes. So the chat can look at a screen when you ask "what's wrong with the sign-in screen?", and the team can check what it changed in your app.
+
+- Your app has to be on the phone: click **Build and start** first.
+- By default the agents only use the **virtual phone**.
+- Your **own phone** only when you choose it and switch on **Coodoo may operate this phone**. That lasts until you disconnect it or close Coodoo.
+- Even then they stay **in your app**. If another app is in front, such as the home screen, WhatsApp or Settings, Coodoo doesn't tap and opens your app again. They can't use Home or Recent apps.
+- They only type made-up test data, never a key from the vault.
+- **After every task the team walks through your app itself**, just like with a web app. Coodoo puts the newest version on the phone, or reloads it if it's already running. Then it opens the app, scrolls through the first screen and taps through the tabs at the bottom, with a screenshot of each screen. A crash, an empty screen or errors in the log go to the developer and the reviewer. If there's no phone the agents may use, Coodoo starts the virtual phone. If **Start and look at the app** is off in the autopilot settings, Coodoo skips this.
+- While an agent operates the phone, you see what it does at the top of the panel. **Stop** keeps every agent off the phone until you click **Allow again**.
+
 ## Building and starting your app
 
 Below the phone it says which kind of app Coodoo sees in your project and which phone it goes to. Click **Build and start**:

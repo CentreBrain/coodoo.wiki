@@ -86,7 +86,7 @@ Elke Android-app wordt ondertekend met een **uploadsleutel**:
 - **Uploadsleutel maken**: Coodoo maakt er een en zet hem in de [Projectkluis](Projectkluis-(NL)). Hij komt nooit in je project, en via de gedeelde kluis staat hij ook op je andere computers.
 - **Ik heb al een sleutel**: staat je app al in Google Play, kies dan het sleutelbestand dat je daar al voor gebruikt, en vul het wachtwoord in. Coodoo controleert het en zet het in de kluis.
 
-Coodoo vervangt een uploadsleutel nooit: met een andere sleutel kun je je app in Google Play niet meer bijwerken. Coodoo laat de SHA-1-vingerafdruk van de sleutel zien. Die heb je nodig in Google Play en Firebase.
+Een andere sleutel nodig? Klik **Andere sleutel gebruiken**. Staat je app al in Google Play, doe dat dan alleen als Google je nieuwe uploadsleutel heeft goedgekeurd: met een andere sleutel neemt Google je updates niet aan. Coodoo bewaart de oude sleutel als vorige sleutel in de kluis; met **Vorige sleutel terugzetten** heb je hem terug. Coodoo laat de SHA-1-vingerafdruk van de sleutel zien. Die heb je nodig in Google Play en Firebase.
 
 Installeer eerst Android in het [Telefoon-paneel](Telefoon-(NL)), als je dat nog niet hebt gedaan.
 

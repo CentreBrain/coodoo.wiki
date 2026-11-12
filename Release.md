@@ -86,7 +86,7 @@ Every Android app is signed with an **upload key**:
 - **Make upload key**: Coodoo makes one and puts it in the [Project vault](Project-vault). It never goes into your project, and through the shared vault it's on your other computers too.
 - **I already have a key**: if your app is already in Google Play, choose the key file you already use there and fill in its password. Coodoo checks it and puts it in the vault.
 
-Coodoo never replaces an upload key: with a different key you can no longer update your app in Google Play. Coodoo shows the key's SHA-1 fingerprint, which you need in Google Play and Firebase.
+Need another key? Click **Use another key**. If your app is already in Google Play, only do this once Google has approved your new upload key: with a different key, Google won't accept your updates. Coodoo keeps the old key in the vault as the previous key; **Put previous key back** brings it back. Coodoo shows the key's SHA-1 fingerprint, which you need in Google Play and Firebase.
 
 Install Android in the [Phone panel](Phone) first, if you haven't yet.
 

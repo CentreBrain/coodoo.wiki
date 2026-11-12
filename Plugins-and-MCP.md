@@ -31,7 +31,7 @@ If you remove a default server, it stays gone.
 
 ### Adding a server
 
-Pick a ready-made one (**Playwright** to control a browser, **Supabase** for your database) or **Your own MCP server**. Fill in:
+Pick a ready-made one (**Playwright** to control a browser, **Supabase** for your database, **n8n** for your workflows) or **Your own MCP server**. Fill in:
 
 - **Type**: **Program on this computer** or **Online (address)**;
 - for a program: **Program** and **Arguments**;
@@ -42,6 +42,18 @@ Pick a ready-made one (**Playwright** to control a browser, **Supabase** for you
 Click **Test** to see whether the server works and which tools it offers.
 
 > **Tip:** The [Project map](Project-map) is also an MCP server, which Coodoo gives to the agents itself. You don't need to add it.
+
+### Linking n8n
+
+With **n8n**, the agents can search, build, test and change workflows in your n8n. You need n8n 2.13 or newer, in the cloud or on your own server.
+
+1. In n8n, open **Settings → Instance-level MCP** and switch on **Enable MCP access**.
+2. Click **Connect a client** and copy the **Server URL**. Paste it in Coodoo at **Address**. Just your n8n's address (for example `https://n8n.yoursite.com`) works too: Coodoo makes the right address from it.
+3. Copy the **Access Token** and make it a new key at **Authorization** in the [Project vault](Project-vault). Just the token is enough.
+4. In n8n, switch on **Available in MCP** for every workflow the agents may use. They don't see other workflows.
+5. Click **Test**.
+
+Archiving, deleting, and putting workflows live or stopping them are things the agents can't do: that stays with you (see [Failsafes](Failsafes)).
 
 ## Plugin or MCP?
 

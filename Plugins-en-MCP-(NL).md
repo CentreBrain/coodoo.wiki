@@ -31,7 +31,7 @@ Verwijder je een standaardserver, dan blijft hij weg.
 
 ### Een server toevoegen
 
-Kies een kant-en-klare (**Playwright** om een browser te besturen, **Supabase** voor je database) of **Eigen MCP-server**. Vul in:
+Kies een kant-en-klare (**Playwright** om een browser te besturen, **Supabase** voor je database, **n8n** voor je workflows) of **Eigen MCP-server**. Vul in:
 
 - **Soort**: **Programma op deze computer** of **Online (adres)**;
 - bij een programma: **Programma** en **Argumenten**;
@@ -42,6 +42,18 @@ Kies een kant-en-klare (**Playwright** om een browser te besturen, **Supabase** 
 Klik op **Testen** om te zien of de server werkt en welk gereedschap hij biedt.
 
 > **Tip:** De [Projectkaart](Projectkaart-(NL)) is ook een MCP-server, die Coodoo zelf aan de agents geeft. Die hoef je niet toe te voegen.
+
+### n8n koppelen
+
+Met **n8n** kunnen de agents in je n8n workflows zoeken, bouwen, testen en aanpassen. Je hebt n8n 2.13 of nieuwer nodig, in de cloud of op je eigen server.
+
+1. Open in n8n **Settings → Instance-level MCP** en zet **Enable MCP access** aan.
+2. Klik **Connect a client** en kopieer de **Server URL**. Plak die in Coodoo bij **Adres**. Alleen het adres van je n8n (bijvoorbeeld `https://n8n.jouwsite.nl`) mag ook: Coodoo maakt er zelf het juiste adres van.
+3. Kopieer het **Access Token** en maak er bij **Authorization** een nieuwe sleutel in de [Projectkluis](Projectkluis-(NL)) van. Alleen het token is genoeg.
+4. Zet in n8n bij elke workflow die de agents mogen gebruiken **Available in MCP** aan. Andere workflows zien ze niet.
+5. Klik **Testen**.
+
+Workflows archiveren, verwijderen en live zetten of stoppen kunnen de agents niet: dat blijft bij jou (zie [Failsafes](Failsafes-(NL))).
 
 ## Plugin of MCP?
 

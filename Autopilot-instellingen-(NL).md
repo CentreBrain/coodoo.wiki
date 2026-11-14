@@ -20,6 +20,7 @@ Hoe de autopilot werkt, stel je per project in. Open het venster **Autopilot-ins
 | Instelling | Standaard | Wat het doet |
 |---|---|---|
 | **Doorlopend werken** | uit | Is de wachtrij leeg, dan bedenkt het team zelf een nieuw doel |
+| **Agents mogen GitHub-workflows maken** | uit | Uit: maakt een agent een GitHub-workflow (bijvoorbeeld een build of deploy in `.github/workflows`), dan zet Coodoo die terug. Zet het alleen aan als je dat echt wilt |
 | **Beveiliging eerst** | aan | Kritieke en hoge lekken die Dependabot meldt, worden eerst opgelost |
 | **Hele project controleren** | Elke week | Hoe vaak het hele project op veiligheid gecontroleerd wordt: **Elke dag**, **Elke week**, **Elke maand** of **Alleen als ik erom vraag**; zie [Veiligheid](Veiligheid-(NL)#het-hele-project-controleren) |
 | **Terugvallen** | aan | Lukt het een agent niet, of ontbreekt hij, dan neemt de andere het over |

@@ -20,6 +20,7 @@ You set how the autopilot works per project. Open the **Autopilot settings** pan
 | Setting | Default | What it does |
 |---|---|---|
 | **Keep going** | off | When the queue is empty, the team comes up with a new goal itself |
+| **GitHub workflows on merge** | off | Off: Coodoo merges right away, without waiting for checks, and puts `[skip ci]` in the merge, so GitHub doesn't build or test anything again. That also applies to deploys: switch it on for a project that has to go live on a merge. A website Coodoo puts on GitHub Pages is always built. Checks GitHub requires are always waited for |
 | **Agents may create GitHub workflows** | off | Off: if an agent makes a GitHub workflow (for example a build or deploy in `.github/workflows`), Coodoo puts it back. Only switch it on if you really want that |
 | **Security first** | on | Critical and high security holes reported by Dependabot are fixed first |
 | **Check the whole project** | Every week | How often the whole project gets a security check: **Every day**, **Every week**, **Every month** or **Only when I ask**; see [Security](Security#checking-the-whole-project) |

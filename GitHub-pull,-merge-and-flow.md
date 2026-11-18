@@ -108,8 +108,8 @@ You see the finished goals that aren't in that branch yet. Check what should go 
 Click **Merge into main**. Coodoo:
 
 1. **Merge**: merges the branches in a separate working folder, so your project folder stays untouched. If changes clash, the developer resolves that.
-2. **Test and check**: builds and tests everything together, starts the app and looks at it, and runs the security scanners. If something is broken, it gets repaired. If anything had to be resolved or repaired, a review of the whole follows.
-3. **To GitHub**: updates the version numbers and pushes. If the branch is protected on GitHub, Coodoo opens a pull request and merges it itself (it waits up to 30 minutes for the checks).
+2. **Test and check**: runs the security scanners. If conflicts had to be resolved, or **Test again on merge** is on, it also builds and tests everything together and starts the app. If something is broken, it gets repaired. If anything had to be resolved or repaired, a review of the whole follows.
+3. **To GitHub**: updates the version numbers and pushes. If the branch is protected on GitHub, Coodoo opens a pull request and merges it itself. It only waits for checks GitHub requires, unless **GitHub workflows on merge** is on.
 4. **Clean up**: sets the version labels (tags) and deletes the branches of the merged goals.
 
 A merge can't start while the autopilot is paused: wait until it's done or stop it.

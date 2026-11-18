@@ -51,7 +51,7 @@ Je hoeft er niet bij te blijven. Je krijgt een melding als een doel klaar is of 
 
 ## 6. Het werk mergen
 
-Elk doel staat op een eigen branch, zoals `coodoo/contactformulier-a1b2c3d4`. Ben je tevreden, ga dan naar **GitHub → Merge** en volg de drie stappen. Coodoo mergt het, test het geheel en zet het op GitHub. Zie [Merge](GitHub-pull,-merge-en-flow-(NL)#merge).
+Elk doel staat op een eigen branch, zoals `coodoo/contactformulier-a1b2c3d4`. Ben je tevreden, ga dan naar **GitHub → Merge** en volg de drie stappen. Coodoo mergt het en zet het op GitHub. Zie [Merge](GitHub-pull,-merge-en-flow-(NL)#merge).
 
 ## Volgende stappen
 

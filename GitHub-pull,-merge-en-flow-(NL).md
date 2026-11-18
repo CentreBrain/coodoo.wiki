@@ -107,8 +107,8 @@ Je ziet de afgeronde doelen die nog niet in die branch staan. Vink aan wat mee m
 Klik op **Merge in main**. Coodoo:
 
 1. **Mergen**: voegt de branches samen in een aparte werkmap, zodat je projectmap ongemoeid blijft. Botsen er wijzigingen, dan lost de ontwikkelaar dat op.
-2. **Testen en nakijken**: bouwt en test het geheel, start de app en bekijkt hem, en laat de beveiligingsscanners lopen. Is er iets kapot, dan wordt het gerepareerd. Moest er iets opgelost of gerepareerd worden, dan volgt een review van het geheel.
-3. **Naar GitHub**: werkt de versienummers bij en pusht. Is de branch beschermd op GitHub, dan opent Coodoo een pull request en merget die zelf (hij wacht tot 30 minuten op de controles).
+2. **Testen en nakijken**: laat de beveiligingsscanners lopen. Moesten er conflicten opgelost worden, of staat **Opnieuw testen bij mergen** aan, dan bouwt en test hij ook het geheel en start hij de app. Is er iets kapot, dan wordt het gerepareerd. Moest er iets opgelost of gerepareerd worden, dan volgt een review van het geheel.
+3. **Naar GitHub**: werkt de versienummers bij en pusht. Is de branch beschermd op GitHub, dan opent Coodoo een pull request en merget die zelf. Hij wacht alleen op controles die GitHub verplicht stelt, tenzij **GitHub-workflows bij mergen** aan staat.
 4. **Opruimen**: zet de versielabels (tags) en verwijdert de branches van de samengevoegde doelen.
 
 Een merge kan niet starten terwijl de autopilot gepauzeerd is: wacht tot hij klaar is of stop hem.

@@ -21,6 +21,7 @@ Hoe de autopilot werkt, stel je per project in. Open het venster **Autopilot-ins
 |---|---|---|
 | **Doorlopend werken** | uit | Is de wachtrij leeg, dan bedenkt het team zelf een nieuw doel |
 | **GitHub-workflows bij mergen** | uit | Uit: Coodoo merget meteen, zonder te wachten op checks, en zet `[skip ci]` in de merge, zodat GitHub niets opnieuw bouwt of test. Dat geldt ook voor deploys: zet het aan bij een project dat bij een merge live moet gaan. Een website die Coodoo op GitHub Pages zet, wordt altijd gebouwd. Checks die GitHub verplicht stelt, wachten altijd |
+| **Opnieuw testen bij mergen** | uit | Uit: bij een merge bouwt en test Coodoo niet alles opnieuw, want elk doel is al getest op zijn eigen branch. Alleen als er bij het samenvoegen conflicten opgelost moesten worden, test hij wel. Aan: Coodoo bouwt en test altijd het geheel, en start de app als **App starten en bekijken** aan staat |
 | **Agents mogen GitHub-workflows maken** | uit | Uit: maakt een agent een GitHub-workflow (bijvoorbeeld een build of deploy in `.github/workflows`), dan zet Coodoo die terug. Zet het alleen aan als je dat echt wilt |
 | **Beveiliging eerst** | aan | Kritieke en hoge lekken die Dependabot meldt, worden eerst opgelost |
 | **Hele project controleren** | Elke week | Hoe vaak het hele project op veiligheid gecontroleerd wordt: **Elke dag**, **Elke week**, **Elke maand** of **Alleen als ik erom vraag**; zie [Veiligheid](Veiligheid-(NL)#het-hele-project-controleren) |

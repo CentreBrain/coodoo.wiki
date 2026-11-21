@@ -39,6 +39,19 @@ Naast het oordeel van de reviewer laat Coodoo eigen controles lopen, die niet va
 
 De scanners kijken naar wat het doel veranderde. Bij de controle van het hele project kijken ze naar alles.
 
+### Waar staat het, en wat als Coodoo het fout heeft?
+
+Bij een melding van de scanners zie je in het doel (bij [Doelen](Doelen-(NL)), klap het doel open) waar het staat: het bestand en de regel. Klik erop om het bestand te openen. Daaronder staat de regel code, met de sleutel zelf vervangen door `REDACTED`, zodat hij nergens op je scherm of in een log komt.
+
+Weet je zeker dat het geen echt probleem is, bijvoorbeeld een verzonnen wachtwoord in een test? Klik dan op **Geen echte sleutel** (bij Semgrep: **Geen echt probleem**) en bevestig. De melding blokkeert dan niet meer, en Coodoo meldt hem in dit project niet opnieuw. Mislukte het doel erdoor, klik dan op **Opnieuw proberen**. Heb je je vergist, dan zet **Toch weer controleren** het terug.
+
+Lijkt het op een echte sleutel, zoals een Stripe- of AWS-sleutel, dan vraagt Coodoo het nog een keer: een echte sleutel die je zo doorlaat, komt op GitHub te staan.
+
+Een paar dingen meldt Coodoo vanzelf niet als ernstig:
+
+- **Firebase**: de Google-sleutel in `google-services.json`, `GoogleService-Info.plist` of de Firebase-instellingen van een website is niet geheim; hij hoort in de app. Coodoo raadt wel aan hem in Google Cloud tot je app te beperken.
+- **Tests**: een wachtwoord in een testbestand is meestal een testwaarde. Dat wordt een kleinigheid in plaats van een ernstig probleem. Een echt sleutelformaat in een test blijft wel ernstig.
+
 ### De draaiende app
 
 Tijdens [App starten en bekijken](App-starten-en-bekijken-(NL)) vraagt Coodoo je app om `/.env`, `/.env.local`, `/.env.production` en `/.git/config`. Geeft de app een echt bestand terug, dan is dat een **kritiek** probleem: iedereen zou je wachtwoorden kunnen lezen. Ontbrekende beveiligingsheaders worden als aandachtspunt aan de reviewer doorgegeven; tijdens het ontwikkelen is dat normaal, maar de echte site moet ze wel sturen.

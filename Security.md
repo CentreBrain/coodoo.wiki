@@ -39,6 +39,19 @@ Besides the reviewer's judgment, Coodoo runs its own checks that don't depend on
 
 The scanners look at what the goal changed. When the whole project is checked, they look at everything.
 
+### Where is it, and what if Coodoo is wrong?
+
+When the scanners report something, the goal (under [Goals](Goals), open the goal) shows where it is: the file and the line. Click it to open the file. Below it is the line of code, with the key itself replaced by `REDACTED`, so it never shows up on your screen or in a log.
+
+Sure it isn't a real problem, like a made-up password in a test? Click **Not a real key** (for Semgrep: **Not a real problem**) and confirm. The finding no longer blocks, and Coodoo won't report it again in this project. If the goal failed because of it, click **Try again**. Made a mistake? **Check it again** puts it back.
+
+If it looks like a real key, such as a Stripe or AWS key, Coodoo asks once more: a real key you let through this way ends up on GitHub.
+
+A few things Coodoo doesn't report as serious by itself:
+
+- **Firebase**: the Google key in `google-services.json`, `GoogleService-Info.plist` or a website's Firebase config isn't secret; it belongs in the app. Coodoo does suggest restricting it to your app in Google Cloud.
+- **Tests**: a password in a test file is usually a test value. That becomes a minor point instead of a serious problem. A real key format in a test stays serious.
+
 ### The running app
 
 During [Starting and checking the app](Starting-and-checking-the-app), Coodoo asks your app for `/.env`, `/.env.local`, `/.env.production` and `/.git/config`. If the app returns a real file, that's a **critical** problem: anyone could read your passwords. Missing security headers are passed on to the reviewer as a point of attention; that's normal during development, but the real site does need to send them.

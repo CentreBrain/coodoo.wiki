@@ -23,7 +23,7 @@ Alles tussen deze computer en GitHub.
 
 ### Commit & push
 
-Heb je zelf iets veranderd, bijvoorbeeld met `npm update` in de [terminal](Terminal-(NL))? Dan staat onder **Uncommitted changes** het blok **Commit & push**. Coodoo stelt een omschrijving voor (zoals *chore: packages bijgewerkt*); pas die aan als je wilt en klik op **Commit & push**. Coodoo controleert eerst of er geen sleutels in staan, net als bij zijn eigen commits.
+Heb je zelf iets veranderd, bijvoorbeeld met `npm update` in de [terminal](Terminal-en-servers-(NL))? Dan staat onder **Uncommitted changes** het blok **Commit & push**. Coodoo stelt een omschrijving voor (zoals *chore: packages bijgewerkt*); pas die aan als je wilt en klik op **Commit & push**. Coodoo controleert eerst of er geen sleutels in staan, net als bij zijn eigen commits.
 
 - Sta je op de eerste branch van je [flow](GitHub-pull,-merge-en-flow-(NL)#flow) (of heb je geen flow), dan komt de commit op die branch.
 - Sta je op een latere branch, zoals main? Daar mag in je flow niets direct op. Coodoo zet je wijzigingen dan op de eerste branch (bijvoorbeeld development) en zet je projectmap daarop. Breng ze daarna met **Promote** op het tabblad **Branches** verder; daarbij maakt Coodoo zo nodig de pull request.

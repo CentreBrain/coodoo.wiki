@@ -23,7 +23,7 @@ Everything between this computer and GitHub.
 
 ### Commit & push
 
-Did you change something yourself, for example with `npm update` in the [terminal](Terminal)? Then the **Commit & push** block shows under **Uncommitted changes**. Coodoo suggests a description (such as *chore: update packages*); change it if you like and click **Commit & push**. Coodoo first checks that there are no keys in it, just like with its own commits.
+Did you change something yourself, for example with `npm update` in the [terminal](Terminal-and-servers)? Then the **Commit & push** block shows under **Uncommitted changes**. Coodoo suggests a description (such as *chore: update packages*); change it if you like and click **Commit & push**. Coodoo first checks that there are no keys in it, just like with its own commits.
 
 - If you're on the first branch of your [flow](GitHub-pull,-merge-and-flow#flow) (or have no flow), the commit goes on that branch.
 - On a later branch, such as main? Your flow allows nothing directly on it. Coodoo then puts your changes on the first branch (for example development) and switches your project folder to it. Then take them further with **Promote** on the **Branches** tab; Coodoo makes the pull request when needed.

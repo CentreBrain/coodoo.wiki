@@ -1,0 +1,86 @@
+Coodoo heeft een echte terminal: op deze computer, en op je eigen servers via SSH. Programma's als `vim`, `htop` en `nano` werken gewoon, met kleuren.
+
+## De terminal
+
+Open het paneel **Terminal**. Met **+** open je een nieuw tabblad:
+
+- **Deze computer**: je eigen shell (zsh, bash of PowerShell), in de map van het project;
+- een van je **servers**: Coodoo verbindt meteen, met de sleutel uit de kluis.
+
+Je kunt meerdere tabbladen tegelijk open hebben. Kopiëren doe je met **⌘C** (Windows: **Ctrl+Shift+C**) als je tekst geselecteerd hebt, plakken met **⌘V** (**Ctrl+Shift+V**) en zoeken met **⌘F** (**Ctrl+Shift+F**). Links open je met een klik. Met **−** en **+** rechtsboven maak je de letters kleiner of groter.
+
+Wat je in de terminal typt, doe je zelf, net als in Terminal of iTerm: Coodoo houdt daar niets tegen. De agents krijgen nooit een terminal. Komt er een sleutel uit de kluis voorbij, dan staat er **REDACTED**.
+
+## Servers
+
+Op de pagina **Servers** beheer je je eigen servers, los van een project. Je opent hem met de knop **Servers** links, of op het startscherm als er geen project open is. Links staat een paneel zoals **Project**: bovenaan kies je **Servers** of **Sleutels**, met **+** voeg je iets toe en met het mapje maak je een map. Dubbelklik op een server om er rechts een terminal op te openen. Klik je hem één keer aan, dan zie je onderaan het paneel zijn gegevens.
+
+### Sleutels
+
+Op het tabblad **Sleutels** maak je SSH-sleutels, los van een server. Zo kun je een sleutel eerst bij bijvoorbeeld Laravel Forge, GitHub of je hostingpartij zetten, en hem daarna bij een server kiezen.
+
+1. Klik op **Sleutel maken** en geef hem een naam, bijvoorbeeld `Forge`.
+2. Kies de soort: **Ed25519** (aanbevolen) of **RSA 4096** voor oudere systemen.
+3. Kies een passphrase:
+   - **Sterke passphrase door Coodoo**: een lange, willekeurige passphrase die Coodoo in de kluis bewaart. Je hoeft hem nooit te typen;
+   - **Eigen passphrase**: die kies je zelf, twee keer typen. Onthoud hem als je de sleutel ook buiten Coodoo wilt gebruiken;
+   - **Geen**.
+4. Klik op **Publieke sleutel kopiëren** en plak hem waar hij nodig is, bijvoorbeeld in Forge bij de SSH-sleutels.
+
+Heb je al een sleutel, dan zet je die in Coodoo met **Sleutel importeren**, met zijn passphrase als hij er een heeft. Een sleutel die een server nog gebruikt, kun je niet verwijderen.
+
+### Een server toevoegen
+
+1. Ga naar het tabblad **Servers** en klik op **Server toevoegen**. Vul het **Adres** in (een IP-adres of naam), de **Gebruiker** (bijvoorbeeld `root`) en kies eventueel een **Map**.
+2. Kies hoe je inlogt:
+   - **Met een sleutel (aanbevolen)**: kies een van je sleutels, of maak meteen een **Nieuwe sleutel**;
+   - **Met een wachtwoord**: werkt ook, maar een sleutel is veiliger.
+3. Staat de sleutel nog niet op de server, vul dan één keer het wachtwoord van de server in. Coodoo zet de sleutel erop en vergeet het wachtwoord meteen. Staat hij er al, bijvoorbeeld via Forge, klik dan op **Overslaan**.
+
+Zet **Dit is een live-server** aan bij een server waar je echte gebruikers op zitten. Hij staat dan rood in de lijst en in de terminal, zodat je hem niet met een testserver verwart.
+
+### Bestanden
+
+Kies bij een server **Bestanden** (onderaan het paneel of in het **⋯**-menu). Rechts opent een tabblad met de bestanden op de server, naast je terminals. Ook in het **+**-menu van de terminal staat bij elke server een mapje om de bestanden te openen.
+
+- **Startmap**: standaard open je in je thuismap op de server. Vul bij **Bewerken** een **Startmap voor bestanden** in, zoals `/home/forge/mijnsite.nl`, om meteen daar te beginnen.
+- **Bladeren**: dubbelklik op een map. Met de pijl omhoog, of door op een deel van het pad te klikken, ga je terug. Het oogje toont of verbergt verborgen bestanden (die met een punt ervoor, zoals `.env`).
+- **Openen en aanpassen**: dubbelklik op een tekstbestand, zoals een configbestand of `.env`. Het opent in de editor van Coodoo; **Opslaan** of **⌘S** zet het terug op de server. Is het bestand op de server veranderd sinds je het opende, dan waarschuwt Coodoo eerst.
+- **Uploaden**: sleep bestanden vanuit de Finder of Verkenner op de lijst, of klik op het upload-icoon. Je ziet de voortgang.
+- **Downloaden**, **Naam wijzigen**, **Rechten wijzigen** (bijvoorbeeld `644` of `755`) en **Verwijderen** staan in het **⋯**-menu van een bestand. Verwijderen vraagt eerst, met de naam erbij, en kan niet ongedaan worden. Coodoo verwijdert nooit `/`, een map direct onder `/`, je thuismap of de startmap op de server.
+
+Bestanden gaan via dezelfde veilige verbinding en sleutel als de terminal. Bij een live-server staat **LIVE** in het tabblad en bij het bewerken.
+
+### Assistent
+
+De assistent helpt je je server te begrijpen en te onderhouden. Je stelt een vraag in gewone woorden, bijvoorbeeld "Waarom is de site traag?" of "Hoe vol is de schijf?". De assistent (Claude) stelt dan opdrachten voor, één voor één, en legt uit wat hij vindt.
+
+1. Zet bij **Bewerken** van de server **Agents mogen op deze server** aan. Dat staat standaard uit.
+2. Kies bij de server **Assistent** (onderaan het paneel of in het **⋯**-menu). Er opent een tabblad met links een terminal op de server en rechts de chat.
+3. Stel je vraag. Elke opdracht die de assistent wil uitvoeren, verschijnt als kaart met:
+   - de exacte opdracht en waarom hij die wil;
+   - Coodoo's eigen oordeel: **Alleen kijken** (bijvoorbeeld een log of de schijf bekijken) of **Verandert iets** (bijvoorbeeld een dienst herstarten);
+   - de knoppen **Uitvoeren** en **Overslaan**.
+4. Pas als je op **Uitvoeren** klikt, typt Coodoo de opdracht in de terminal links, zodat je live ziet wat er gebeurt. Die terminal blijft open: een `cd` geldt ook voor de volgende opdracht. Je kunt er ook zelf in typen. Bij een opdracht die iets verandert op een live-server vraagt Coodoo het nog een keer. Antwoord je niet binnen tien minuten, dan wordt hij niet uitgevoerd.
+
+Veilig:
+
+- De assistent heeft geen eigen terminal en kan niets op je computer of server zonder jouw klik.
+- Coodoo blokkeert altijd opdrachten die je server onbruikbaar maken of je buitensluiten: systeemmappen wissen, schijven formatteren, de SSH-toegang of gebruikers aanpassen, de firewall uitzetten, of een script van internet direct uitvoeren. Ook sudo met een wachtwoord kan niet.
+- Wat een opdracht laat zien, gaat ingekort terug naar de assistent, met geheimen (zoals wachtwoorden en sleutels in een `.env`) vervangen door **REDACTED**.
+- Met het klokje bovenaan zie je het **logboek** van de server: elke voorgestelde opdracht, wat jij koos en wat eruit kwam.
+
+### Mappen
+
+Houd servers en sleutels overzichtelijk met mappen, bijvoorbeeld per klant. Klik op **Map** naast **Server toevoegen** of **Sleutel maken** en geef hem een naam. Servers en sleutels hebben elk hun eigen mappen.
+
+- **Verplaatsen**: sleep een kaart op een map, of kies in het **⋯**-menu **Naar map …**. Met **Uit de map halen**, of door hem bovenaan neer te zetten, haal je hem er weer uit.
+- **Inklappen**: klik op de naam van de map. Coodoo onthoudt welke mappen dicht staan.
+- **Naam wijzigen** en **Map verwijderen** staan in het **⋯**-menu van de map. Verwijderen gooit niets weg: wat erin stond, komt bovenaan te staan.
+
+### Veilig
+
+- Privésleutels, passphrases en wachtwoorden staan alleen in Coodoo's kluis: versleuteld, en ze gaan mee naar je andere computers. Je kunt ze niet meer inzien en ze komen nooit als bestand op je schijf.
+- De eerste keer dat je met een server verbindt, laat Coodoo zijn **vingerafdruk** zien. Klik op **Vertrouwen en verbinden**; Coodoo onthoudt hem.
+- Laat een server later een andere vingerafdruk zien, dan verbindt Coodoo niet en legt hij uit waarom. Heb je de server zelf opnieuw geïnstalleerd, dan vertrouw je de nieuwe vingerafdruk in twee bewuste stappen. Zo niet, vraag het dan eerst na bij je hostingpartij: iemand kan zich voor je server uitgeven.
+- **Verwijderen** haalt de server uit Coodoo; zijn sleutel blijft bij **Sleutels** staan. Op de server zelf verandert niets.

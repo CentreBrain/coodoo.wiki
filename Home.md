@@ -23,7 +23,7 @@ Welcome to the Coodoo manual: the same help that is built into the app (press **
 - [Starting your app](Starting-your-app)
 - [Phone](Phone)
 - [Commands](Commands)
-- [Terminal](Terminal)
+- [Terminal and servers](Terminal-and-servers)
 
 **Quality and security**
 
@@ -85,7 +85,7 @@ De handleiding van Coodoo, dezelfde als in de app (druk op **F1**).
 - [Je app starten](Je-app-starten-(NL))
 - [Telefoon](Telefoon-(NL))
 - [Opdrachten](Opdrachten-(NL))
-- [Terminal](Terminal-(NL))
+- [Terminal en servers](Terminal-en-servers-(NL))
 
 **Kwaliteit en veiligheid**
 

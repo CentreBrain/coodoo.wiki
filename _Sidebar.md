@@ -19,7 +19,7 @@
 - [Starting your app](Starting-your-app)
 - [Phone](Phone)
 - [Commands](Commands)
-- [Terminal](Terminal)
+- [Terminal and servers](Terminal-and-servers)
 
 **Quality and security**
 
@@ -79,7 +79,7 @@
 - [Je app starten](Je-app-starten-(NL))
 - [Telefoon](Telefoon-(NL))
 - [Opdrachten](Opdrachten-(NL))
-- [Terminal](Terminal-(NL))
+- [Terminal en servers](Terminal-en-servers-(NL))
 
 **Kwaliteit en veiligheid**
 

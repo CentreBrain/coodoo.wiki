@@ -51,12 +51,23 @@ Choose **Files** for a server (at the bottom of the panel or in the **⋯** menu
 
 Files go over the same safe connection and key as the terminal. For a live server, **LIVE** shows in the tab and while editing.
 
+### Monitor
+
+See live how a server is doing. Choose **Open monitor** in the server's **⋯** menu, or click **Monitor** below the server details. Nothing needs to be installed on the server: every few seconds Coodoo reads what Linux keeps track of itself.
+
+- **Tiles** at the top: CPU, memory, load, network and the fullest disk. Orange means it's getting busy, red that it's nearly full.
+- **Graphs** of CPU, memory, network, disk activity and load. Hover over a graph to see the values at that moment. Choose 5 minutes, 15 minutes or 1 hour at the top.
+- **Per core**, **Disks** and **Busiest processes** show where the load comes from.
+- **Pause** freezes the graphs for a moment; measuring continues.
+
+The Monitor only looks and changes nothing. It measures while the tab is open; close it and measuring stops and the history is gone. It works on Linux servers (Ubuntu, Debian, Forge and the like).
+
 ### Assistant
 
 The Assistant helps you understand and look after your server. You ask a question in plain words, for example "Why is the site slow?" or "How full is the disk?". The Assistant (Claude) then proposes commands, one at a time, and explains what it finds.
 
 1. Under **Edit** for the server, turn on **Agents may work on this server**. It's off by default.
-2. Choose **Assistant** for the server (at the bottom of the panel or in the **⋯** menu). A tab opens with a terminal on the server on the left and the chat on the right.
+2. Choose **Assistant** for the server (at the bottom of the panel or in the **⋯** menu). A tab opens with a terminal on the server on the left and the chat on the right. Already have a terminal on the server open? Click the robot at the top right: the chat appears next to that terminal, without a new session. Coodoo clears the screen for a moment; scroll up to find what was on it.
 3. Ask your question. Every command the Assistant wants to run shows up as a card with:
    - the exact command and why it wants it;
    - Coodoo's own judgement: **Only looks** (for example viewing a log or the disk) or **Changes something** (for example restarting a service);

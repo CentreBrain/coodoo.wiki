@@ -51,12 +51,23 @@ Kies bij een server **Bestanden** (onderaan het paneel of in het **⋯**-menu). 
 
 Bestanden gaan via dezelfde veilige verbinding en sleutel als de terminal. Bij een live-server staat **LIVE** in het tabblad en bij het bewerken.
 
+### Monitor
+
+Zie live hoe het met een server gaat. Kies **Monitor openen** in het **⋯**-menu van de server, of klik op **Monitor** onder de servergegevens. Er hoeft niets op de server geïnstalleerd te worden: Coodoo leest elke paar seconden wat Linux zelf bijhoudt.
+
+- **Tegels** bovenaan: CPU, geheugen, belasting, netwerk en de volste schijf. Oranje betekent dat het druk wordt, rood dat het bijna vol is.
+- **Grafieken** van CPU, geheugen, netwerk, schijfactiviteit en belasting. Ga met de muis over een grafiek om de waarden op dat moment te zien. Kies bovenaan 5 minuten, 15 minuten of 1 uur.
+- **Per kern**, **Schijven** en **Drukste processen** laten zien waar de drukte vandaan komt.
+- Met **Pauzeren** staan de grafieken even stil; het meten gaat door.
+
+De Monitor kijkt alleen en verandert niets. Hij meet zolang de tab openstaat; sluit je hem, dan stopt het meten en is de geschiedenis weg. Hij werkt op Linux-servers (Ubuntu, Debian, Forge en dergelijke).
+
 ### Assistent
 
 De assistent helpt je je server te begrijpen en te onderhouden. Je stelt een vraag in gewone woorden, bijvoorbeeld "Waarom is de site traag?" of "Hoe vol is de schijf?". De assistent (Claude) stelt dan opdrachten voor, één voor één, en legt uit wat hij vindt.
 
 1. Zet bij **Bewerken** van de server **Agents mogen op deze server** aan. Dat staat standaard uit.
-2. Kies bij de server **Assistent** (onderaan het paneel of in het **⋯**-menu). Er opent een tabblad met links een terminal op de server en rechts de chat.
+2. Kies bij de server **Assistent** (onderaan het paneel of in het **⋯**-menu). Er opent een tabblad met links een terminal op de server en rechts de chat. Heb je al een terminal op de server open, klik dan rechtsboven op het robotje: de chat komt naast die terminal, zonder nieuwe sessie. Coodoo maakt het scherm dan even leeg; wat erop stond, vind je terug door omhoog te scrollen.
 3. Stel je vraag. Elke opdracht die de assistent wil uitvoeren, verschijnt als kaart met:
    - de exacte opdracht en waarom hij die wil;
    - Coodoo's eigen oordeel: **Alleen kijken** (bijvoorbeeld een log of de schijf bekijken) of **Verandert iets** (bijvoorbeeld een dienst herstarten);

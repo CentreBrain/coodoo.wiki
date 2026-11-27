@@ -24,9 +24,9 @@ The first time, click **First, a one-time setup**. You answer a few questions:
 
 ### From which branch?
 
-The branch you release from, usually `main`. At the top of the Release page, **Release from** lets you pick the branch every time, for example `staging` first for a test version and then `main`. If your working copy is on another branch, **Switch working copy to …** sets it right.
+The branch you release from, usually `main`. At the top of the Release page, **Release from** lets you pick the branch every time, for example `staging` first for a test version and then `main`.
 
-A release builds what's on GitHub for that branch. If your computer has commits that aren't on GitHub yet, the release waits until you've sorted them out: otherwise work nobody has seen would end up in it.
+A release builds exactly what's on GitHub for that branch, in a copy of its own. So it doesn't matter which branch your project folder is on, what you haven't committed yet, or what the autopilot is doing. Coodoo installs your project's packages there itself, and your own `.env` files go along.
 
 ### Where is it built?
 

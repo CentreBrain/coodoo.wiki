@@ -24,9 +24,9 @@ De eerste keer klik je op **Eerst eenmalig instellen**. Je beantwoordt een paar 
 
 ### Vanaf welke branch?
 
-De branch waaruit je uitbrengt, meestal `main`. Bovenaan de Release-pagina kies je bij **Uitbrengen vanaf** elke keer opnieuw welke branch het wordt, bijvoorbeeld eerst `staging` voor een testversie en daarna `main`. Staat je werkkopie op een andere branch, dan zet **Werkkopie op … zetten** hem goed.
+De branch waaruit je uitbrengt, meestal `main`. Bovenaan de Release-pagina kies je bij **Uitbrengen vanaf** elke keer opnieuw welke branch het wordt, bijvoorbeeld eerst `staging` voor een testversie en daarna `main`.
 
-Een release bouwt wat er op GitHub op die branch staat. Staan er op je computer commits die nog niet op GitHub staan, dan wacht de release tot je die hebt opgelost: anders zou er werk in komen dat niemand gezien heeft.
+Een release bouwt precies wat er op GitHub op die branch staat, in een eigen kopie. Op welke branch je projectmap staat, wat je nog niet gecommit hebt en wat de autopilot aan het doen is, maakt dus niet uit. De pakketten van je project installeert Coodoo daar zelf, en je eigen `.env`-bestanden gaan mee.
 
 ### Waar wordt er gebouwd?
 

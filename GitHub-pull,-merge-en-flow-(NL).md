@@ -43,7 +43,7 @@ Coodoo gooit nooit werk weg: geen overschrijven, geen forceren. Lukt het samenvo
 
 ## Branches
 
-Je flow, werk verplaatsen tussen branches, en het beheer van je branches.
+Je flow, werk verplaatsen tussen branches, en het beheer van je branches. Bovenaan kies je een van drie pagina's: **Merge** (werk naar een branch brengen), **Flow** (de weg naar je live versie) en **Branches** (je branches beheren). Coodoo onthoudt per project welke je het laatst open had.
 
 ### Flow
 
@@ -51,7 +51,7 @@ Een flow is de weg die werk aflegt naar je live versie, bijvoorbeeld `developmen
 
 #### Een flow kiezen
 
-Open het tabblad **Branches** en kies een sjabloon:
+Open het tabblad **Branches**, kies bovenaan **Flow** en kies een sjabloon:
 
 | Sjabloon | Rij |
 |---|---|

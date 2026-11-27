@@ -43,7 +43,7 @@ Coodoo never throws work away: no overwriting, no forcing. If combining doesn't 
 
 ## Branches
 
-Your flow, moving work between branches, and managing your branches.
+Your flow, moving work between branches, and managing your branches. At the top you pick one of three pages: **Merge** (bring work to a branch), **Flow** (the road to your live version) and **Branches** (manage your branches). Coodoo remembers per project which one you had open last.
 
 ### Flow
 
@@ -51,7 +51,7 @@ A flow is the road work takes to your live version, for example `development →
 
 #### Choosing a flow
 
-Open the **Branches** tab and pick a template:
+Open the **Branches** tab, pick **Flow** at the top and pick a template:
 
 | Template | Order |
 |---|---|

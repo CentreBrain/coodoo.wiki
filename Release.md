@@ -1,4 +1,4 @@
-A **release** is a version of your app that you put out: with a version number, a label on GitHub and the files people can download. You do this on the **Release** page.
+A **release** puts a version of your app online: Coodoo builds it and uploads the files to the destination you pick. You do this on the **Release** page. A release changes nothing in your code and pushes nothing to GitHub: it builds exactly the version that's in the branch. The autopilot sets the version number itself when it merges work.
 
 ## Version numbers
 
@@ -13,7 +13,7 @@ Coodoo keeps track of version numbers using **semantic versioning**: `1.4.2` mea
 `CHANGELOG.md` is technical. Next to it, Coodoo writes a changelog for the people who use your app with every new version: only what they notice, in plain language, grouped under New, Fixed and Improved.
 
 - Pick the languages under **Autopilot settings → Changelog for users**. Dutch is the default. A language you add later gets an entry from the next version on; older versions can be filled in on the [Changelog](Changelog) page.
-- Each language has its own file: `changelog/nl.md`, `changelog/en.md` and so on, newest version first. The files go into the version commit.
+- Each language has its own file: `changelog/nl.md`, `changelog/en.md` and so on, newest version first. The files go into the commit the autopilot sets the version with.
 - When users notice nothing in a version, for example with maintenance only, the entry has one neutral line.
 - When writing fails, the version still goes ahead. Coodoo records the missing entry in `.coodoo/versions.json`.
 - A release on GitHub uses this changelog as its release text: in Coodoo's language when your project has it, otherwise in the first language you picked.
@@ -24,7 +24,9 @@ The first time, click **First, a one-time setup**. You answer a few questions:
 
 ### From which branch?
 
-The branch you release from, usually `main`.
+The branch you release from, usually `main`. At the top of the Release page, **Release from** lets you pick the branch every time, for example `staging` first for a test version and then `main`. If your working copy is on another branch, **Switch working copy to …** sets it right.
+
+A release builds what's on GitHub for that branch. If your computer has commits that aren't on GitHub yet, the release waits until you've sorted them out: otherwise work nobody has seen would end up in it.
 
 ### Where is it built?
 
@@ -72,6 +74,17 @@ Does the build need keys (for example to sign your app)? For each variable, pick
 | **GitHub, in this repository** | Nothing extra |
 | **GitHub, in another repository** | The **Repository**, and a token: **My GitHub login in Coodoo** or a token from the vault |
 | **Your own storage (S3)** | Bucket, **Region**, optionally the **Storage address** (for Cloudflare R2, DigitalOcean Spaces or MinIO), a **Folder in the bucket** (`{tag}/` by default) and the access keys from the vault |
+| **Bunny CDN** | Your Bunny account, linked in [Settings → Bunny](App-settings#bunny), and a **Storage zone**. Choose **The app's downloads** (in a **Folder in the zone**, `{tag}/` by default, and optionally also in `latest/`) or **A website** (the **Folder of the built website**, for example `dist`, goes there unpacked) |
+
+### Bunny CDN
+
+1. Link your account once in **Settings → Bunny**: in Bunny, copy your account's API key from **Account settings → API key** and paste it. It goes encrypted into Coodoo's vault and along to your other computers. You then see your storage zones and the address they're online at.
+2. In **Release → Settings → Bunny CDN**, pick the storage zone and what goes there:
+   - **The app's downloads**: the built files go into a folder per version, like `v1.2.0/`. With **Also in latest/** they're also in `latest/`, so a download link like `https://downloads.yoursite.com/latest/MyApp.dmg` always gives the newest version.
+   - **A website**: the folder your build command makes (for example `dist`) goes into the zone as it is. For this, Coodoo builds on this computer.
+3. Choose **Bunny CDN** when releasing. After uploading, Coodoo purges the pull zone's cache, so the new version is online right away.
+
+You never fill in the storage zone's password: Coodoo fetches it with your account at every release and doesn't keep it. Coodoo never deletes anything on Bunny; old files stay.
 
 ## A mobile app (Android and iOS)
 
@@ -115,12 +128,12 @@ If the fix is in your project's code or build settings, there's a **Let the team
 ## Releasing a version
 
 1. Click **Release a new version**.
-2. **Which version will this be?** Coodoo makes a suggestion based on what changed (**recommended**). Or choose yourself: **Big change**, **New features**, **Fixes only**, the **Current version**, or **Enter it yourself**.
+2. Pick the branch at the top under **Release from**. You see which version it holds and what changed since the previous version.
 3. **Where to**: pick the destination.
 4. Click **Release**.
 
-Coodoo then goes through: **Check** → **Set version** → **Build** → **Version label on GitHub** → **Upload**. Files first go to a draft release, which is only published once everything has succeeded.
+Coodoo then goes through: **Check** → **Version** → **Build** → **Upload**. For GitHub, files first go to a draft release, which is only published once everything has succeeded; GitHub then puts the version label on the commit that's already there. If GitHub Actions builds the app, Coodoo first sets only that version label, so the workflow knows what to build.
 
 Under **Earlier releases** you see what has already been released.
 
-> **Note:** A file that is already in a release is never replaced, and Coodoo never deletes anything. Want to redo a release? Release a new version.
+> **Note:** A file that is already in a release is never replaced, and Coodoo never deletes anything. Want to release a version to GitHub again? Let the autopilot set a new version first.

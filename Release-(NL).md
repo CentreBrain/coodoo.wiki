@@ -1,4 +1,4 @@
-Een **release** is een versie van je app die je uitbrengt: met een versienummer, een label op GitHub en de bestanden die mensen kunnen downloaden. Dat doe je op de pagina **Release**.
+Een **release** zet een versie van je app online: Coodoo bouwt hem en uploadt de bestanden naar de bestemming die je kiest. Dat doe je op de pagina **Release**. Een release verandert niets aan je code en pusht niets naar GitHub: hij bouwt precies de versie die in de branch staat. Het versienummer zet de autopilot zelf, als hij werk merget.
 
 ## Versienummers
 
@@ -13,7 +13,7 @@ Coodoo houdt versienummers bij volgens **semantic versioning**: `1.4.2` betekent
 `CHANGELOG.md` is technisch. Daarnaast schrijft Coodoo bij elke nieuwe versie een changelog voor de mensen die je app gebruiken: alleen wat zij merken, in gewone taal, gegroepeerd onder Nieuw, Opgelost en Verbeterd.
 
 - Kies de talen bij **Autopilot-instellingen → Changelog voor gebruikers**. Standaard is dat Nederlands. Een taal die je later toevoegt, krijgt een item vanaf de volgende versie; oudere versies vul je aan op de pagina [Changelog](Changelog-(NL)).
-- Per taal staat de changelog in `changelog/nl.md`, `changelog/en.md` enzovoort, met de nieuwste versie bovenaan. De bestanden gaan mee in de versie-commit.
+- Per taal staat de changelog in `changelog/nl.md`, `changelog/en.md` enzovoort, met de nieuwste versie bovenaan. De bestanden gaan mee in de commit waarmee de autopilot de versie zet.
 - Merken gebruikers niets van een versie, bijvoorbeeld bij alleen onderhoud, dan staat er één neutrale zin.
 - Lukt het schrijven niet, dan gaat de versie gewoon door. Coodoo onthoudt in `.coodoo/versions.json` welk item nog ontbreekt.
 - Bij een release op GitHub wordt deze changelog de releasetekst: in de taal van Coodoo als je project die heeft, anders in de eerste gekozen taal.
@@ -24,7 +24,9 @@ De eerste keer klik je op **Eerst eenmalig instellen**. Je beantwoordt een paar 
 
 ### Vanaf welke branch?
 
-De branch waaruit je uitbrengt, meestal `main`.
+De branch waaruit je uitbrengt, meestal `main`. Bovenaan de Release-pagina kies je bij **Uitbrengen vanaf** elke keer opnieuw welke branch het wordt, bijvoorbeeld eerst `staging` voor een testversie en daarna `main`. Staat je werkkopie op een andere branch, dan zet **Werkkopie op … zetten** hem goed.
+
+Een release bouwt wat er op GitHub op die branch staat. Staan er op je computer commits die nog niet op GitHub staan, dan wacht de release tot je die hebt opgelost: anders zou er werk in komen dat niemand gezien heeft.
 
 ### Waar wordt er gebouwd?
 
@@ -72,6 +74,17 @@ Heeft de build sleutels nodig (bijvoorbeeld om je app te ondertekenen)? Kies per
 | **GitHub, in deze repository** | Niets extra |
 | **GitHub, in een andere repository** | De **Repository**, en een token: **Mijn GitHub-login in Coodoo** of een token uit de kluis |
 | **Eigen opslag (S3)** | Bucket, **Regio**, eventueel het **Adres van de opslag** (voor Cloudflare R2, DigitalOcean Spaces of MinIO), een **Map in de bucket** (standaard `{tag}/`) en de toegangssleutels uit de kluis |
+| **Bunny CDN** | Je Bunny-account, gekoppeld bij [Instellingen → Bunny](App-instellingen-(NL)#bunny), en een **Storage zone**. Kies **Downloads van de app** (in een **Map in de zone**, standaard `{tag}/`, en als je wilt ook in `latest/`) of **Een website** (de **Map van de gebouwde website**, bijvoorbeeld `dist`, gaat er uitgepakt naartoe) |
+
+### Bunny CDN
+
+1. Koppel eenmalig je account bij **Instellingen → Bunny**: kopieer in Bunny bij **Account settings → API key** de API-sleutel van je account en plak hem. Hij komt versleuteld in Coodoo's kluis en gaat mee naar je andere computers. Je ziet daarna je storage zones en op welk adres ze online staan.
+2. Kies bij **Release → Instellingen → Bunny CDN** de storage zone en wat erheen gaat:
+   - **Downloads van de app**: de gebouwde bestanden komen in een map per versie, zoals `v1.2.0/`. Met **Ook in latest/** staan ze ook in `latest/`, zodat een downloadlink als `https://downloads.jouwsite.nl/latest/MijnApp.dmg` altijd de nieuwste versie geeft.
+   - **Een website**: de map die je bouwcommando maakt (bijvoorbeeld `dist`) komt zoals hij is in de zone. Daarvoor bouwt Coodoo op deze computer.
+3. Kies bij het uitbrengen **Bunny CDN**. Na het uploaden leegt Coodoo de cache van de pull zone, zodat de nieuwe versie meteen online staat.
+
+Het wachtwoord van de storage zone hoef je nergens in te vullen: Coodoo haalt het bij elke release op met je account en bewaart het niet. Coodoo verwijdert nooit iets op Bunny; oude bestanden blijven staan.
 
 ## Een mobiele app (Android en iOS)
 
@@ -115,12 +128,12 @@ Zit de oplossing in de code of de build-instellingen van je project, dan staat e
 ## Een versie uitbrengen
 
 1. Klik op **Nieuwe versie uitbrengen**.
-2. **Welke versie wordt dit?** Coodoo doet een voorstel op basis van wat er veranderde (**aanbevolen**). Of kies zelf: **Grote wijziging**, **Nieuwe functies**, **Alleen fixes**, de **Huidige versie**, of **Zelf invullen**.
+2. Kies bovenaan bij **Uitbrengen vanaf** de branch. Je ziet welke versie daarin staat en wat er sinds de vorige versie veranderde.
 3. **Waarheen**: kies de bestemming.
 4. Klik op **Uitbrengen**.
 
-Coodoo doorloopt dan: **Controleren** → **Versie zetten** → **Bouwen** → **Versielabel op GitHub** → **Uploaden**. Bestanden gaan eerst naar een concept-release, die pas gepubliceerd wordt als alles gelukt is.
+Coodoo doorloopt dan: **Controleren** → **Versie** → **Bouwen** → **Uploaden**. Naar GitHub gaan bestanden eerst naar een concept-release, die pas gepubliceerd wordt als alles gelukt is; GitHub zet dan zelf het versielabel op de commit die er al staat. Bouwt GitHub Actions de app, dan zet Coodoo eerst alleen dat versielabel, zodat de workflow weet wat hij bouwt.
 
 Bij **Eerdere releases** zie je wat er al uitgebracht is.
 
-> **Let op:** Een bestand dat al in een release staat, wordt nooit vervangen, en Coodoo verwijdert nooit iets. Wil je een release opnieuw doen, breng dan een nieuwe versie uit.
+> **Let op:** Een bestand dat al in een release staat, wordt nooit vervangen, en Coodoo verwijdert nooit iets. Wil je een versie opnieuw uitbrengen naar GitHub, laat de autopilot dan eerst een nieuwe versie zetten.

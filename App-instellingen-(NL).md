@@ -22,7 +22,7 @@ Coodoo bewaart je instellingen in je eigen **privé**-repository `coodoo-setting
 - `settings/global/settings.json`: de instellingen van de app, zoals modellen, denkniveau, context, thema, taal en meldingen.
 - `settings/<eigenaar>/<repo>/settings.json`: de instellingen van een project, zoals rollen, fases, release en MCP-servers. Geheime waarden staan daar niet in.
 - `settings/<eigenaar>/<repo>/vault.enc`: de [gedeelde kluis](Projectkluis-(NL)#op-meer-computers) van het project, versleuteld.
-- `settings/global/vault.enc`: je Cloudflare-sleutels, versleuteld (zie [Delen met anderen](Je-app-starten-(NL))).
+- `settings/global/vault.enc`: je Cloudflare-, Bunny- en ElevenLabs-sleutels, versleuteld (zie [Delen met anderen](Je-app-starten-(NL)) en [Nova](Nova-(NL))).
 
 Wat bij één computer hoort, blijft daar: de projectmap, de paden naar Claude Code en Codex, poorten en je eigen diensten. De flow staat in het project zelf. Pas je op twee computers verschillende instellingen aan, dan wint per instelling de nieuwste.
 
@@ -54,6 +54,14 @@ Per agent (Claude Code en Codex):
 ## GitHub
 
 Je account, het soort token en wanneer het verloopt, en de **Permissies** die het heeft. Beheren doe je bij **Accounts**; **Afmelden** koppelt GitHub los.
+
+## Bunny
+
+Koppel je Bunny-account om met [Release](Release-(NL)#bunny-cdn) naar Bunny CDN uit te brengen: app-downloads of een website. Je ziet hier je storage zones en op welk adres ze online staan.
+
+## ElevenLabs
+
+Koppel ElevenLabs om [Nova](Nova-(NL)) een menselijke stem te geven. Je kiest hier de stem en het model, en of Nova ElevenLabs gebruikt. Hoe je koppelt, staat bij [Nova](Nova-(NL)#een-menselijke-stem-met-elevenlabs).
 
 ## Failsafes
 

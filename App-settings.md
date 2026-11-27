@@ -22,7 +22,7 @@ Coodoo keeps your settings in your own **private** repository `coodoo-settings` 
 - `settings/global/settings.json`: the app's settings, such as models, effort, context, theme, language and notifications.
 - `settings/<owner>/<repo>/settings.json`: a project's settings, such as roles, phases, release and MCP servers. Secret values are not in it.
 - `settings/<owner>/<repo>/vault.enc`: the project's [shared vault](Project-vault#on-more-computers), encrypted.
-- `settings/global/vault.enc`: your Cloudflare keys, encrypted (see [Sharing with others](Starting-your-app)).
+- `settings/global/vault.enc`: your Cloudflare, Bunny and ElevenLabs keys, encrypted (see [Sharing with others](Starting-your-app) and [Nova](Nova)).
 
 What belongs to one computer stays there: the project folder, the paths to Claude Code and Codex, ports and your own services. The flow is kept in the project itself. If you change different settings on two computers, the newest one wins per setting.
 
@@ -54,6 +54,14 @@ For each agent (Claude Code and Codex):
 ## GitHub
 
 Your account, the kind of token and when it expires, and the **Permissions** it has. You manage it under **Accounts**; **Sign out** disconnects GitHub.
+
+## Bunny
+
+Link your Bunny account to release to Bunny CDN with [Release](Release#bunny-cdn): app downloads or a website. Here you see your storage zones and the address they're online at.
+
+## ElevenLabs
+
+Link ElevenLabs to give [Nova](Nova) a human voice. Here you pick the voice and the model, and whether Nova uses ElevenLabs. How to link it is under [Nova](Nova#a-human-voice-with-elevenlabs).
 
 ## Failsafes
 

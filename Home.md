@@ -45,6 +45,7 @@ Welcome to the Coodoo manual: the same help that is built into the app (press **
 - [Your app's settings](Your-app's-settings)
 - [Services](Services)
 - [Remote control](Remote-control)
+- [Nova](Nova)
 
 **Insight**
 
@@ -106,6 +107,7 @@ De handleiding van Coodoo, dezelfde als in de app (druk op **F1**).
 - [Instellingen van je app](Instellingen-van-je-app-(NL))
 - [Services](Services-(NL))
 - [Remote control](Remote-control-(NL))
+- [Nova](Nova-(NL))
 
 **Inzicht**
 

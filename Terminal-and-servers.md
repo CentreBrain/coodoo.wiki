@@ -76,7 +76,8 @@ Keep servers and keys tidy with folders, for example per client. Click **Folder*
 
 - **Moving**: drag a card onto a folder, or choose **To folder …** in its **⋯** menu. **Take out of the folder**, or dropping it at the top, takes it out again.
 - **Folding in**: click the folder's name. Coodoo remembers which folders are closed.
-- **Rename** and **Remove folder** are in the folder's **⋯** menu. Removing throws nothing away: what was in it moves to the top.
+- **Folders in folders**: choose **New folder inside** in a folder's **⋯** menu. Move a folder just like a server: drag it onto another folder, or choose **To folder …**.
+- **Rename** and **Remove folder** are in the folder's **⋯** menu. Removing throws nothing away: what was in it moves up one level.
 
 ### Safe
 

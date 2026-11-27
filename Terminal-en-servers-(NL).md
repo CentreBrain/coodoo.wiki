@@ -76,7 +76,8 @@ Houd servers en sleutels overzichtelijk met mappen, bijvoorbeeld per klant. Klik
 
 - **Verplaatsen**: sleep een kaart op een map, of kies in het **⋯**-menu **Naar map …**. Met **Uit de map halen**, of door hem bovenaan neer te zetten, haal je hem er weer uit.
 - **Inklappen**: klik op de naam van de map. Coodoo onthoudt welke mappen dicht staan.
-- **Naam wijzigen** en **Map verwijderen** staan in het **⋯**-menu van de map. Verwijderen gooit niets weg: wat erin stond, komt bovenaan te staan.
+- **Mappen in mappen**: kies in het **⋯**-menu van een map **Nieuwe map hierin**. Een map verplaats je net als een server: sleep hem op een andere map, of kies **Naar map …**.
+- **Naam wijzigen** en **Map verwijderen** staan in het **⋯**-menu van de map. Verwijderen gooit niets weg: wat erin stond, gaat een niveau omhoog.
 
 ### Veilig
 

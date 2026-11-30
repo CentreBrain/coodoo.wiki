@@ -17,6 +17,7 @@ The autopilot only starts when there's a goal in the queue. Make a goal in the [
 1. Open **Goals → History** and read the reason.
 2. Look in the **Run** panel to see what happened. Filter on **Problems** to see only the errors.
 3. Click **Try again**. Tasks that were finished stay done.
+   If it says **Stopped: seems to contain a key**, look at the lines in the yellow box. If it isn't a key, click **Continue anyway**.
 4. If it fails again, make the goal smaller or clearer. See [Writing good goals](Goals#writing-good-goals).
 
 ## An agent has hit its limit

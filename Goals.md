@@ -68,6 +68,7 @@ At the top you see the goal the autopilot is working on, with a small bar per ta
 Finished goals are listed here with **Done** or **Failed** and the time. You also see which branch the work is on and which version numbers changed.
 
 - **Try again** (for failed goals): the goal goes back into the queue. Finished tasks stay done, failed ones are redone.
+- **Continue anyway** (when Coodoo stopped because a line looked like a key): you see which lines they are, with the key as REDACTED. If it isn't a key, this button lets exactly those lines through and the goal goes on straight away at the commit.
 - **Remove**: takes the goal off the list. The work on GitHub stays.
 
 ### The security report

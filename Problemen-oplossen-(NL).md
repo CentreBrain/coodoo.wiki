@@ -17,6 +17,7 @@ De autopilot start alleen als er een doel in de wachtrij staat. Maak een doel in
 1. Open **Doelen → Geschiedenis** en lees de reden.
 2. Kijk in het **Run**-venster wat er gebeurde. Filter op **Problemen** voor alleen de fouten.
 3. Klik op **Opnieuw proberen**. Afgeronde taken blijven klaar.
+   Staat er **Gestopt: lijkt een sleutel te bevatten**, kijk dan naar de regels in het gele blok. Is het geen sleutel, klik dan op **Toch doorgaan**.
 4. Mislukt het weer, maak het doel dan kleiner of duidelijker. Zie [Goede doelen schrijven](Doelen-(NL)#goede-doelen-schrijven).
 
 ## Een agent zit aan zijn limiet

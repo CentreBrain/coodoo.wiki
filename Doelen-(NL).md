@@ -68,6 +68,7 @@ Bovenin zie je het doel waar de autopilot aan werkt, met een balkje per taak. Op
 Afgeronde doelen staan hier met **Klaar** of **Mislukt** en het tijdstip. Je ziet ook op welke branch het werk staat en welke versienummers zijn veranderd.
 
 - **Opnieuw proberen** (bij mislukte doelen): het doel gaat terug in de wachtrij. Afgeronde taken blijven klaar, mislukte worden opnieuw gedaan.
+- **Toch doorgaan** (als Coodoo stopte omdat een regel op een sleutel leek): je ziet welke regels het zijn, met de sleutel als REDACTED. Is het geen sleutel, dan laat deze knop precies die regels door en gaat het doel meteen verder bij de commit.
 - **Verwijderen**: haalt het doel uit de lijst. Het werk op GitHub blijft bestaan.
 
 ### Het veiligheidsrapport

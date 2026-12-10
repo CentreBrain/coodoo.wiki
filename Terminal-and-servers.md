@@ -47,7 +47,7 @@ Choose **Files** for a server (at the bottom of the panel or in the **⋯** menu
 - **Browsing**: double-click a folder. The up arrow, or clicking part of the path, takes you back. The eye icon shows or hides hidden files (those starting with a dot, like `.env`).
 - **Opening and editing**: double-click a text file, like a config file or `.env`. It opens in Coodoo's editor; **Save** or **⌘S** puts it back on the server. If the file changed on the server since you opened it, Coodoo warns you first.
 - **Uploading**: drag files from Finder or Explorer onto the list, or click the upload icon. You see the progress.
-- **Download**, **Rename**, **Change permissions** (for example `644` or `755`) and **Remove** are in a file's **⋯** menu. Removing asks first, with the name, and can't be undone. Coodoo never removes `/`, a folder directly under `/`, your home folder or the start folder on the server.
+- **Download**, **Rename**, **Change permissions** (for example `644` or `755`) and **Remove** are in a file's **⋯** menu. Removing asks first, with the name, and can't be undone. Coodoo never removes or renames `/`, a folder directly under `/`, your home folder, the start folder or a folder they are in, also not through a shortcut (symlink). Removing a shortcut to a folder removes only the shortcut; the folder itself stays.
 
 Files go over the same safe connection and key as the terminal. For a live server, **LIVE** shows in the tab and while editing.
 
@@ -78,6 +78,7 @@ Safe:
 
 - The Assistant has no terminal of its own and can do nothing on your computer or server without your click.
 - Coodoo always blocks commands that make your server unusable or lock you out: wiping system folders, formatting disks, changing SSH access or users, turning off the firewall, or running a script from the internet directly. Sudo with a password isn't possible either.
+- A command that contacts a computer other than the server itself, such as `curl`, `ping` or `dig` to a web address, counts as **Changes something**. Otherwise the Assistant could send text it has seen out in a web address. Coodoo says why on the card, and you click first.
 - What a command shows goes back to the Assistant shortened, with secrets (like passwords and keys in a `.env`) replaced by **REDACTED**.
 - The clock icon at the top shows the server's **log**: every proposed command, what you chose and what came out.
 

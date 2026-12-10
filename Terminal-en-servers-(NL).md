@@ -47,7 +47,7 @@ Kies bij een server **Bestanden** (onderaan het paneel of in het **⋯**-menu). 
 - **Bladeren**: dubbelklik op een map. Met de pijl omhoog, of door op een deel van het pad te klikken, ga je terug. Het oogje toont of verbergt verborgen bestanden (die met een punt ervoor, zoals `.env`).
 - **Openen en aanpassen**: dubbelklik op een tekstbestand, zoals een configbestand of `.env`. Het opent in de editor van Coodoo; **Opslaan** of **⌘S** zet het terug op de server. Is het bestand op de server veranderd sinds je het opende, dan waarschuwt Coodoo eerst.
 - **Uploaden**: sleep bestanden vanuit de Finder of Verkenner op de lijst, of klik op het upload-icoon. Je ziet de voortgang.
-- **Downloaden**, **Naam wijzigen**, **Rechten wijzigen** (bijvoorbeeld `644` of `755`) en **Verwijderen** staan in het **⋯**-menu van een bestand. Verwijderen vraagt eerst, met de naam erbij, en kan niet ongedaan worden. Coodoo verwijdert nooit `/`, een map direct onder `/`, je thuismap of de startmap op de server.
+- **Downloaden**, **Naam wijzigen**, **Rechten wijzigen** (bijvoorbeeld `644` of `755`) en **Verwijderen** staan in het **⋯**-menu van een bestand. Verwijderen vraagt eerst, met de naam erbij, en kan niet ongedaan worden. Coodoo verwijdert of hernoemt nooit `/`, een map direct onder `/`, je thuismap, de startmap of een map waar die in staan, ook niet via een snelkoppeling (symlink). Verwijder je een snelkoppeling naar een map, dan verdwijnt alleen de snelkoppeling; de map zelf blijft staan.
 
 Bestanden gaan via dezelfde veilige verbinding en sleutel als de terminal. Bij een live-server staat **LIVE** in het tabblad en bij het bewerken.
 
@@ -78,6 +78,7 @@ Veilig:
 
 - De assistent heeft geen eigen terminal en kan niets op je computer of server zonder jouw klik.
 - Coodoo blokkeert altijd opdrachten die je server onbruikbaar maken of je buitensluiten: systeemmappen wissen, schijven formatteren, de SSH-toegang of gebruikers aanpassen, de firewall uitzetten, of een script van internet direct uitvoeren. Ook sudo met een wachtwoord kan niet.
+- Een opdracht die contact maakt met een andere computer dan de server zelf, zoals `curl`, `ping` of `dig` naar een webadres, telt als **Verandert iets**. De assistent zou zo tekst die hij gezien heeft in een webadres naar buiten kunnen sturen. Coodoo zegt op de kaart waarom, en je klikt eerst zelf.
 - Wat een opdracht laat zien, gaat ingekort terug naar de assistent, met geheimen (zoals wachtwoorden en sleutels in een `.env`) vervangen door **REDACTED**.
 - Met het klokje bovenaan zie je het **logboek** van de server: elke voorgestelde opdracht, wat jij koos en wat eruit kwam.
 

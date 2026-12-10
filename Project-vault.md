@@ -32,7 +32,7 @@ If you work on the same project on more computers, the vault can come along with
 
 - Every computer has its own key pair. The secret part stays in that computer's keychain and goes nowhere.
 - The vault goes to GitHub **encrypted**, in your own private repository `coodoo-settings` (see [On all your computers](App-settings#on-all-your-computers)), in the project's folder: `settings/<owner>/<repo>/vault.enc`. So it never ends up in the project itself, not even when that is public. Nothing on GitHub is readable, not even the names of keys.
-- Did you already use the shared vault with an earlier version? Then it was on the `coodoo-vault` branch of the project. Coodoo moves it to `coodoo-settings` by itself. You may delete that old branch on GitHub yourself afterwards.
+- Did you already use the shared vault with an earlier version? Then it was on the `coodoo-vault` branch of the project. Coodoo moves it to `coodoo-settings` by itself, on a computer that was already linked. Link a new computer only after that. You may delete that old branch on GitHub yourself afterwards.
 - Only computers you link yourself can open the vault.
 - Every change is **signed** by the computer that made it. Coodoo only takes over changes from computers you approved. Someone who may write to `coodoo-settings` can't read the vault, and can't put keys of their own in it either.
 - Changes go back and forth by themselves. If you change a key on two computers, the newest change wins. A removed key also disappears on your other computers.
@@ -45,7 +45,7 @@ On the computer that already has your keys, click **Share with my other computer
 
 1. Open the project on the new computer and click **Link this computer** in the Project vault. A 16-digit code appears.
 2. Open Coodoo on a computer that is already linked and go to the Project vault. The request is there, with a code.
-3. Is it **exactly the same code**? Then click **Code matches, approve**. If the code is different, click **Reject**: someone else is trying to link their computer.
+3. Is it **exactly the same code**? Then click **Code matches, approve**. If the code is different, click **Reject**: someone else is trying to link their computer. Sure it is your own computer and the code still differs? Then update Coodoo on both computers first: older versions make the code in another way.
 
 Within a minute the keys are on the new computer too.
 

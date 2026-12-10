@@ -8,6 +8,7 @@ Hoe de autopilot werkt, stel je per project in. Open het venster **Autopilot-ins
 | **Design vooraf** | aan | De ontwerper maakt eerst een UI/UX-ontwerp en iconen (geen techniek) |
 | **Plannen vooraf** | aan | De ontwikkelaar maakt eerst een technisch ontwerp en deelt het doel op in taken. Uit: hij begint direct aan het hele doel in één keer. Sneller bij kleine doelen, maar zonder plan krijg je ook geen veiligheidsanalyse vooraf |
 | **Projectkaart gebruiken** | aan | De agents krijgen de [Projectkaart](Projectkaart-(NL)) als gereedschap |
+| **Flows bijhouden** | aan | Na een doel werkt een agent de [flows](Projectkaart-(NL)#tabblad-flows) bij waarvan de code veranderde. Dat kost tokens; zonder flows gebeurt er niets |
 | **Agent kiest de stappen** | aan | Slaat research en design over als een doel ze niet nodig heeft. Een fase die je uitzette, gaat nooit aan |
 | **App starten en bekijken** | aan | Na elke taak opent Coodoo de app en kijkt of hij werkt; zie [App starten en bekijken](App-starten-en-bekijken-(NL)) |
 | **Code review per taak** | aan | De reviewer keurt elke taak goed of af |

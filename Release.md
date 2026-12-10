@@ -76,12 +76,16 @@ Does the build need keys (for example to sign your app)? For each variable, pick
 | **Your own storage (S3)** | Bucket, **Region**, optionally the **Storage address** (for Cloudflare R2, DigitalOcean Spaces or MinIO), a **Folder in the bucket** (`{tag}/` by default) and the access keys from the vault |
 | **Bunny CDN** | Your Bunny account, linked in [Settings → Bunny](App-settings#bunny), and a **Storage zone**. Choose **The app's downloads** (in a **Folder in the zone**, `{tag}/` by default, and optionally also in `latest/`) or **A website** (the **Folder of the built website**, for example `dist`, goes there unpacked) |
 
+The **Folder in the bucket** and the **Folder in the zone** consist of letters, digits and `. _ - @ + ~`, with `/` between the parts, like `downloads/{tag}/`. Coodoo refuses a folder that starts with `/` or contains `..`, `//` or a `\` before anything is built, so files never land outside the chosen folder. Two files that differ only in upper and lower case (`App.dmg` and `app.dmg`) cannot be in the same release.
+
+In your own storage (S3), Coodoo never replaces a file that's already there. If the same file is there already (from an earlier attempt), Coodoo skips it; if a different file with that name is there, the release stops with a message. Coodoo never deletes anything in the bucket.
+
 ### Bunny CDN
 
 1. Link your account once in **Settings → Bunny**: in Bunny, copy your account's API key from **Account settings → API key** and paste it. It goes encrypted into Coodoo's vault and along to your other computers. You then see your storage zones and the address they're online at.
 2. In **Release → Settings → Bunny CDN**, pick the storage zone and what goes there:
-   - **The app's downloads**: the built files go into a folder per version, like `v1.2.0/`. With **Also in latest/** they're also in `latest/`, so a download link like `https://downloads.yoursite.com/latest/MyApp.dmg` always gives the newest version.
-   - **A website**: the folder your build command makes (for example `dist`) goes into the zone as it is. For this, Coodoo builds on this computer.
+   - **The app's downloads**: the built files go into a folder per version, like `v1.2.0/`. With **Also in latest/** they're also in `latest/`, so a download link like `https://downloads.yoursite.com/latest/MyApp.dmg` always gives the newest version. In the folder per version, Coodoo never replaces a file: if the same file is there already, Coodoo skips it; if a different file with that name is there, the release stops before anything is uploaded. Only `latest/` gets the new files each time. Coodoo never deletes anything in the zone.
+   - **A website**: the folder your build command makes (for example `dist`) goes into the zone as it is. For this, Coodoo builds on this computer. It must be a folder inside the project: Coodoo refuses the project folder itself (`.`), a folder above it or a full path, because your code would go online. Coodoo never uploads `.env` files, `.npmrc`, `.git` or shortcuts (symlinks) in the folder; the log says which ones it skipped.
 3. Choose **Bunny CDN** when releasing. After uploading, Coodoo purges the pull zone's cache, so the new version is online right away.
 
 You never fill in the storage zone's password: Coodoo fetches it with your account at every release and doesn't keep it. Coodoo never deletes anything on Bunny; old files stay.
@@ -97,9 +101,15 @@ Coodoo builds an **AAB** for Google Play and an **APK** to install yourself, wit
 Every Android app is signed with an **upload key**:
 
 - **Make upload key**: Coodoo makes one and puts it in the [Project vault](Project-vault). It never goes into your project, and through the shared vault it's on your other computers too.
-- **I already have a key**: if your app is already in Google Play, choose the key file you already use there and fill in its password. Coodoo checks it and puts it in the vault.
+- **I already have a key**: if your app is already in Google Play, choose the key file you already use there and fill in its password. If the key in the file has a password of its own (older .jks files can), fill that in under **Password of the key itself**. Coodoo checks both and puts them in the vault.
 
-Need another key? Click **Use another key**. If your app is already in Google Play, only do this once Google has approved your new upload key: with a different key, Google won't accept your updates. Coodoo keeps the old key in the vault as the previous key; **Put previous key back** brings it back. Coodoo shows the key's SHA-1 fingerprint, which you need in Google Play and Firebase.
+Coodoo never just replaces an upload key. Making or choosing one only works when there is no key.
+
+Need another key? Click **Use another key**. If your app is already in Google Play, only do this once Google has approved your new upload key: with a different key, Google won't accept your updates. Coodoo keeps the old key in the vault as the previous key; **Put previous key back** brings it back. There is room for one previous key. If one is already there, Coodoo says so and you choose: put that one back first, or click **Throw away the older key and set this one aside**. That older key is then really gone.
+
+Coodoo shows the key's SHA-1 fingerprint, which you need in Google Play and Firebase.
+
+Google Play only accepts a version with a higher **versionCode** than the one before. Coodoo works it out from the version number (1.2.3 becomes 1002003) and refuses a release before the build if the code is not higher than that of the last Android build, or lower than what the project itself says. Choose a higher version then. After the build, Coodoo checks that the AAB and APK are signed with your upload key; otherwise they stay out of the release.
 
 Install Android in the [Phone panel](Phone) first, if you haven't yet.
 
@@ -113,6 +123,8 @@ For this you need:
 - your **Team ID** (on developer.apple.com under Membership).
 
 Xcode then takes care of certificates and profiles itself. Coodoo builds an **IPA** and sends it to **TestFlight**, where it shows up after Apple has processed it, usually in about fifteen minutes. If your project needs CocoaPods, Coodoo installs it with Homebrew.
+
+Apple only accepts three numbers as the version: for 1.2.0-beta.1, Coodoo uses 1.2.0 on iOS. If you choose iOS on Windows or Linux, Coodoo says so right away, before the Android build starts.
 
 ## When a build fails
 
@@ -132,7 +144,9 @@ If the fix is in your project's code or build settings, there's a **Let the team
 3. **Where to**: pick the destination.
 4. Click **Release**.
 
-Coodoo then goes through: **Check** → **Version** → **Build** → **Upload**. For GitHub, files first go to a draft release, which is only published once everything has succeeded; GitHub then puts the version label on the commit that's already there. If GitHub Actions builds the app, Coodoo first sets only that version label, so the workflow knows what to build.
+Coodoo then goes through: **Check** → **Version** → **Build** → **Upload**. For GitHub, files first go to a draft release, which is only published once everything has succeeded; GitHub then puts the version label on the commit that's already there. Coodoo never replaces a file that's already in the release: it skips the same file, and a different file with that name stops the release. If a draft from an earlier attempt is there for another commit, Coodoo doesn't publish it; delete the draft on GitHub then. If GitHub Actions builds the app, Coodoo first sets only that version label, so the workflow knows what to build. That label always goes on the newest commit that's already on GitHub. If the label already points at another commit on this computer, the release stops: that way no code ever goes to GitHub that wasn't there yet.
+
+With **Stop**, Coodoo stops at once: the build command and everything it started, and uploads and downloads in progress. A draft release on GitHub is then not published. Coodoo doesn't stop a workflow that's already running on GitHub Actions; you can cancel that on GitHub itself.
 
 Under **Earlier releases** you see what has already been released.
 

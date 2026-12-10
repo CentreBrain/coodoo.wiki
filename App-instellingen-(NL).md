@@ -91,6 +91,30 @@ Coodoo voor macOS is ondertekend en door Apple gecontroleerd (genotariseerd), du
 
 Coodoo kijkt ook of er nieuwe versies van de agents zijn en meldt dat. Klik op **Bijwerken**. Terwijl de autopilot draait kan dat niet, zodat een agent niet midden in zijn werk verandert.
 
+## Je gegevens op deze computer
+
+Coodoo bewaart je instellingen, je projectenlijst, je tokens, je geheimen en de kluis in zijn gegevensmap:
+
+- Windows: `%APPDATA%\Coodoo`
+- macOS: `~/Library/Application Support/Coodoo`
+- Linux: `~/.config/Coodoo`
+
+Tokens, geheimen en de kluis staan daar versleuteld met de sleutelbos van je computer, en alleen jouw gebruiker kan ze lezen.
+
+Coodoo schrijft een bestand altijd helemaal of helemaal niet. Valt de stroom uit of loopt Coodoo vast tijdens het opslaan, dan blijft de vorige versie heel. Wat er van zo'n onderbroken opslag over is, ruimt Coodoo bij de volgende start op.
+
+### Een beschadigd bestand
+
+Is een bestand toch beschadigd, bijvoorbeeld door een fout op de schijf, dan bewaart Coodoo eerst een kopie voordat het er iets overheen schrijft. De kopie heet zoals het bestand, met `.corrupt-` en de datum en tijd erachter, bijvoorbeeld `projects.json.corrupt-20261210-142233`. Je krijgt dan een melding met die naam. Coodoo gaat verder met de standaardwaarden; je projecten kun je opnieuw openen vanuit hun map.
+
+Bij een beschadigde kluis, beschadigde MCP-geheimen of beschadigde GitHub-tokens van organisaties weigert Coodoo het opslaan met een melding, zodat de rest niet verloren gaat. Een nieuw GitHub-token kun je altijd opslaan; het oude bestand staat dan als kopie ernaast.
+
+De wachtrij met doelen van een project staat in `.coodoo/state.json` in de projectmap. Is dat bestand beschadigd, dan bewaart Coodoo er ook eerst een kopie van in `.coodoo` en begint met een lege wachtrij; je doelen staan nog in de kopie. Kan Coodoo het bestand even niet lezen (omdat een ander programma het open heeft), dan laat het het staan en neemt het geen nieuwe doelen aan tot het weer te lezen is.
+
+Coodoo haalt de kopieën nooit zelf weg. Heb je ze niet meer nodig, dan mag je ze verwijderen. Een kopie van een geheim bestand blijft versleuteld.
+
+Is de sleutelbos van je computer op slot (bijvoorbeeld vlak na het inloggen), dan is een bestand niet beschadigd: Coodoo slaat dan niets op en vraagt je het opnieuw te proberen.
+
 ## Opstartscherm
 
 Bij het starten toont Coodoo een opstartscherm met de stappen die het doorloopt (instellingen laden, licentie controleren, Claude Code en Codex zoeken, updates zoeken…). Het staat minstens vijf seconden in beeld.

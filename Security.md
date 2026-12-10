@@ -97,6 +97,7 @@ GitHub uses **Dependabot** to track whether the packages in your project have kn
 - Below the alerts is **Fix … alerts**. It takes on all open alerts at once, medium and low ones included. Coodoo puts one goal with priority in the queue, with the critical alerts first. The autopilot updates the packages and checks that build and tests pass.
 - GitHub only closes an alert some time after the fix is on the default branch (usually `main`), sometimes only after a few hours. So Coodoo looks itself at which versions GitHub sees on that branch. If a package is no longer in the vulnerable range, it says **Fixed, waiting for GitHub**. Such an alert no longer counts and gets no new goal.
 - If your project has a [flow](GitHub-pull,-merge-and-flow), a fix lands on the first branch first, for example `development`. Coodoo then shows **Fixed on development**, with **Go to the Flow**. Only after **Promote** to `main` does GitHub close the alert.
+- If Coodoo can't tell for sure that a version is safe (an unusual version number, a range it can't read, or GitHub's list can't be loaded), the alert stays open. It then counts as usual, until GitHub closes it.
 - If Dependabot is off for your repository, you'll see **Turn on at GitHub**.
 
 ## See also

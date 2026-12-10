@@ -14,7 +14,7 @@ Met remote control heb je Coodoo op je telefoon, waar je ook bent, in dezelfde s
 1. Klik op **QR-code tonen**.
 2. Scan de QR-code met de camera van je telefoon en open de link.
 3. Je telefoon toont **Wacht op goedkeuring** met een code, zoals `K7P-2QX`. In Coodoo verschijnt tegelijk een melding met het apparaat en dezelfde code.
-4. Klopt de code? Klik in Coodoo op **Goedkeuren**. Je telefoon is dan verbonden. Is het niet jouw apparaat, klik dan op **Weigeren**: dat apparaat kan het een half uur niet opnieuw vragen.
+4. Klopt de code? Klik in Coodoo op **Goedkeuren**. Je telefoon is dan verbonden. Is het niet jouw apparaat, klik dan op **Weigeren**: dat apparaat kan het een half uur niet opnieuw vragen, en vanaf hetzelfde internetadres kan in die tijd ook geen ander apparaat om verbinding vragen. Apparaten die je al goedkeurde, blijven gewoon werken.
 5. Zet Coodoo eventueel op je beginscherm (zie hieronder), dan heb je hem altijd bij de hand.
 
 Een goedgekeurd apparaat onthoudt Coodoo. Bij een volgende keer ben je meteen verbonden.
@@ -56,7 +56,7 @@ Zet in het tandwiel **Meldingen** aan. Je krijgt dan een melding als Coodoo je n
 
 - **De token** is 256 bits willekeurig en staat versleuteld op deze computer. Je ziet hem alleen in Coodoo. Hij gaat niet mee naar je andere computers.
 - **De token zit achter een `#`** in de link van de QR-code. Dat deel stuurt een browser nooit naar een server, dus de token komt in geen enkel logboek terecht, ook niet bij Cloudflare. Je telefoon bewaart hem en stuurt hem bij elke vraag mee.
-- **Wie alleen het adres kent, ziet niets**: de pagina bevat zonder token geen gegevens. Na vijf verkeerde pogingen blokkeert Coodoo die afzender een kwartier. Coodoo telt de verkeerde pogingen, zodat je het ziet als iemand het probeert.
+- **Wie alleen het adres kent, ziet niets**: de pagina bevat zonder token geen gegevens. Na vijf verkeerde pogingen blokkeert Coodoo dat internetadres een kwartier. Bij IPv6 geldt de blokkade voor het hele netwerkblok van die aansluiting, zodat een ander adres uit hetzelfde blok niet helpt. Per adres staat er hooguit één aanvraag in de wachtlijst. Coodoo telt de verkeerde pogingen, zodat je het ziet als iemand het probeert.
 - **De webserver luistert alleen op deze computer.** Van buitenaf kom je er alleen via de beveiligde tunnel (https).
 - **Sleutels, kluiswaarden en certificaten** gaan nooit naar je telefoon.
 - **De app op je telefoon** bevat zelf geen gegevens: alles komt pas binnen met de token en jouw goedkeuring.

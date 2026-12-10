@@ -37,8 +37,22 @@ Bij grote taken kan een stap een half uur of langer duren. Na de **Time-out per 
 ## Pushen naar GitHub lukt niet
 
 - Klik bij **GitHub → Instellingen → Rechten op GitHub** op **Controleren**. Ontbreekt een recht, maak dan een nieuw token met **Token aanmaken** bij **Accounts**.
-- Is het token verlopen? Vervang het bij **Accounts → Token vervangen**.
+- Is het token verlopen? Vervang het bij **Accounts → Token vervangen**. De melding zegt welk token het is: je eigen token, of dat van een organisatie (dat vervang je bij **Accounts → GitHub → Organisaties**).
 - Is de branch beschermd? Bij een merge opent Coodoo dan zelf een pull request.
+
+## GitHub vraagt even te wachten
+
+Doet Coodoo in korte tijd veel verzoeken, dan laat GitHub hem even wachten. Bij lezen wacht Coodoo zelf hoogstens een minuut en probeert het dan nog één keer. Duurt het langer, of ging het om iets wat Coodoo op GitHub zet (een pull request, een merge, een release), dan zie je **GitHub vraagt Coodoo even te wachten (te veel verzoeken)** met het aantal minuten. Coodoo herhaalt zo'n schrijfactie nooit vanzelf, zodat er niets dubbel ontstaat. Wacht die minuten en probeer het opnieuw.
+
+## Pull lukt niet
+
+- **De autopilot staat op pauze.** Klik op **Stop** en doe dan opnieuw **Pull**. Een gepauzeerde autopilot kan vanzelf verdergaan en zou midden in het samenvoegen committen.
+- **GitHub weigert je login.** Je token ontbreekt, is verlopen of is ingetrokken. Log opnieuw in bij **Accounts**.
+- **Geen verbinding met GitHub.** Controleer je internet en probeer het opnieuw.
+- **Er is nog een samenvoeging bezig.** In de map staat een merge, rebase of cherry-pick die niet is afgerond, of bestanden met botsende regels. Rond die eerst af.
+- **Een bestand kan niet samengevoegd worden** (een afbeelding, of een eigen bestand dat git negeert, zoals `.env`). De melding noemt het bestand en er is niets veranderd. Zie [Pull](GitHub-pull,-merge-en-flow-(NL)#pull).
+- **Samenvoegen mislukte.** Je werk staat zoals na het bewaren, ook op de reservebranch `coodoo-reserve/…`. Wat er tijdens het samenvoegen nog veranderde, staat in een stash.
+- **Samengevoegd, maar niet gepusht.** Het werk staat hier; de melding zegt waarom het pushen niet lukte. Zie [Pushen naar GitHub lukt niet](Problemen-oplossen-(NL)#pushen-naar-github-lukt-niet).
 
 ## Merge wil niet starten
 

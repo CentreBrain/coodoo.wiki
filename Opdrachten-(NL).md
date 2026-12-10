@@ -40,9 +40,14 @@ Andere opdrachten houden de autopilot niet op: die blijven klaarstaan tot jij ti
 Coodoo controleert elke opdracht eerst. Het voert alleen ontwikkelgereedschap uit (zoals npm, npx, pnpm, yarn, pip, python of cargo) en weigert:
 
 - meerdere opdrachten aan elkaar, of tekens als `|`, `;`, `>` en `$`;
-- `sudo`, iets globaal installeren (`-g`) en iets buiten je project;
+- `sudo` en iets buiten je project;
+- iets voor je hele computer installeren of instellen (`-g`, `yarn global`, `cargo install`, `go install`);
 - publiceren of inloggen (`npm publish`, `npm login`);
-- gereedschap dat nog niet in je project staat (`npx` haalt niets los van internet);
-- code die direct op de opdrachtregel staat (`node -e`, `python -c`).
+- gereedschap dat nog niet in je project staat: `npx` haalt niets los van internet, en `npm init <naam>`, `create`, `dlx` en `go run <module>@<versie>` worden geweigerd;
+- een pakket installeren vanaf een webadres, een git-repository of een ander register dan het gewone;
+- code die direct op de opdrachtregel staat (`node -e`, `python -c`, `php -r`);
+- een server of debugger die andere computers op je netwerk kunnen bereiken (`python -m http.server` zonder `--bind 127.0.0.1`).
+
+Afkortingen tellen mee: `npm pub` is voor Coodoo hetzelfde als `npm publish`.
 
 Wordt een opdracht geweigerd, dan zie je waarom. Er draait niets zonder dat jij klikt, en niet terwijl de autopilot aan het werk is.

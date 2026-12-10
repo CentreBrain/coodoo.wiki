@@ -37,7 +37,17 @@ Werk je op meer computers, bijvoorbeeld een pc thuis en een laptop? Dan haal je 
 2. **Agent kijkt het na.** Een agent leest beide kanten en vertelt in gewone taal wat er binnenkomt, wat er alleen hier staat en of dat botst: **Veilig**, **Kleine kans op botsing** of **Let op**. Hij verandert niets.
 3. **Pull.** Coodoo bewaart eerst je werk op deze computer en zet het op een reservebranch (`coodoo-reserve/…`, alleen op deze computer). Daarna komt de nieuwste versie erbij. Is in dezelfde regels gewerkt, dan voegt een agent beide versies samen. Vink **Daarna ook naar GitHub pushen** aan, dan krijgt je andere computer jouw werk van hier ook.
 
-Coodoo gooit nooit werk weg: geen overschrijven, geen forceren. Lukt het samenvoegen niet, dan zet hij alles terug zoals het was.
+Coodoo gooit nooit werk weg: geen overschrijven, geen forceren. Lukt het samenvoegen niet, dan zet hij alles terug zoals het was na het bewaren, en de reservebranch blijft staan. Veranderde er tijdens het samenvoegen nog iets in de map, dan staat dat apart in een stash.
+
+Wat Coodoo niet zelf samenvoegt:
+
+- **Een afbeelding of ander bestand dat geen tekst is**, veranderd op beide computers. Dan stopt Coodoo met een melding die het bestand noemt, en is er niets veranderd. Kies zelf welke versie blijft: zet die in de map, commit hem en doe daarna opnieuw **Pull**. De versie van je andere computer haal je van GitHub, je eigen versie staat ook op de reservebranch.
+- **Een bestand dat op de ene computer is verwijderd en op de andere veranderd.** Dan blijft de veranderde versie staan, zodat er geen werk verdwijnt. Na de pull zie je welke bestanden dat zijn. Wil je ze toch kwijt, verwijder ze dan zelf.
+- **Een bestand dat git hier negeert** (bijvoorbeeld een eigen `.env` met sleutels) terwijl GitHub nu ook zo'n bestand heeft. Git zou je eigen versie dan zonder vragen overschrijven, dus Coodoo stopt en noemt het bestand. Zet je eigen versie ergens anders neer en probeer het opnieuw.
+
+Lukt het samenvoegen wel maar het pushen niet (je token mag niet pushen, de branch is beschermd, of GitHub kreeg intussen iets nieuws), dan blijft het samengevoegde werk hier staan. Je ziet waarom het pushen niet lukte; push daarna opnieuw.
+
+Pull start niet zolang de autopilot werkt of op pauze staat: een gepauzeerde autopilot kan vanzelf verdergaan (na de slaapstand, of als de opdrachten waar hij op wachtte klaar zijn) en zou dan midden in het samenvoegen committen. Klik eerst op **Stop**. Zolang Coodoo de nieuwste versie ophaalt, wachten ook de autopilot, van branch wisselen, eigen wijzigingen committen, mergen en een release.
 
 > **Tip:** begin op een computer altijd met **Pull**, en sluit af met **Push**. Dan werk je nooit op een oude versie.
 
@@ -66,6 +76,7 @@ Of kies **Eigen flow maken** en zet zelf branches in volgorde. Klik op **Flow op
 - De autopilot werkt altijd op de **eerste** branch.
 - Werk komt op de volgende branch met **Promote naar …**. Je ziet eerst welke commits wachten. Een stap overslaan kan niet.
 - **Merge** en **Pull** bieden alleen de eerste branch aan.
+- Staat er werk op een latere branch dat nog niet op de branch ervoor staat (bijvoorbeeld rechtstreeks op `main` gezet)? Haal het terug met **Back-merge van …** bij die eerdere branch.
 - Een vaste [failsafe](Failsafes-(NL)) zorgt dat Coodoo nooit buiten de flow om naar een latere branch pusht.
 
 #### De regels van GitHub
@@ -75,7 +86,12 @@ Per branch zie je de regels die op GitHub gelden, in gewone taal: alleen via een
 - Is het een gewone stap vooruit en vraagt GitHub niets extra, dan zet Coodoo het werk direct door.
 - Anders opent Coodoo een pull request vanaf de branch ervoor en merget die zodra GitHub het toestaat.
 - Moet iemand anders goedkeuren, dan blijft de pull request open en zie je waarop hij wacht. Klik daarna opnieuw op **Promote**.
-- Hebben beide branches dezelfde regels veranderd, dan zegt Coodoo dat en verandert niets.
+- Hebben beide branches dezelfde regels veranderd, dan zegt Coodoo dat en verandert niets. Los zo'n conflict bij een Back-merge niet op in de pull request op GitHub: dan komt werk van de eerdere branch op de latere. Vraag de agent om hulp.
+- Heeft de volgende branch commits die de branch ervoor niet heeft (een hotfix rechtstreeks op `main`), dan zet Promote daar niets overheen. Je ziet hoeveel het er zijn; doe eerst een **Back-merge** en klik daarna opnieuw op **Promote**.
+- Klik je op **Stop**, dan zet Coodoo daarna niets meer op GitHub. Staat er al een pull request open, dan blijft die open en geeft de melding de link.
+- Coodoo gebruikt alleen een pull request vanaf een branch van je eigen repository. Een pull request uit een fork van iemand anders, met dezelfde branchnaam, merget hij nooit.
+
+Mag je token de regels van een branch niet lezen, dan staat er **Coodoo kan de regels van deze branch niet lezen met je token**. Dat betekent niet dat er geen regels zijn: Coodoo weet het alleen niet.
 
 #### Flow op GitHub
 
@@ -85,7 +101,7 @@ Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nod
 
 #### Op meer computers
 
-De flow staat op GitHub, zodat al je computers dezelfde flow hebben. Bij **Opslaan** zet Coodoo hem als `.coodoo/flow.json` op de eerste branch, en als regels in de instellingen van de repository. Open je het project op een andere computer, dan leest Coodoo de flow van GitHub: uit de regels, en de volgorde uit het bestand. Heb je de flow ergens anders veranderd, dan neemt Coodoo die nieuwe flow vanzelf over.
+De flow staat op GitHub, zodat al je computers dezelfde flow hebben. Bij **Opslaan** zet Coodoo hem als `.coodoo/flow.json` op de eerste branch, en als regels in de instellingen van de repository. Open je het project op een andere computer, dan leest Coodoo de flow van GitHub: uit de regels, en de volgorde uit het bestand. Heb je de flow ergens anders veranderd, dan neemt Coodoo die nieuwe flow vanzelf over. Is de flow op GitHub kapot of staat er een ongeldige branchnaam in, dan houdt Coodoo de flow van deze computer.
 
 ### Merge
 
@@ -106,7 +122,7 @@ Je ziet de afgeronde doelen die nog niet in die branch staan. Vink aan wat mee m
 
 Klik op **Merge in main**. Coodoo:
 
-1. **Mergen**: voegt de branches samen in een aparte werkmap, zodat je projectmap ongemoeid blijft. Botsen er wijzigingen, dan lost de ontwikkelaar dat op.
+1. **Mergen**: voegt de branches samen in een aparte werkmap, zodat je projectmap ongemoeid blijft. Botsen er wijzigingen, dan lost de ontwikkelaar dat op. Is een bestand aan de ene kant verwijderd en aan de andere kant veranderd, dan blijft de veranderde versie en zie je dat in het log. Is een afbeelding of ander binair bestand aan beide kanten veranderd, dan stopt het mergen: kies dan zelf welke versie blijft. Lukt het samenvoegen niet, dan verandert er niets en staat het werk nog op zijn branch.
 2. **Testen en nakijken**: laat de beveiligingsscanners lopen. Moesten er conflicten opgelost worden, of staat **Opnieuw testen bij mergen** aan, dan bouwt en test hij ook het geheel en start hij de app. Is er iets kapot, dan wordt het gerepareerd. Moest er iets opgelost of gerepareerd worden, dan volgt een review van het geheel.
 3. **Naar GitHub**: werkt de versienummers bij en pusht. Is de branch beschermd op GitHub, dan opent Coodoo een pull request en merget die zelf. Hij wacht alleen op controles die GitHub verplicht stelt, tenzij **GitHub-workflows bij mergen** aan staat.
 4. **Opruimen**: zet de versielabels (tags) en verwijdert de branches van de samengevoegde doelen.

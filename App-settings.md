@@ -91,6 +91,30 @@ Coodoo for macOS is signed and checked by Apple (notarized), so macOS opens it w
 
 Coodoo also checks for new versions of the agents and lets you know. Click **Update**. You can't do this while the autopilot is running, so an agent doesn't change in the middle of its work.
 
+## Your data on this computer
+
+Coodoo keeps your settings, your project list, your tokens, your secrets and the vault in its data folder:
+
+- Windows: `%APPDATA%\Coodoo`
+- macOS: `~/Library/Application Support/Coodoo`
+- Linux: `~/.config/Coodoo`
+
+Tokens, secrets and the vault are encrypted there with your computer's keychain, and only your user can read them.
+
+Coodoo always writes a file completely or not at all. If the power goes out or Coodoo stops while saving, the previous version stays intact. Whatever such an interrupted save left behind, Coodoo cleans up at the next start.
+
+### A damaged file
+
+If a file does get damaged, for example by a disk error, Coodoo keeps a copy first before it writes anything over it. The copy has the file's name with `.corrupt-` and the date and time after it, for example `projects.json.corrupt-20261210-142233`. You then get a notification with that name. Coodoo carries on with the default values; you can open your projects again from their folder.
+
+With a damaged vault, damaged MCP secrets or damaged GitHub tokens for organizations, Coodoo refuses to save and tells you, so the rest is not lost. You can always save a new GitHub token; the old file then stays next to it as a copy.
+
+A project's goal queue is in `.coodoo/state.json` in the project folder. If that file is damaged, Coodoo also keeps a copy of it in `.coodoo` first and starts with an empty queue; your goals are still in the copy. If Coodoo cannot read the file for a moment (because another program has it open), it leaves it alone and takes no new goals until it can be read again.
+
+Coodoo never removes the copies itself. If you no longer need them, you can delete them. A copy of a secret file stays encrypted.
+
+If your computer's keychain is locked (for example right after logging in), a file is not damaged: Coodoo saves nothing and asks you to try again.
+
 ## Splash screen
 
 At startup, Coodoo shows a splash screen with the steps it goes through (loading settings, checking the license, finding Claude Code and Codex, looking for updates…). It stays on screen for at least five seconds.

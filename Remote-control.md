@@ -14,7 +14,7 @@ With remote control you have Coodoo on your phone, wherever you are, in the same
 1. Click **Show the QR code**.
 2. Scan the QR code with your phone's camera and open the link.
 3. Your phone shows **Waiting for approval** with a code, such as `K7P-2QX`. At the same time Coodoo shows a notification with the device and the same code.
-4. Does the code match? Click **Approve** in Coodoo. Your phone is then connected. If it isn't your device, click **Refuse**: that device can't ask again for half an hour.
+4. Does the code match? Click **Approve** in Coodoo. Your phone is then connected. If it isn't your device, click **Refuse**: that device can't ask again for half an hour, and no other device can ask from the same internet address during that time. Devices you already approved keep working.
 5. Add Coodoo to your home screen if you like (see below), so it's always at hand.
 
 Coodoo remembers an approved device. The next time you're connected right away.
@@ -56,7 +56,7 @@ Switch on **Notifications** under the gear. You then get a notification when Coo
 
 - **The token** is 256 random bits and is kept encrypted on this computer. You only see it in Coodoo. It doesn't go to your other computers.
 - **The token sits after a `#`** in the QR code's link. A browser never sends that part to a server, so the token ends up in no log, not at Cloudflare either. Your phone keeps it and sends it with every request.
-- **Someone who only knows the address sees nothing**: without the token the page holds no data. After five wrong attempts Coodoo blocks that sender for a quarter of an hour. Coodoo counts the wrong attempts, so you see it when someone tries.
+- **Someone who only knows the address sees nothing**: without the token the page holds no data. After five wrong attempts Coodoo blocks that internet address for a quarter of an hour. With IPv6 the block covers the whole network block of that connection, so another address from the same block doesn't help. Each address can have at most one request on the waiting list. Coodoo counts the wrong attempts, so you see it when someone tries.
 - **The web server only listens on this computer.** From outside you can only reach it through the secure tunnel (https).
 - **Keys, vault values and certificates** never go to your phone.
 - **The app on your phone** holds no data itself: everything only comes in with the token and your approval.

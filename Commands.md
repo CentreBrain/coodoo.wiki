@@ -41,9 +41,14 @@ Other commands don't hold the autopilot up: they stay ready until you have time.
 Coodoo checks every command first. It only runs developer tools (such as npm, npx, pnpm, yarn, pip, python or cargo) and refuses:
 
 - several commands chained together, or characters like `|`, `;`, `>` and `$`;
-- `sudo`, installing something globally (`-g`) and anything outside your project;
+- `sudo` and anything outside your project;
+- installing or configuring something for your whole computer (`-g`, `yarn global`, `cargo install`, `go install`);
 - publishing or logging in (`npm publish`, `npm login`);
-- tools that aren't in your project yet (`npx` doesn't fetch anything loose from the internet);
-- code written straight on the command line (`node -e`, `python -c`).
+- tools that aren't in your project yet: `npx` doesn't fetch anything loose from the internet, and `npm init <name>`, `create`, `dlx` and `go run <module>@<version>` are refused;
+- installing a package from a web address, a git repository or a registry other than the normal one;
+- code written straight on the command line (`node -e`, `python -c`, `php -r`);
+- a server or debugger that other computers on your network can reach (`python -m http.server` without `--bind 127.0.0.1`).
+
+Abbreviations count too: to Coodoo, `npm pub` is the same as `npm publish`.
 
 If a command is refused, you see why. Nothing runs unless you click, and not while the autopilot is working.

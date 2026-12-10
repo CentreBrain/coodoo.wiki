@@ -37,7 +37,17 @@ Do you work on more than one computer, for example a PC at home and a laptop? Wi
 2. **Agent checks it.** An agent reads both sides and tells you in plain words what's coming in, what's only here, and whether they clash: **Safe**, **Small chance of a clash** or **Watch out**. It changes nothing.
 3. **Pull.** Coodoo first saves your work on this computer and puts it on a reserve branch (`coodoo-reserve/…`, on this computer only). Then the newest version is added. If the same lines were changed, an agent combines both versions. Tick **Then also push to GitHub** so your other computer gets your work from here as well.
 
-Coodoo never throws work away: no overwriting, no forcing. If combining doesn't work, it puts everything back the way it was.
+Coodoo never throws work away: no overwriting, no forcing. If combining doesn't work, it puts everything back the way it was after saving, and the reserve branch stays. If anything else changed in the folder during the merge, it's kept separately in a stash.
+
+What Coodoo doesn't combine by itself:
+
+- **An image or other file that isn't text**, changed on both computers. Coodoo stops with a message naming the file, and nothing has changed. Choose which version stays: put it in the folder, commit it, then **Pull** again. You get your other computer's version from GitHub; your own version is also on the reserve branch.
+- **A file deleted on one computer and changed on the other.** The changed version stays, so no work disappears. After the pull you see which files those are. If you don't want them, delete them yourself.
+- **A file git ignores here** (for example your own `.env` with keys) while GitHub now has such a file too. Git would overwrite your own version without asking, so Coodoo stops and names the file. Move your own version somewhere else and try again.
+
+If combining works but pushing doesn't (your token isn't allowed to push, the branch is protected, or something new arrived on GitHub in the meantime), the combined work stays here. You see why the push didn't work; push again afterwards.
+
+Pull doesn't start while the autopilot is working or paused: a paused autopilot can carry on by itself (after sleep, or when the commands it waited for are done) and would then commit in the middle of the merge. Click **Stop** first. While Coodoo gets the newest version, the autopilot, switching branches, committing your own changes, merging and releasing wait too.
 
 > **Tip:** on any computer, always start with **Pull** and finish with **Push**. That way you never work on an old version.
 
@@ -76,7 +86,12 @@ For each branch you see the rules that apply on GitHub, in plain words: only thr
 - If it's a plain step forward and GitHub asks for nothing extra, Coodoo promotes the work directly.
 - Otherwise Coodoo opens a pull request from the branch before and merges it as soon as GitHub allows.
 - If someone else has to approve, the pull request stays open and you see what it's waiting for. Then click **Promote** again.
-- If both branches changed the same lines, Coodoo says so and changes nothing.
+- If both branches changed the same lines, Coodoo says so and changes nothing. For a Back-merge, don't resolve such a conflict in the pull request on GitHub: that puts work of the earlier branch on the later one. Ask the agent for help.
+- If the next branch has commits the branch before it doesn't have (a hotfix straight on `main`), Promote doesn't put anything over them. You see how many there are; do a **Back-merge** first, then click **Promote** again.
+- If you click **Stop**, Coodoo puts nothing more on GitHub after that. A pull request that is already open stays open, and the message gives its link.
+- Coodoo only uses a pull request from a branch of your own repository. It never merges a pull request from someone else's fork that has the same branch name.
+
+If your token may not read a branch's rules, you see **Coodoo can't read this branch's rules with your token**. That doesn't mean there are no rules: Coodoo just doesn't know.
 
 #### Flow on GitHub
 
@@ -86,7 +101,7 @@ For this your token needs the **Administration (read and write)** permission; a 
 
 #### On more than one computer
 
-The flow is kept on GitHub, so all your computers have the same flow. On **Save** Coodoo puts it as `.coodoo/flow.json` on the first branch, and as rules in the repository's settings. When you open the project on another computer, Coodoo reads the flow from GitHub: from the rules, with the order from the file. Changed the flow somewhere else? Then Coodoo takes the new flow over by itself.
+The flow is kept on GitHub, so all your computers have the same flow. On **Save** Coodoo puts it as `.coodoo/flow.json` on the first branch, and as rules in the repository's settings. When you open the project on another computer, Coodoo reads the flow from GitHub: from the rules, with the order from the file. Changed the flow somewhere else? Then Coodoo takes the new flow over by itself. If the flow on GitHub is broken or has an invalid branch name in it, Coodoo keeps this computer's flow.
 
 ### Merge
 
@@ -107,7 +122,7 @@ You see the finished goals that aren't in that branch yet. Check what should go 
 
 Click **Merge into main**. Coodoo:
 
-1. **Merge**: merges the branches in a separate working folder, so your project folder stays untouched. If changes clash, the developer resolves that.
+1. **Merge**: merges the branches in a separate working folder, so your project folder stays untouched. If changes clash, the developer resolves that. If a file was deleted on one side and changed on the other, the changed version stays and the log says so. If an image or other binary file changed on both sides, the merge stops: choose yourself which version stays. If merging doesn't work out, nothing changes and the work is still on its branch.
 2. **Test and check**: runs the security scanners. If conflicts had to be resolved, or **Test again on merge** is on, it also builds and tests everything together and starts the app. If something is broken, it gets repaired. If anything had to be resolved or repaired, a review of the whole follows.
 3. **To GitHub**: updates the version numbers and pushes. If the branch is protected on GitHub, Coodoo opens a pull request and merges it itself. It only waits for checks GitHub requires, unless **GitHub workflows on merge** is on.
 4. **Clean up**: sets the version labels (tags) and deletes the branches of the merged goals.

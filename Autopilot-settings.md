@@ -8,6 +8,7 @@ You set how the autopilot works per project. Open the **Autopilot settings** pan
 | **Design first** | on | The designer first makes a UI/UX design and icons (no technical details) |
 | **Plan first** | on | The developer first makes a technical design and splits the goal into tasks. Off: it starts right away on the whole goal at once. Faster for small goals, but without a plan there is no security analysis up front either |
 | **Use the project map** | on | The agents get the [Project map](Project-map) as a tool |
+| **Keep flows up to date** | on | After a goal, an agent updates the [flows](Project-map#flows-tab) whose code changed. That costs tokens; without flows nothing happens |
 | **Agent picks the steps** | on | Skips research and design when a goal doesn't need them. A phase you turned off never turns on |
 | **Start and check the app** | on | After each task, Coodoo opens the app and checks that it works; see [Start and check the app](Starting-and-checking-the-app) |
 | **Code review per task** | on | The reviewer approves or rejects each task |

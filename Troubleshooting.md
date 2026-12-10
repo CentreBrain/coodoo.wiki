@@ -37,8 +37,22 @@ With big tasks, a step can take half an hour or longer. After the **Time limit p
 ## Pushing to GitHub doesn't work
 
 - In **GitHub → Settings → Access on GitHub**, click **Check**. If a permission is missing, make a new token with **Create token** under **Accounts**.
-- Has the token expired? Replace it under **Accounts → Replace token**.
+- Has the token expired? Replace it under **Accounts → Replace token**. The message says which token it is: your own token, or an organization's (replace that one under **Accounts → GitHub → Organizations**).
 - Is the branch protected? Then Coodoo opens a pull request itself when merging.
+
+## GitHub asks to wait a moment
+
+When Coodoo makes many requests in a short time, GitHub makes it wait. For reading, Coodoo waits at most a minute by itself and then tries once more. If it takes longer, or if it was something Coodoo puts on GitHub (a pull request, a merge, a release), you see **GitHub asks Coodoo to wait a moment (too many requests)** with the number of minutes. Coodoo never repeats such a write by itself, so nothing gets made twice. Wait those minutes and try again.
+
+## Pull doesn't work
+
+- **The autopilot is paused.** Click **Stop**, then **Pull** again. A paused autopilot can carry on by itself and would commit in the middle of the merge.
+- **GitHub refuses your login.** Your token is missing, expired or revoked. Sign in again under **Accounts**.
+- **No connection with GitHub.** Check your internet and try again.
+- **A merge is still in progress.** The folder has a merge, rebase or cherry-pick that wasn't finished, or files with clashing lines. Finish that first.
+- **A file can't be combined** (an image, or your own file git ignores, such as `.env`). The message names the file and nothing has changed. See [Pull](GitHub-pull,-merge-and-flow#pull).
+- **Combining failed.** Your work is as it was after saving, also on the reserve branch `coodoo-reserve/…`. Anything that changed during the merge is in a stash.
+- **Combined, but not pushed.** The work is here; the message says why the push didn't work. See [Pushing to GitHub doesn't work](Troubleshooting#pushing-to-github-doesn-t-work).
 
 ## Merging won't start
 

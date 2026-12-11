@@ -45,25 +45,29 @@ Wil je dat iemand anders je website meetest, ook als die niet op jouw netwerk zi
 
 - Iedereen met het adres kan je app gebruiken zolang de tunnel aanstaat. Stuur het dus alleen naar mensen die mogen meekijken.
 - De tunnel stopt met **Tunnel stoppen**, als je app stopt en als je Coodoo afsluit.
-- De eerste keer installeert Coodoo het programma van Cloudflare. Het komt van Cloudflare zelf en Coodoo controleert of de download klopt.
+- De eerste keer installeert Coodoo het programma van Cloudflare. Het komt van Cloudflare zelf en Coodoo gebruikt het alleen als het controlegetal (sha256) klopt.
 - Alleen een website kun je delen; een desktop-app niet.
+- Draait je app op https met een eigen certificaat, dan accepteert Coodoo dat alleen voor je eigen computer (`localhost`, `127.0.0.1`, `::1`) en voor adressen die op `.test` eindigen. Elk ander adres moet een geldig certificaat hebben.
+- Stopt de tunnel of komt er geen verbinding, dan zegt Coodoo waarom: een ongeldige of ingetrokken sleutel, een tunnel die niet meer bestaat, geen internet, `trycloudflare.com` dat te druk is, je app die niet reageert, of een netwerk dat UDP-verkeer blokkeert. Sleutels en tokens staan nooit in een melding.
 
 Bij **Tunnel instellen…** kies je tussen:
 
 | Soort | Wat je krijgt |
 |---|---|
 | **Snel adres** | Geen account nodig. Je krijgt elke keer een nieuw adres op `trycloudflare.com`. Handig om even snel iets te laten zien. |
-| **Willekeurig subdomein** | Elke keer een nieuw adres op je eigen domein, zoals `k7x2-dienstkaartje.mijnsite.nl`. Het DNS-record verdwijnt weer als je app stopt. Hiervoor koppel je je Cloudflare-account. |
+| **Willekeurig subdomein** | Elke keer een nieuw adres op je eigen domein, zoals `dienstkaartje-3f9a7c21.mijnsite.nl`. Het DNS-record verdwijnt weer als je app stopt. Hiervoor koppel je je Cloudflare-account. |
 | **Vast adres** | Je eigen adres, zoals `test.mijnsite.nl`, dat steeds hetzelfde blijft. Hiervoor heb je een (gratis) Cloudflare-account met je eigen domein nodig; je voegt ze toe in **Instellingen → Cloudflare**. |
 
 ### Willekeurige subdomeinen
 
-Koppel je je Cloudflare-account, dan kan Coodoo een app delen op een willekeurig subdomein van je eigen domein, zoals `k7x2-dienstkaartje.mijnsite.nl`.
+Koppel je je Cloudflare-account, dan kan Coodoo een app delen op een willekeurig subdomein van je eigen domein, zoals `dienstkaartje-3f9a7c21.mijnsite.nl`.
 
 - Elk project krijgt de eerste keer een eigen tunnel in je account. Die tunnel gebruikt Coodoo daarna steeds opnieuw.
 - Bij **Delen via tunnel** maakt Coodoo een nieuw subdomein en zet er een DNS-record voor neer dat naar de tunnel van het project wijst.
 - Stopt je app (of de tunnel, of Coodoo), dan haalt Coodoo dat DNS-record meteen weer weg. Bleef er een staan, bijvoorbeeld na een crash of zonder internet, dan ruimt Coodoo het op bij de volgende start.
 - Meerdere projecten kunnen tegelijk gedeeld worden, elk op een eigen subdomein.
+- Het willekeurige deel heeft acht tekens, zodat niemand het adres kan raden. Bestaat de naam al op je domein, dan kiest Coodoo een andere.
+- Weigert Cloudflare iets, dan zie je de oorzaak: een token dat ongeldig of ingetrokken is, een token met te weinig rechten, te veel aanvragen (met hoe lang je moet wachten), een storing bij Cloudflare of geen internet.
 
 Je account koppelen doe je in **Instellingen → Cloudflare**, bij **Cloudflare-account**:
 
@@ -74,7 +78,9 @@ Je account koppelen doe je in **Instellingen → Cloudflare**, bij **Cloudflare-
 
 Daarna kies je per project bij **Tunnel instellen…** de optie **Willekeurig subdomein op** met je domein.
 
-Coodoo verwijdert alleen DNS-records die het zelf heeft gemaakt; zie [Failsafes](Failsafes-(NL)). Je andere records en tunnels blijven altijd staan.
+Coodoo verwijdert alleen DNS-records die het zelf heeft gemaakt; zie [Failsafes](Failsafes-(NL)). Je andere records en tunnels blijven altijd staan, ook als ze dezelfde naam hebben.
+
+Ontkoppel je je account, dan haalt Coodoo eerst de adressen weg die op dat moment gedeeld worden. Lukt dat niet, bijvoorbeeld zonder internet, dan blijft je account gekoppeld en zie je welke adressen er nog staan. Werkt het token zelf niet meer, dan ontkoppelt Coodoo toch en noemt het de DNS-records die je zelf in Cloudflare kunt verwijderen.
 
 ### Vaste adressen
 
@@ -83,8 +89,8 @@ Vaste adressen beheer je op één plek: **Instellingen → Cloudflare**. Daar ku
 Een vast adres toevoegen:
 
 1. Klik in **Instellingen → Cloudflare** op **Vast adres toevoegen** en daarna op **Cloudflare openen**. Ga naar **Zero Trust → Networks → Tunnels**, klik op **Create a tunnel**, kies **Cloudflared** en geef de tunnel een naam.
-2. Cloudflare toont een opdracht om de tunnel te installeren. Kopieer die hele opdracht en plak hem in Coodoo. Coodoo haalt de sleutel eruit en bewaart hem versleuteld op deze computer; je ziet hem daarna nooit meer terug.
-3. Klik in Cloudflare op **Next** en voeg een adres toe: kies een subdomein en je domein. Bij **Service** kies je **HTTP**, met als URL het adres dat Coodoo toont (bijvoorbeeld `localhost:47801`).
+2. Cloudflare toont een opdracht om de tunnel te installeren. Kopieer die hele opdracht en plak hem in Coodoo. Coodoo haalt de sleutel eruit en bewaart hem versleuteld op deze computer; je ziet hem daarna nooit meer terug. Je mag ook alleen de sleutel plakken (de lange tekst die begint met `eyJ`), de opdracht voor Docker, of de inhoud van het bestand met de gegevens van de tunnel (JSON met `AccountTag`, `TunnelID` en `TunnelSecret`). Andere tekst, zoals een API-token, neemt Coodoo niet aan.
+3. Klik in Cloudflare op **Next** en voeg een adres toe: kies een subdomein en je domein. Bij **Service** kies je **HTTP**, met als URL het adres dat Coodoo toont (bijvoorbeeld `localhost:47801`). Kies een poort van 1024 tot en met 65535.
 4. Vul hetzelfde adres in Coodoo in, geef het eventueel een naam en klik op **Opslaan**.
 
 Elk vast adres krijgt van Coodoo een eigen poort op je computer (`localhost:47801`, `47802`…). Coodoo stuurt die poort door naar de app van het project dat het adres op dat moment gebruikt. Zo hoef je in Cloudflare niets te veranderen als je een adres aan een ander project geeft. Eén adres kan wel maar door één project tegelijk gebruikt worden.

@@ -45,25 +45,29 @@ Want someone else to test your website, even when they are not on your network? 
 
 - Anyone with the address can use your app while the tunnel is on. Only send it to people who may take a look.
 - The tunnel stops with **Stop tunnel**, when your app stops and when you quit Coodoo.
-- The first time, Coodoo installs Cloudflare's program. It comes from Cloudflare itself and Coodoo checks the download.
+- The first time, Coodoo installs Cloudflare's program. It comes from Cloudflare itself and Coodoo only uses it when its checksum (sha256) matches.
 - Only a website can be shared; a desktop app cannot.
+- If your app runs on https with a certificate of its own, Coodoo only accepts that for your own computer (`localhost`, `127.0.0.1`, `::1`) and for addresses that end in `.test`. Any other address must have a valid certificate.
+- When the tunnel stops or cannot connect, Coodoo tells you why: a key that is invalid or revoked, a tunnel that no longer exists, no internet, `trycloudflare.com` being too busy, your app not answering, or a network that blocks UDP traffic. Keys and tokens never show in a message.
 
 Under **Set up tunnel…** you choose between:
 
 | Kind | What you get |
 |---|---|
 | **Quick address** | No account needed. You get a new address on `trycloudflare.com` every time. Handy for showing something quickly. |
-| **Random subdomain** | A new address on your own domain every time, like `k7x2-dienstkaartje.mysite.com`. The DNS record goes again when your app stops. This needs your Cloudflare account linked. |
+| **Random subdomain** | A new address on your own domain every time, like `dienstkaartje-3f9a7c21.mysite.com`. The DNS record goes again when your app stops. This needs your Cloudflare account linked. |
 | **Fixed address** | Your own address, like `test.mysite.com`, that stays the same. This needs a (free) Cloudflare account with your own domain; you add them in **Settings → Cloudflare**. |
 
 ### Random subdomains
 
-Once you link your Cloudflare account, Coodoo can share an app on a random subdomain of your own domain, like `k7x2-dienstkaartje.mysite.com`.
+Once you link your Cloudflare account, Coodoo can share an app on a random subdomain of your own domain, like `dienstkaartje-3f9a7c21.mysite.com`.
 
 - The first time, every project gets a tunnel of its own in your account. Coodoo uses that tunnel again every time after that.
 - On **Share through tunnel**, Coodoo makes a new subdomain and puts a DNS record on it that points to the project's tunnel.
 - When your app stops (or the tunnel, or Coodoo), Coodoo removes that DNS record straight away. If one stayed behind, for example after a crash or without internet, Coodoo cleans it up at the next start.
 - Several projects can be shared at the same time, each on a subdomain of its own.
+- The random part has eight characters, so nobody can guess the address. If the name already exists on your domain, Coodoo picks another one.
+- When Cloudflare refuses something, you see the cause: a token that is invalid or revoked, a token without enough permissions, too many requests (with how long to wait), an outage at Cloudflare, or no internet.
 
 You link your account in **Settings → Cloudflare**, under **Cloudflare account**:
 
@@ -74,7 +78,9 @@ You link your account in **Settings → Cloudflare**, under **Cloudflare account
 
 Then, for each project, choose **Random subdomain on** with your domain under **Set up tunnel…**.
 
-Coodoo only removes DNS records it made itself; see [Failsafes](Failsafes). Your other records and tunnels always stay.
+Coodoo only removes DNS records it made itself; see [Failsafes](Failsafes). Your other records and tunnels always stay, also when they have the same name.
+
+When you unlink your account, Coodoo first removes the addresses that are shared at that moment. If that does not work, for example without internet, your account stays linked and you see which addresses are still there. If the token itself no longer works, Coodoo unlinks anyway and names the DNS records you can remove yourself in Cloudflare.
 
 ### Fixed addresses
 
@@ -83,8 +89,8 @@ You manage fixed addresses in one place: **Settings → Cloudflare**. You can ad
 Adding a fixed address:
 
 1. In **Settings → Cloudflare**, click **Add fixed address** and then **Open Cloudflare**. Go to **Zero Trust → Networks → Tunnels**, click **Create a tunnel**, choose **Cloudflared** and give the tunnel a name.
-2. Cloudflare shows a command to install the tunnel. Copy that whole command and paste it into Coodoo. Coodoo takes the key out of it and stores it encrypted on this computer; you never see it again.
-3. In Cloudflare, click **Next** and add an address: choose a subdomain and your domain. Under **Service** choose **HTTP**, with as URL the address Coodoo shows (for example `localhost:47801`).
+2. Cloudflare shows a command to install the tunnel. Copy that whole command and paste it into Coodoo. Coodoo takes the key out of it and stores it encrypted on this computer; you never see it again. You may also paste just the key (the long text that starts with `eyJ`), the command for Docker, or the contents of the tunnel's credentials file (JSON with `AccountTag`, `TunnelID` and `TunnelSecret`). Other text, such as an API token, Coodoo does not accept.
+3. In Cloudflare, click **Next** and add an address: choose a subdomain and your domain. Under **Service** choose **HTTP**, with as URL the address Coodoo shows (for example `localhost:47801`). Choose a port from 1024 to 65535.
 4. Enter the same address in Coodoo, optionally give it a name and click **Save**.
 
 Coodoo gives each fixed address a port of its own on your computer (`localhost:47801`, `47802`…). Coodoo passes that port on to the app of the project that uses the address at that moment. So you change nothing in Cloudflare when you give an address to another project. One address can only be used by one project at a time.

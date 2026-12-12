@@ -18,6 +18,8 @@ Nova reageert alleen als je begint met **"Hey Nova"**, bijvoorbeeld "Hey Nova, s
 | "Waarom is het doel recepten mislukt?" | Vertelt de reden |
 | "Probeer het doel recepten opnieuw" | Zet het mislukte doel weer in de wachtrij |
 
+Nova zet per opdracht één doel in de wachtrij. Wil je er meer, noem ze dan een voor een. Bij "probeer opnieuw" moet de naam bij één mislukt doel passen; passen er meer, dan vraagt ze welk doel je bedoelt. Staat de autopilot al stil of al op pauze, dan zegt ze dat.
+
 Wat ze deed, staat met een vinkje onder haar antwoord. Is een doel klaar of mislukt terwijl Nova aan staat, dan zegt ze dat vanzelf.
 
 Mergen, releases, doelen verwijderen en beveiligingsmeldingen overrulen kan Nova niet. Dat doe je zelf op het scherm, zodat een verkeerd verstaan woord niets stuk kan maken.
@@ -58,5 +60,6 @@ Kies bij **Model** tussen **Flash** (het snelst en de helft goedkoper) en **Mult
 ## Goed om te weten
 
 - Nova werkt het best op een Mac met een Apple-chip. Op een Windows-pc zonder goede videokaart denkt ze langzamer na. Op een Mac met een Intel-chip werkt het verstaan niet.
+- Voor de download kijkt Coodoo of er genoeg ruimte op je schijf is. Komt er een minuut lang niets binnen, dan stopt de download; klik dan later opnieuw op **Downloaden**. Een halve download wordt weggehaald.
 - Het taalmodel neemt geheugen in. Heb je tien minuten niets tegen Nova gezegd, dan maakt Coodoo dat geheugen weer vrij.
 - Nova is een klein model. Zeg duidelijk wat je wilt; ze zegt hardop wat ze doet, zodat je haar meteen kunt verbeteren.

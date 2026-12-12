@@ -35,7 +35,11 @@ The task always shows how its goal is doing. For this, the project must have bee
 
 ## On all your computers
 
-Your tasks are kept in your private repository **coodoo-settings** on GitHub, per project, just like your settings. So you have them on every computer where you use Coodoo. If you change the same task on two computers, the newest change wins. Coodoo also keeps a copy on your computer, so you can carry on without internet.
+Your tasks are kept in your private repository **coodoo-settings** on GitHub, per project, just like your settings. So you have them on every computer where you use Coodoo. If you change the same task on two computers, the newest change wins. If that happens at exactly the same moment and you remove the task on one of them, the removal wins. Coodoo also keeps a copy on your computer, so you can carry on without internet.
+
+A removed task stays removed, also on a computer that was off for a long time: Coodoo remembers for up to a year that it was removed. After 60 days it keeps only a marker for that, without title or notes. If you turn the same issue into a task on two computers, you end up with one task.
+
+If the tasks of one project have grown too big for GitHub (mostly because of very long notes), you see a message and Coodoo keeps them on this computer only. Shorten notes or remove tasks; then they go to GitHub again.
 
 Keys and tokens Coodoo knows never go to GitHub. If one ends up in a task by accident, it shows as REDACTED there.
 

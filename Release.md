@@ -43,9 +43,11 @@ Coodoo recognises:
 |---|---|
 | **Electron (electron-builder)** | macOS on a Mac; Windows on Windows and on a Mac; Linux on Linux |
 | **Electron (Forge)**, **Tauri**, **Flutter** | Only the platform of the computer you build on |
-| **.NET** | Every platform from any computer, except WPF and Windows Forms (Windows only) |
+| **.NET** | Every platform from any computer, except WPF, Windows Forms and WinUI, and projects with a `-windows` target such as `net8.0-windows` (Windows only) |
 
-Each platform shows whether it works **On this computer**. What can't be built here, Coodoo skips in a release; you build that on another computer, or with GitHub Actions. Flutter and .NET builds go into the release as a zip.
+Each platform shows whether it works **On this computer**. What can't be built here, Coodoo skips in a release; you build that on another computer, or with GitHub Actions. Flutter and .NET builds go into the release as a zip. On a computer with an ARM processor, Coodoo builds .NET and Flutter for ARM.
+
+With electron-builder, Coodoo looks for the built files in the folder from `directories.output` (in `electron-builder.yml`, `electron-builder.json` or under `build` in `package.json`), otherwise in `dist`. If your setting is in another file (for example `electron-builder.config.js`), Coodoo looks in `dist` and says so in the log.
 
 ### Signing
 
@@ -55,9 +57,21 @@ A signed app opens without a warning from macOS or Windows. Choose per platform 
 - **macOS: notarization by Apple**, so macOS opens it without questions;
 - **Windows: code-signing certificate**.
 
-Coodoo can sign for **Electron (electron-builder)**, and for macOS with **Tauri**. Without a certificate the app is still built, just not signed.
+Coodoo can sign for **Electron (electron-builder)**, and for macOS with **Tauri**. If you choose no certificate, the app is still built, just not signed.
 
-You add the certificates themselves under **Settings → Certificates**. They're for all your projects. You choose a file for each (a .p12 or .pfx with its password, or for notarization a .p8 key with the Key ID and the Issuer ID). Coodoo checks that the password fits and keeps the file and password encrypted in Coodoo's vault. Through coodoo-settings they reach your other linked computers too. Coodoo never shows them again; while building they sit briefly in a shielded temporary folder, which is removed afterwards.
+Coodoo only uses a certificate for the platform it belongs to. The Mac certificate and notarization only apply to the macOS version, the Windows certificate only to the Windows version. When a Mac builds macOS and Windows together, Coodoo builds the Windows version in a separate step, without the Mac certificate.
+
+If you did choose a certificate but Coodoo can't use it, the release stops before building, with the certificate's name in the message. That happens when the certificate was removed, is of another kind, or isn't in this computer's vault yet (the vault from your other computer hasn't arrived). That way an unsigned app never reaches your users unnoticed.
+
+You add the certificates themselves under **Settings → Certificates**. They're for all your projects. You choose a file for each (a .p12 or .pfx with its password, or for notarization a .p8 key with the Key ID and the Issuer ID). Coodoo checks:
+
+- that it's a regular file of at most 200 KB;
+- that the password fits and the file has a private key. With old encryption, Coodoo asks you to export the certificate again;
+- that the .p8 is the App Store Connect API key: that's always an EC key (P-256). The Key ID is exactly 10 characters.
+
+Coodoo keeps the file and password encrypted in Coodoo's vault. Through coodoo-settings they reach your other linked computers too. Coodoo never shows them again.
+
+While building, the certificate sits briefly in a temporary folder. On Windows, Coodoo first shields that folder so only you can read it; if that fails, the build doesn't go ahead. After the build the folder is gone, also when the build fails or you stop it. If Coodoo or your computer shuts down in the middle of a build, Coodoo removes the folder at the next start. The password never shows up in the log, not in base64 or URL encoding either.
 
 ### Which files go into the release?
 
@@ -74,9 +88,9 @@ Does the build need keys (for example to sign your app)? For each variable, pick
 | **GitHub, in this repository** | Nothing extra |
 | **GitHub, in another repository** | The **Repository**, and a token: **My GitHub login in Coodoo** or a token from the vault |
 | **Your own storage (S3)** | Bucket, **Region**, optionally the **Storage address** (for Cloudflare R2, DigitalOcean Spaces or MinIO), a **Folder in the bucket** (`{tag}/` by default) and the access keys from the vault |
-| **Bunny CDN** | Your Bunny account, linked in [Settings → Bunny](App-settings#bunny), and a **Storage zone**. Choose **The app's downloads** (in a **Folder in the zone**, `{tag}/` by default, and optionally also in `latest/`) or **A website** (the **Folder of the built website**, for example `dist`, goes there unpacked) |
+| **Bunny CDN** | Your Bunny account, linked in [Settings → Bunny](App-settings#bunny), and a **Storage zone**. Choose **The app's downloads** (in a **Folder in the zone**, `{tag}/` by default, and optionally also in a **Latest folder in the zone**, `latest/` by default) or **A website** (the **Folder of the built website**, for example `dist`, goes there unpacked) |
 
-The **Folder in the bucket** and the **Folder in the zone** consist of letters, digits and `. _ - @ + ~`, with `/` between the parts, like `downloads/{tag}/`. Coodoo refuses a folder that starts with `/` or contains `..`, `//` or a `\` before anything is built, so files never land outside the chosen folder. Two files that differ only in upper and lower case (`App.dmg` and `app.dmg`) cannot be in the same release.
+The **Folder in the bucket**, the **Folder in the zone** and the **Latest folder in the zone** consist of letters, digits and `. _ - @ + ~`, with `/` between the parts, like `downloads/{tag}/`. Coodoo refuses a folder that starts with `/` or contains `..`, `//` or a `\` before anything is built, so files never land outside the chosen folder. Two files that differ only in upper and lower case (`App.dmg` and `app.dmg`) cannot be in the same release.
 
 In your own storage (S3), Coodoo never replaces a file that's already there. If the same file is there already (from an earlier attempt), Coodoo skips it; if a different file with that name is there, the release stops with a message. Coodoo never deletes anything in the bucket.
 
@@ -84,7 +98,7 @@ In your own storage (S3), Coodoo never replaces a file that's already there. If 
 
 1. Link your account once in **Settings → Bunny**: in Bunny, copy your account's API key from **Account settings → API key** and paste it. It goes encrypted into Coodoo's vault and along to your other computers. You then see your storage zones and the address they're online at.
 2. In **Release → Settings → Bunny CDN**, pick the storage zone and what goes there:
-   - **The app's downloads**: the built files go into a folder per version, like `v1.2.0/`. With **Also in latest/** they're also in `latest/`, so a download link like `https://downloads.yoursite.com/latest/MyApp.dmg` always gives the newest version. In the folder per version, Coodoo never replaces a file: if the same file is there already, Coodoo skips it; if a different file with that name is there, the release stops before anything is uploaded. Only `latest/` gets the new files each time. Coodoo never deletes anything in the zone.
+   - **The app's downloads**: the built files go into a folder per version, like `v1.2.0/`. With **Also in a fixed latest folder** they're also in the **Latest folder in the zone** (`latest/` by default), so a download link like `https://downloads.yoursite.com/latest/MyApp.dmg` always gives the newest version. If you use one zone for more programs, give each program its own latest folder, for example `{repo}/latest/`; otherwise they replace each other's files. The latest folder can't be empty (the files would then sit loose in the zone's root) or the same folder as the version folder; Coodoo refuses such a folder before anything is built. In the folder per version, Coodoo never replaces a file: if the same file is there already, Coodoo skips it; if a different file with that name is there, the release stops before anything is uploaded. Only the latest folder gets the new files each time. Coodoo never deletes anything in the zone.
    - **A website**: the folder your build command makes (for example `dist`) goes into the zone as it is. For this, Coodoo builds on this computer. It must be a folder inside the project: Coodoo refuses the project folder itself (`.`), a folder above it or a full path, because your code would go online. Coodoo never uploads `.env` files, `.npmrc`, `.git` or shortcuts (symlinks) in the folder; the log says which ones it skipped.
 3. Choose **Bunny CDN** when releasing. After uploading, Coodoo purges the pull zone's cache, so the new version is online right away.
 

@@ -12,7 +12,11 @@ Open het venster **Plugins** (rechts).
 - **Catalogus verversen** haalt de nieuwste lijst op.
 - Met **Marketplace toevoegen** voeg je een eigen bron met plugins toe, als `eigenaar/repository` of een git-adres.
 
-Moet een marketplace bij het installeren een programma uitvoeren, dan vraagt Coodoo eerst toestemming met **Toestaan en installeren**.
+Moet een marketplace bij het installeren een programma uitvoeren, dan vraagt Coodoo eerst toestemming met **Toestaan en installeren**. Zonder jouw toestemming wordt dat programma nooit uitgevoerd. Verandert het programma daarna, dan vraagt Coodoo het opnieuw.
+
+Een marketplace-adres mag geen spaties bevatten en niet met een streepje (`-`) beginnen.
+
+Codex kent geen plugins per project. Coodoo zet een plugin die het voor een project installeert uit in je eigen Codex-instellingen (`config.toml`) en aan voor alleen dat project. Staat die plugin in `config.toml` op een manier die Coodoo niet veilig kan aanpassen, dan verandert Coodoo niets en zie je een melding. Pas het bestand dan zelf aan.
 
 ## MCP-servers
 

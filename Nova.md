@@ -18,6 +18,8 @@ Nova only reacts when you start with **"Hey Nova"**, for example "Hey Nova, star
 | "Why did the recipes goal fail?" | Tells you the reason |
 | "Try the recipes goal again" | Puts the failed goal back in the queue |
 
+Nova puts one goal in the queue per request. Want more? Name them one at a time. For "try again", the name has to fit one failed goal; if more fit, she asks which goal you mean. If the autopilot is already stopped or paused, she says so.
+
 What she did is shown with a check mark under her answer. If a goal finishes or fails while Nova is on, she tells you by herself.
 
 Nova can't merge, release, remove goals or overrule security findings. You do that yourself on the screen, so a misheard word can't break anything.
@@ -58,5 +60,6 @@ Under **Model**, choose between **Flash** (fastest and half the price) and **Mul
 ## Good to know
 
 - Nova works best on a Mac with an Apple chip. On a Windows PC without a good graphics card she thinks more slowly. On a Mac with an Intel chip, hearing doesn't work.
+- Before the download, Coodoo checks there is enough room on your disk. If nothing comes in for a minute, the download stops; click **Download** again later. A half download is removed.
 - The language model takes memory. If you haven't said anything to Nova for ten minutes, Coodoo frees that memory again.
 - Nova is a small model. Say clearly what you want; she says out loud what she does, so you can correct her right away.

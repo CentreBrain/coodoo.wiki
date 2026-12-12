@@ -12,7 +12,11 @@ Open the **Plugins** panel (right).
 - **Refresh catalog** fetches the latest list.
 - With **Add a marketplace** you add your own source of plugins, as `owner/repository` or a git address.
 
-If a marketplace needs to run a program during installation, Coodoo first asks for permission with **Allow and install**.
+If a marketplace needs to run a program during installation, Coodoo first asks for permission with **Allow and install**. Without your permission that program never runs. If the program changes later, Coodoo asks again.
+
+A marketplace address can't contain spaces or start with a dash (`-`).
+
+Codex has no plugins per project. A plugin Coodoo installs for a project is turned off in your own Codex settings (`config.toml`) and on for that project only. If `config.toml` names that plugin in a way Coodoo can't change safely, Coodoo changes nothing and shows a message. Then edit the file yourself.
 
 ## MCP servers
 

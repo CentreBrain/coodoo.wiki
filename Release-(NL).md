@@ -43,9 +43,11 @@ Coodoo herkent:
 |---|---|
 | **Electron (electron-builder)** | macOS op een Mac; Windows op Windows en op een Mac; Linux op Linux |
 | **Electron (Forge)**, **Tauri**, **Flutter** | Alleen het platform van de computer waarop je bouwt |
-| **.NET** | Alle platformen vanaf elke computer, behalve WPF en Windows Forms (alleen Windows) |
+| **.NET** | Alle platformen vanaf elke computer, behalve WPF, Windows Forms en WinUI, en projecten met een `-windows`-doel zoals `net8.0-windows` (alleen Windows) |
 
-Bij elk platform staat of het **Op deze computer** kan. Wat hier niet kan, slaat Coodoo bij een release over; dat bouw je op een andere computer, of met GitHub Actions. Flutter- en .NET-builds gaan als zip in de release.
+Bij elk platform staat of het **Op deze computer** kan. Wat hier niet kan, slaat Coodoo bij een release over; dat bouw je op een andere computer, of met GitHub Actions. Flutter- en .NET-builds gaan als zip in de release. Op een computer met een ARM-processor bouwt Coodoo .NET en Flutter voor ARM.
+
+Bij electron-builder zoekt Coodoo de gebouwde bestanden in de map uit `directories.output` (in `electron-builder.yml`, `electron-builder.json` of bij `build` in `package.json`), anders in `dist`. Staat je instelling in een ander bestand (bijvoorbeeld `electron-builder.config.js`), dan zoekt Coodoo in `dist` en zegt dat in het logboek.
 
 ### Ondertekenen
 
@@ -55,9 +57,21 @@ Een ondertekende app opent zonder waarschuwing van macOS of Windows. Kies per pl
 - **macOS: notarisatie bij Apple**, zodat macOS hem zonder vragen opent;
 - **Windows: codesigning-certificaat**.
 
-Coodoo kan ondertekenen voor **Electron (electron-builder)**, en voor macOS bij **Tauri**. Zonder certificaat wordt de app gewoon gebouwd, maar niet ondertekend.
+Coodoo kan ondertekenen voor **Electron (electron-builder)**, en voor macOS bij **Tauri**. Kies je geen certificaat, dan wordt de app gewoon gebouwd, maar niet ondertekend.
 
-De certificaten zelf voeg je toe bij **Instellingen → Certificaten**. Ze gelden voor al je projecten. Je kiest er een bestand voor (.p12 of .pfx met het wachtwoord, of voor de notarisatie een .p8-sleutel met de Key ID en de Issuer ID). Coodoo controleert of het wachtwoord past en bewaart bestand en wachtwoord versleuteld in de kluis van Coodoo. Via coodoo-settings komen ze ook op je andere gekoppelde computers. Coodoo laat ze nooit meer zien; tijdens het bouwen staan ze even in een afgeschermde tijdelijke map, die daarna weer weg is.
+Een certificaat gebruikt Coodoo alleen voor het platform waar het bij hoort. Het Mac-certificaat en de notarisatie gelden alleen voor de macOS-versie, het Windows-certificaat alleen voor de Windows-versie. Bouwt een Mac macOS en Windows samen, dan bouwt Coodoo de Windows-versie in een aparte stap, zonder het Mac-certificaat.
+
+Heb je wel een certificaat gekozen, maar kan Coodoo het niet gebruiken, dan stopt de release vóór het bouwen, met de naam van het certificaat in de melding. Dat gebeurt als het certificaat is verwijderd, als het van een ander soort is, of als het nog niet in de kluis van deze computer staat (de kluis van je andere computer is er nog niet). Zo gaat er nooit ongemerkt een niet-ondertekende app naar je gebruikers.
+
+De certificaten zelf voeg je toe bij **Instellingen → Certificaten**. Ze gelden voor al je projecten. Je kiest er een bestand voor (.p12 of .pfx met het wachtwoord, of voor de notarisatie een .p8-sleutel met de Key ID en de Issuer ID). Coodoo controleert:
+
+- of het een gewoon bestand is van hoogstens 200 KB;
+- of het wachtwoord past, en of het bestand een privésleutel bevat. Bij een oude versleuteling vraagt Coodoo je het certificaat opnieuw te exporteren;
+- of de .p8 de API-sleutel van App Store Connect is: die is altijd een EC-sleutel (P-256). De Key ID is precies 10 tekens.
+
+Bestand en wachtwoord bewaart Coodoo versleuteld in de kluis van Coodoo. Via coodoo-settings komen ze ook op je andere gekoppelde computers. Coodoo laat ze nooit meer zien.
+
+Tijdens het bouwen staat het certificaat even in een tijdelijke map. Op Windows schermt Coodoo die map eerst af, zodat alleen jij hem kunt lezen; lukt dat niet, dan gaat de build niet door. Na de build is de map weg, ook als de build mislukt of je hem stopt. Sluit Coodoo of je computer midden in een build af, dan wist Coodoo de map bij de volgende start. Het wachtwoord verschijnt nooit in het logboek, ook niet in base64 of URL-codering.
 
 ### Welke bestanden komen in de release?
 
@@ -74,9 +88,9 @@ Heeft de build sleutels nodig (bijvoorbeeld om je app te ondertekenen)? Kies per
 | **GitHub, in deze repository** | Niets extra |
 | **GitHub, in een andere repository** | De **Repository**, en een token: **Mijn GitHub-login in Coodoo** of een token uit de kluis |
 | **Eigen opslag (S3)** | Bucket, **Regio**, eventueel het **Adres van de opslag** (voor Cloudflare R2, DigitalOcean Spaces of MinIO), een **Map in de bucket** (standaard `{tag}/`) en de toegangssleutels uit de kluis |
-| **Bunny CDN** | Je Bunny-account, gekoppeld bij [Instellingen → Bunny](App-instellingen-(NL)#bunny), en een **Storage zone**. Kies **Downloads van de app** (in een **Map in de zone**, standaard `{tag}/`, en als je wilt ook in `latest/`) of **Een website** (de **Map van de gebouwde website**, bijvoorbeeld `dist`, gaat er uitgepakt naartoe) |
+| **Bunny CDN** | Je Bunny-account, gekoppeld bij [Instellingen → Bunny](App-instellingen-(NL)#bunny), en een **Storage zone**. Kies **Downloads van de app** (in een **Map in de zone**, standaard `{tag}/`, en als je wilt ook in een **Latest-map in de zone**, standaard `latest/`) of **Een website** (de **Map van de gebouwde website**, bijvoorbeeld `dist`, gaat er uitgepakt naartoe) |
 
-De **Map in de bucket** en de **Map in de zone** bestaan uit letters, cijfers en `. _ - @ + ~`, met `/` ertussen, zoals `downloads/{tag}/`. Een map die met `/` begint of `..`, `//` of een `\` bevat, weigert Coodoo voordat er iets gebouwd wordt: zo komen bestanden nooit buiten de gekozen map. Twee bestanden die alleen in hoofdletters verschillen (`App.dmg` en `app.dmg`) mogen niet samen in één release.
+De **Map in de bucket**, de **Map in de zone** en de **Latest-map in de zone** bestaan uit letters, cijfers en `. _ - @ + ~`, met `/` ertussen, zoals `downloads/{tag}/`. Een map die met `/` begint of `..`, `//` of een `\` bevat, weigert Coodoo voordat er iets gebouwd wordt: zo komen bestanden nooit buiten de gekozen map. Twee bestanden die alleen in hoofdletters verschillen (`App.dmg` en `app.dmg`) mogen niet samen in één release.
 
 In eigen opslag (S3) vervangt Coodoo nooit een bestand dat er al staat. Staat hetzelfde bestand er al (van een eerdere poging), dan slaat Coodoo het over; staat er een ander bestand met die naam, dan stopt de release met een melding. Coodoo verwijdert nooit iets in de bucket.
 
@@ -84,7 +98,7 @@ In eigen opslag (S3) vervangt Coodoo nooit een bestand dat er al staat. Staat he
 
 1. Koppel eenmalig je account bij **Instellingen → Bunny**: kopieer in Bunny bij **Account settings → API key** de API-sleutel van je account en plak hem. Hij komt versleuteld in Coodoo's kluis en gaat mee naar je andere computers. Je ziet daarna je storage zones en op welk adres ze online staan.
 2. Kies bij **Release → Instellingen → Bunny CDN** de storage zone en wat erheen gaat:
-   - **Downloads van de app**: de gebouwde bestanden komen in een map per versie, zoals `v1.2.0/`. Met **Ook in latest/** staan ze ook in `latest/`, zodat een downloadlink als `https://downloads.jouwsite.nl/latest/MijnApp.dmg` altijd de nieuwste versie geeft. In de map per versie vervangt Coodoo nooit een bestand: staat hetzelfde bestand er al, dan slaat Coodoo het over; staat er een ander bestand met die naam, dan stopt de release voordat er iets geüpload is. Alleen `latest/` krijgt telkens de nieuwe bestanden. Coodoo verwijdert nooit iets in de zone.
+   - **Downloads van de app**: de gebouwde bestanden komen in een map per versie, zoals `v1.2.0/`. Met **Ook in een vaste latest-map** staan ze ook in de **Latest-map in de zone** (standaard `latest/`), zodat een downloadlink als `https://downloads.jouwsite.nl/latest/MijnApp.dmg` altijd de nieuwste versie geeft. Gebruik je één zone voor meer programma's, geef dan elk programma een eigen latest-map, bijvoorbeeld `{repo}/latest/`; anders overschrijven ze elkaars bestanden. De latest-map mag niet leeg zijn (dan zouden de bestanden los in de hoofdmap staan) en niet dezelfde map als de versiemap; zo'n map weigert Coodoo voordat er iets gebouwd wordt. In de map per versie vervangt Coodoo nooit een bestand: staat hetzelfde bestand er al, dan slaat Coodoo het over; staat er een ander bestand met die naam, dan stopt de release voordat er iets geüpload is. Alleen de latest-map krijgt telkens de nieuwe bestanden. Coodoo verwijdert nooit iets in de zone.
    - **Een website**: de map die je bouwcommando maakt (bijvoorbeeld `dist`) komt zoals hij is in de zone. Daarvoor bouwt Coodoo op deze computer. Het moet een map binnen het project zijn: de projectmap zelf (`.`), een map erboven of een volledig pad weigert Coodoo, want dan zou je code online komen. `.env`-bestanden, `.npmrc`, `.git` en snelkoppelingen (symlinks) in de map uploadt Coodoo nooit; het logboek zegt welke het oversloeg.
 3. Kies bij het uitbrengen **Bunny CDN**. Na het uploaden leegt Coodoo de cache van de pull zone, zodat de nieuwe versie meteen online staat.
 

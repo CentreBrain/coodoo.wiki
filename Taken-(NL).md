@@ -35,7 +35,11 @@ Op de taak zie je steeds hoe het doel ervoor staat. Hiervoor moet het project in
 
 ## Op al je computers
 
-Je taken staan in je privé-repository **coodoo-settings** op GitHub, per project, net als je instellingen. Zo heb je ze op elke computer waar je Coodoo gebruikt. Wijzig je dezelfde taak op twee computers, dan wint de nieuwste wijziging. Coodoo bewaart ook een kopie op je computer, zodat je zonder internet verder kunt.
+Je taken staan in je privé-repository **coodoo-settings** op GitHub, per project, net als je instellingen. Zo heb je ze op elke computer waar je Coodoo gebruikt. Wijzig je dezelfde taak op twee computers, dan wint de nieuwste wijziging. Gebeurt dat op precies hetzelfde moment en verwijder je de taak op een van de twee, dan wint het verwijderen. Coodoo bewaart ook een kopie op je computer, zodat je zonder internet verder kunt.
+
+Een verwijderde taak blijft weg, ook op een computer die lang uit stond: Coodoo onthoudt tot een jaar dat hij verwijderd is. Na 60 dagen bewaart Coodoo daarvoor alleen nog een kenmerk, zonder titel of notities. Zet je op twee computers hetzelfde issue om in een taak, dan blijft er één taak over.
+
+Zijn de taken van één project te groot geworden voor GitHub (vooral door heel lange notities), dan zie je een melding en bewaart Coodoo ze alleen op deze computer. Maak dan notities korter of verwijder taken; daarna gaan ze weer naar GitHub.
 
 Sleutels en tokens die Coodoo kent, gaan nooit mee naar GitHub. Staat er per ongeluk een in een taak, dan staat daar REDACTED.
 

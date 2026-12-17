@@ -4,7 +4,7 @@ The settings for Coodoo itself, for all projects, are under the gear icon at the
 
 ### Appearance
 
-- **Language**: Nederlands or English. English by default; you can also switch it at the bottom right of the license screen.
+- **Language**: Nederlands or English. English by default; you can also switch it at the bottom right of the sign-in screen.
 - **Light or dark**: **Light**, **Dark** (default) or **System** (follows your computer).
 - **Show performance**: CPU, memory and GPU use of Coodoo and the programs it started, in the status bar at the bottom. Click it to see the last ten minutes. Coodoo only measures while this is shown and stops a minute later. If Coodoo can't measure the GPU on your computer, it says "unknown on this system". Off by default.
 
@@ -77,13 +77,13 @@ Link ElevenLabs to give [Nova](Nova) a human voice. Here you pick the voice and 
 
 The fixed safety rules and the list of **Blocked actions**. See [Failsafes](Failsafes).
 
-## License
+## Account
 
-Your subscription and when it expires. **Check now** checks the license again; **Sign out on this device** signs this computer out. From a month before it ends, **Renew** appears too: it buys the next year.
+Which account you are signed in with, and when Coodoo last checked it with the server. **Check now** checks again; **Sign out on this device** signs this computer out, at the server too.
 
-If your license expires, all autopilots pause and the app stays behind the license screen until you enter a valid key.
+Coodoo checks at startup, every half hour, right before the autopilot starts and after sleep whether your account still has access. If your sign-in is no longer valid, or you sign out, all autopilots pause and the app stays behind the sign-in screen.
 
-Without internet, Coodoo keeps working for **3 days** after the last successful check. After that it locks, but your key stays on this computer: you see **Connecting…**, Coodoo tries again by itself and opens as soon as there is a connection. You don't have to enter your key again. When your laptop wakes from sleep, Coodoo first waits for the internet to be back before it checks the license. A Wi-Fi login page (hotel, train) or a problem at the license server also counts as no connection. Coodoo only asks for a key when the license server says your key is not (or no longer) valid.
+Without internet, Coodoo keeps working for **3 days** after the last successful check. After that it locks, but you stay signed in: you see **Connecting…**, Coodoo tries again by itself and opens as soon as there is a connection. You don't have to sign in again. When your laptop wakes from sleep, Coodoo first waits for the internet to be back. A Wi-Fi login page (hotel, train) or a problem at the server also counts as no connection. Coodoo only asks you to sign in again when the server says your sign-in is no longer valid.
 
 ## Updates
 
@@ -144,4 +144,4 @@ If your computer's keychain is locked (for example right after logging in), a fi
 
 ## Splash screen
 
-At startup, Coodoo shows a splash screen with the steps it goes through (loading settings, checking the license, finding Claude Code and Codex, looking for updates…). It stays on screen for at least five seconds.
+At startup, Coodoo shows a splash screen with the steps it goes through (loading settings, checking your sign-in, finding Claude Code and Codex, looking for updates…). It stays on screen for at least five seconds.

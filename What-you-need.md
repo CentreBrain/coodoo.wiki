@@ -8,17 +8,19 @@ Coodoo does the work with two AI programs and GitHub. Below you'll find what nee
 | **Codex** (the CLI) | The other AI developer | At least one of the two |
 | **A GitHub account** | This is where your code lives | Yes |
 | **git** | Version control, used by Coodoo | Yes |
-| **A Coodoo license** | To use the app | Yes |
+| **An account for Coodoo** | To use the app | Yes |
 
 > **Tip:** Coodoo also works with just one of the two agents. That agent then does all the roles. With both you get the most out of it: one builds, the other reviews.
 
-## Step 1: the license
+## Step 1: sign in
 
-The first time you start Coodoo, it asks for your **License key**. Paste it into the field and click **Activate**. No key yet? Click **Buy a license**: a license costs €19.99 per year (excl. VAT) and you pay in your browser. Without a valid license, the app stays blurred behind the license screen. You can find your license later under **Settings → License**.
+The first time you start Coodoo, you sign in with your **account**: your email address and password. If you use two-step verification, Coodoo then asks for the code from your authenticator app (or a recovery code). Coodoo never saves your password; only the sign-in itself is kept encrypted on this computer, so you don't have to sign in every time.
+
+If signing in doesn't work, you see *Email address or password is not correct*. As long as you are not signed in, Coodoo shows only the sign-in screen. You can find your account later under **Settings → Account**.
 
 ### Working with AI
 
-After the license, Coodoo shows the **AI disclaimer** once. It says that AI can make mistakes, that you check what the team makes yourself, and that Coodoo and CentreBrain are not liable for those mistakes. Tick that you understand and click **I agree**. Without your agreement the team cannot start. You can read the text again under **Settings → General → AI**. If the text changes in substance, Coodoo asks for your agreement once more.
+After signing in, Coodoo shows the **AI disclaimer** once. It says that AI can make mistakes, that you check what the team makes yourself, and that Coodoo and CentreBrain are not liable for those mistakes. Tick that you understand and click **I agree**. Without your agreement the team cannot start. You can read the text again under **Settings → General → AI**. If the text changes in substance, Coodoo asks for your agreement once more.
 
 ## Step 2: Claude Code and Codex
 

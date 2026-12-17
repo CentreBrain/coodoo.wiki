@@ -4,7 +4,7 @@ De instellingen voor Coodoo zelf, voor alle projecten, vind je onder het tandwie
 
 ### Weergave
 
-- **Taal**: Nederlands of English. Standaard Engels; je kunt hem ook rechtsonder op het licentiescherm wisselen.
+- **Taal**: Nederlands of English. Standaard Engels; je kunt hem ook rechtsonder op het inlogscherm wisselen.
 - **Licht of donker**: **Licht**, **Donker** (standaard) of **Systeem** (volgt je computer).
 - **Prestaties tonen**: het gebruik van processor, geheugen en GPU door Coodoo en de programma's die het startte, onderin in de statusbalk. Klik erop voor de laatste tien minuten. Coodoo meet alleen zolang dit zichtbaar is en stopt een minuut later. Kan Coodoo de GPU op je computer niet meten, dan staat er "onbekend op dit systeem". Staat standaard uit.
 
@@ -77,13 +77,13 @@ Koppel ElevenLabs om [Nova](Nova-(NL)) een menselijke stem te geven. Je kiest hi
 
 De vaste veiligheidsregels en de lijst **Tegengehouden acties**. Zie [Failsafes](Failsafes-(NL)).
 
-## Licentie
+## Account
 
-Je abonnement en wanneer het verloopt. **Nu controleren** kijkt de licentie opnieuw na; **Afmelden op dit apparaat** meldt deze computer af. Vanaf een maand voor het einde staat er ook **Verlengen**: daarmee koop je het volgende jaar.
+Met welk account je bent ingelogd, en wanneer Coodoo dat voor het laatst bij de server heeft gecontroleerd. **Nu controleren** kijkt het opnieuw na; **Uitloggen op dit apparaat** logt deze computer uit, ook bij de server.
 
-Verloopt je licentie, dan pauzeren alle autopilots en staat de app achter het licentiescherm tot je een geldige sleutel invoert.
+Coodoo controleert bij het opstarten, elk half uur, vlak voor de autopilot start en na de slaapstand of je account nog toegang heeft. Is je inlog niet meer geldig, of log je uit, dan pauzeren alle autopilots en staat de app achter het inlogscherm.
 
-Zonder internet blijft Coodoo **3 dagen** werken na de laatste geslaagde controle. Daarna gaat hij op slot, maar je sleutel blijft op deze computer staan: je ziet **Verbinding maken…**, Coodoo probeert het vanzelf opnieuw en gaat weer open zodra er verbinding is. Je hoeft je sleutel dan niet opnieuw in te voeren. Komt je laptop uit de slaapstand, dan wacht Coodoo eerst tot het internet terug is voordat hij de licentie controleert. Een inlogpagina van een wifi-netwerk (hotel, trein) of een storing bij de licentieserver telt ook als geen verbinding. Alleen als de licentieserver zegt dat je sleutel niet (meer) geldig is, vraagt Coodoo om een sleutel.
+Zonder internet blijft Coodoo **3 dagen** werken na de laatste geslaagde controle. Daarna gaat hij op slot, maar je blijft ingelogd: je ziet **Verbinding maken…**, Coodoo probeert het vanzelf opnieuw en gaat weer open zodra er verbinding is. Je hoeft dan niet opnieuw in te loggen. Komt je laptop uit de slaapstand, dan wacht Coodoo eerst tot het internet terug is. Een inlogpagina van een wifi-netwerk (hotel, trein) of een storing bij de server telt ook als geen verbinding. Alleen als de server zegt dat je inlog niet meer geldig is, vraagt Coodoo je opnieuw in te loggen.
 
 ## Updates
 
@@ -144,4 +144,4 @@ Is de sleutelbos van je computer op slot (bijvoorbeeld vlak na het inloggen), da
 
 ## Opstartscherm
 
-Bij het starten toont Coodoo een opstartscherm met de stappen die het doorloopt (instellingen laden, licentie controleren, Claude Code en Codex zoeken, updates zoeken…). Het staat minstens vijf seconden in beeld.
+Bij het starten toont Coodoo een opstartscherm met de stappen die het doorloopt (instellingen laden, inlog controleren, Claude Code en Codex zoeken, updates zoeken…). Het staat minstens vijf seconden in beeld.

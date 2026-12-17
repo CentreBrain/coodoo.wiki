@@ -8,17 +8,19 @@ Coodoo doet het werk met twee AI-programma's en GitHub. Hieronder staat wat er o
 | **Codex** (de CLI) | De andere AI-ontwikkelaar | Minstens één van de twee |
 | **Een GitHub-account** | Hier staat je code | Ja |
 | **git** | Versiebeheer, gebruikt door Coodoo | Ja |
-| **Een licentie voor Coodoo** | Om de app te gebruiken | Ja |
+| **Een account voor Coodoo** | Om de app te gebruiken | Ja |
 
 > **Tip:** Met maar één van de twee agents werkt Coodoo ook. Dan doet die agent alle rollen. Met beide krijg je het meeste: de een bouwt, de ander keurt.
 
-## Stap 1: de licentie
+## Stap 1: inloggen
 
-Bij de eerste start vraagt Coodoo om je **Licentiesleutel**. Plak hem in het veld en klik op **Activeren**. Heb je nog geen sleutel, klik dan op **Licentie kopen**: een licentie kost €19,99 per jaar (excl. btw) en je betaalt in je browser. Zonder geldige licentie staat de app wazig achter het licentiescherm. Je licentie zie je later terug bij **Instellingen → Licentie**.
+Bij de eerste start log je in met je **account**: je e-mailadres en wachtwoord. Gebruik je tweestapsverificatie, dan vraagt Coodoo daarna de code uit je authenticator-app (of een herstelcode). Je wachtwoord bewaart Coodoo nooit; alleen de inlog zelf staat versleuteld op deze computer, zodat je niet elke keer opnieuw hoeft in te loggen.
+
+Lukt inloggen niet, dan zie je *E-mailadres of wachtwoord klopt niet*. Zolang je niet bent ingelogd, toont Coodoo alleen het inlogscherm. Je account zie je later terug bij **Instellingen → Account**.
 
 ### Werken met AI
 
-Na de licentie laat Coodoo één keer de **AI-disclaimer** zien. Daarin staat dat AI fouten kan maken, dat je zelf controleert wat het team maakt, en dat Coodoo en CentreBrain niet aansprakelijk zijn voor die fouten. Vink aan dat je dit begrijpt en klik op **Akkoord**. Zonder akkoord kan het team niet starten. Je leest de tekst later terug bij **Instellingen → Algemeen → AI**. Verandert de tekst wezenlijk, dan vraagt Coodoo je akkoord nog één keer.
+Na het inloggen laat Coodoo één keer de **AI-disclaimer** zien. Daarin staat dat AI fouten kan maken, dat je zelf controleert wat het team maakt, en dat Coodoo en CentreBrain niet aansprakelijk zijn voor die fouten. Vink aan dat je dit begrijpt en klik op **Akkoord**. Zonder akkoord kan het team niet starten. Je leest de tekst later terug bij **Instellingen → Algemeen → AI**. Verandert de tekst wezenlijk, dan vraagt Coodoo je akkoord nog één keer.
 
 ## Stap 2: Claude Code en Codex
 

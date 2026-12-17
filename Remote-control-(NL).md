@@ -9,6 +9,15 @@ Met remote control heb je Coodoo op je telefoon, waar je ook bent, in dezelfde s
    - **een vaste tunnel** uit [Instellingen → Cloudflare](App-instellingen-(NL)): het adres en de QR-code blijven dan hetzelfde.
 3. Klik op **Aanzetten**. Na een paar seconden staat remote control aan, en bovenin Coodoo staat **Remote**.
 
+**Als iets niet lukt**
+
+- **De vaste tunnel heeft geen sleutel of is in gebruik:** remote control gaat niet aan en Coodoo zegt waarom. Je vorige keuze blijft bewaard; een keuze die niet werkt, onthoudt Coodoo niet.
+- **Poort al in gebruik:** een ander programma gebruikt de poort van de vaste tunnel. Sluit dat programma, of kies het snelle adres.
+- **Geen verbinding binnen een minuut:** Cloudflare antwoordde niet op tijd. Controleer je internet of firewall en zet remote control opnieuw aan.
+- **De tunnel stopte:** de reden staat erbij. Zet remote control opnieuw aan.
+- **Het bestand met de token kon niet worden gelezen:** klik op **Nieuwe token**. Coodoo bewaart het oude bestand als kopie; daarna scan je opnieuw en keur je je telefoon opnieuw goed.
+- **Je telefoon toont "Dat lukte niet":** er ging op de computer iets mis. Kijk in Coodoo bij **Op afstand gedaan**: daar staat wat er misging. Je telefoon krijgt nooit mappen, sleutels of technische details te zien.
+
 ## Verbinden met je telefoon
 
 1. Klik op **QR-code tonen**.
@@ -51,6 +60,12 @@ Zet in het tandwiel **Meldingen** aan. Je krijgt dan een melding als Coodoo je n
 - Op een **iPhone** werken meldingen alleen als Coodoo op je beginscherm staat (iOS 16.4 of nieuwer). Zet hem daar eerst neer en open hem van daaruit.
 - Meldingen komen alleen terwijl remote control aanstaat.
 - Elke melding is versleuteld voor jouw telefoon: de dienst die hem bezorgt (Apple of Google) kan hem niet lezen.
+- Alleen goedgekeurde apparaten krijgen meldingen. Trek je de toegang van een apparaat in, dan vergeet Coodoo ook zijn meldingen.
+- Een geheim dat Coodoo kent (een token, wachtwoord of sleutel) staat nooit in een melding: het wordt vervangen voordat de melding vertrekt.
+- Een lange melding wordt ingekort met **…**, want een melding mag maar ongeveer 4000 tekens groot zijn. Open het project voor de hele tekst.
+- Een tik op een melding opent altijd Coodoo zelf, nooit een andere website.
+- Heb je de app van je telefoon gehaald of meldingen in de instellingen van je telefoon uitgezet, dan stopt Coodoo vanzelf met meldingen naar dat apparaat zodra de dienst van Apple of Google zegt dat het abonnement weg is.
+- Na **Nieuwe token** moet je **Meldingen** op je telefoon opnieuw aanzetten. Dat geldt ook als de sleutel voor meldingen op deze computer kapot is gegaan: Coodoo maakt dan een nieuwe en zet in de activiteit dat je meldingen opnieuw moet aanzetten.
 
 ## Veilig
 

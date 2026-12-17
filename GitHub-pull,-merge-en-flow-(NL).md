@@ -20,6 +20,7 @@ Hier zie je in één keer waar alles staat, en wat je nu kunt doen.
 Alles tussen deze computer en GitHub.
 
 - **Uncommitted changes**: bestanden die gewijzigd maar nog niet gecommit zijn. Klik op een bestand om het verschil te zien. De autopilot commit zijn eigen werk zelf; hier staat wat jij zelf veranderde.
+Namen met accenten, spaties of aanhalingstekens staan in die lijst precies zoals in je projectmap, bijvoorbeeld `café.txt`. Een hernoemd bestand staat er één keer, met de nieuwe naam; wijs het aan om `oude naam → nieuwe naam` te zien. Bij een nieuw bestand zie je de hele inhoud als toegevoegd.
 
 ### Commit & push
 
@@ -37,7 +38,7 @@ Werk je op meer computers, bijvoorbeeld een pc thuis en een laptop? Dan haal je 
 2. **Agent kijkt het na.** Een agent leest beide kanten en vertelt in gewone taal wat er binnenkomt, wat er alleen hier staat en of dat botst: **Veilig**, **Kleine kans op botsing** of **Let op**. Hij verandert niets.
 3. **Pull.** Coodoo bewaart eerst je werk op deze computer en zet het op een reservebranch (`coodoo-reserve/…`, alleen op deze computer). Daarna komt de nieuwste versie erbij. Is in dezelfde regels gewerkt, dan voegt een agent beide versies samen. Vink **Daarna ook naar GitHub pushen** aan, dan krijgt je andere computer jouw werk van hier ook.
 
-Coodoo gooit nooit werk weg: geen overschrijven, geen forceren. Lukt het samenvoegen niet, dan zet hij alles terug zoals het was na het bewaren, en de reservebranch blijft staan. Veranderde er tijdens het samenvoegen nog iets in de map, dan staat dat apart in een stash.
+Coodoo gooit nooit werk weg: geen overschrijven, geen forceren. Lukt het samenvoegen niet, dan zet hij alles terug zoals het was na het bewaren, en de reservebranch blijft staan. Veranderde er tijdens het samenvoegen nog iets in de map, dan staat dat apart bij [Bewaarde wijzigingen](GitHub-pull,-merge-en-flow-(NL)#bewaarde-wijzigingen).
 
 Wat Coodoo niet zelf samenvoegt:
 
@@ -122,10 +123,16 @@ Je ziet de afgeronde doelen die nog niet in die branch staan. Vink aan wat mee m
 
 Klik op **Merge in main**. Coodoo:
 
-1. **Mergen**: voegt de branches samen in een aparte werkmap, zodat je projectmap ongemoeid blijft. Botsen er wijzigingen, dan lost de ontwikkelaar dat op. Is een bestand aan de ene kant verwijderd en aan de andere kant veranderd, dan blijft de veranderde versie en zie je dat in het log. Is een afbeelding of ander binair bestand aan beide kanten veranderd, dan stopt het mergen: kies dan zelf welke versie blijft. Lukt het samenvoegen niet, dan verandert er niets en staat het werk nog op zijn branch.
+1. **Mergen**: voegt de branches samen in je projectmap, op een losse kopie van de nieuwste versie van de branch. Je eigen branches veranderen daarbij niet. Niet-gecommitte wijzigingen zet Coodoo eerst opzij. Botsen er wijzigingen, dan lost de ontwikkelaar dat op. Is een bestand aan de ene kant verwijderd en aan de andere kant veranderd, dan blijft de veranderde versie en zie je dat in het log. Is een afbeelding of ander binair bestand aan beide kanten veranderd, dan stopt het mergen: kies dan zelf welke versie blijft. Lukt het samenvoegen niet, dan verandert er niets en staat het werk nog op zijn branch.
 2. **Testen en nakijken**: laat de beveiligingsscanners lopen. Moesten er conflicten opgelost worden, of staat **Opnieuw testen bij mergen** aan, dan bouwt en test hij ook het geheel en start hij de app. Is er iets kapot, dan wordt het gerepareerd. Moest er iets opgelost of gerepareerd worden, dan volgt een review van het geheel.
 3. **Naar GitHub**: werkt de versienummers bij en pusht. Is de branch beschermd op GitHub, dan opent Coodoo een pull request en merget die zelf. Hij wacht alleen op controles die GitHub verplicht stelt, tenzij **GitHub-workflows bij mergen** aan staat.
 4. **Opruimen**: zet de versielabels (tags) en verwijdert de branches van de samengevoegde doelen.
+
+Na afloop staat je projectmap altijd weer op een branch. Is het werk op GitHub gekomen, dan staat hij op de branch waar het werk naartoe ging, met dat werk erin. Mislukte het of stopte je, dan staat hij weer op de branch waar je stond. Je niet-gecommitte wijzigingen komen terug in de map. Zou dat botsen met het samengevoegde werk, dan laat Coodoo ze opzij staan en zegt het log: *Je niet-gecommitte wijzigingen van … staan bij GitHub → Branches → Bewaarde wijzigingen (…)*. Daar zet je ze terug met één klik, zie [Bewaarde wijzigingen](GitHub-pull,-merge-en-flow-(NL)#bewaarde-wijzigingen) en [Je wijzigingen zijn opzij gezet](Problemen-oplossen-(NL)#je-wijzigingen-zijn-opzij-gezet).
+
+Stond je projectmap los op een commit die op geen enkele branch staat, dan begint de merge niet: die commit zou anders kwijtraken. Zet hem eerst op een branch.
+
+Het log zegt alleen dat de branch op GitHub niet veranderd is als dat ook zo is. Ging er pas na het pushen iets mis, bijvoorbeeld bij het opruimen, dan zie je *Het werk staat in … op GitHub, maar daarna ging iets mis*. Blijft een pull request open omdat je stopte of omdat er iets misging, dan staat de link in het log.
 
 Een merge kan niet starten terwijl de autopilot gepauzeerd is: wacht tot hij klaar is of stop hem.
 
@@ -134,15 +141,60 @@ Een merge kan niet starten terwijl de autopilot gepauzeerd is: wacht tot hij kla
 ### Branches beheren
 
 - **Nieuwe branch**: kies **Vanaf** welke branch, geef een naam en klik op **Aanmaken op GitHub**.
-- **Overschakelen**: zet je projectmap op een andere branch. Niet-gecommitte wijzigingen worden eerst veilig opzij gezet.
+- **Overschakelen**: zet je projectmap op een andere branch. Niet-gecommitte wijzigingen worden eerst opzij gezet, zie [Bewaarde wijzigingen](GitHub-pull,-merge-en-flow-(NL)#bewaarde-wijzigingen).
 - **Maak standaard**: de branch waar Coodoo het werk vanaf start en naartoe brengt.
 - **Verwijderen van GitHub**: verwijdert een branch. Coodoo kijkt eerst of er commits zijn die alleen op die branch staan en verloren zouden gaan, en laat ze zien. Je moet dan bewust kiezen voor **Toch verwijderen**.
 
-`main`, `master`, de standaardbranch van je repository en die van Coodoo kun je nooit verwijderen.
+**Toch verwijderen** geldt alleen voor precies de commits die je zag. Heeft iemand intussen iets nieuws op die branch gezet, dan verwijdert Coodoo niets en vraagt je de lijst te verversen. De kopie op deze computer blijft staan.
+
+Deze branches kun je nooit verwijderen, ook niet als je de naam met andere hoofdletters schrijft (`Main`, `Coodoo/…`):
+
+- `main` en `master`
+- de standaardbranch van je repository en die van Coodoo
+- de branch waar je projectmap op staat
+- de branch waar releases vanaf komen
+- een branch waar een doel in de wachtrij of aan het werk op bouwt
+- branches van doelen (`coodoo/…`): die ruimt Coodoo zelf op als al het werk in de doelbranch staat
+- `coodoo-vault`, de branch van de gedeelde kluis
+
+Bij **Nieuwe branch** weigert Coodoo deze namen:
+
+- een lege naam
+- een naam die met `coodoo/` begint, of `coodoo-vault`
+- een naam die met `-` begint, `HEAD`, of een naam met spaties
+- een naam die git niet toestaat, zoals met `..`, `~`, `^`, `:`, `?` of `*`, of die eindigt op `/` of `.lock`
+- een naam die al bestaat, ook als alleen de hoofdletters verschillen: op Windows en Mac botsen `Test` en `test` in je projectmap
+
+### Bewaarde wijzigingen
+
+Coodoo zet niet-gecommitte wijzigingen opzij als je overschakelt naar een andere branch, als je merget en ze daarna niet zonder botsing terug kunnen, als de autopilot een doel start, en als Pull mislukt. In git heet dat git stash. Je vindt ze onder de lijst met branches, op de kaart **Bewaarde wijzigingen** (tabblad **Branches**, pagina **Branches**). Staat er iets, dan zie je het aantal ook op de knop **Branches** bovenaan.
+
+Per bewaarde wijziging zie je:
+
+- waarom ze opzij is gezet: bij overschakelen naar een branch, tijdens een merge, toen de autopilot een doel startte, toen ophalen van GitHub mislukte, of **Zelf bewaard**
+- wanneer, bijvoorbeeld *vandaag 14:32 · 3 uur geleden*
+- van welke branch ze komt, en of dat je huidige branch is
+- welke bestanden erin zitten; bestanden die nog niet in git stonden, hebben het label **nieuw**
+- wat er in een bestand veranderd is: klik op het bestand om het open te klappen. Groen is toegevoegd, rood is verwijderd. Afbeeldingen en heel grote bestanden toont Coodoo niet; dan staat er een korte zin. Een lang verschil wordt ingekort.
+- per bestand **al verwerkt** of **nog niet verwerkt**: of dat bestand nu al zo in je huidige branch staat
+
+**Al verwerkt**: staat dit label bij een bewaarde wijziging, dan staat alles eruit al in je huidige branch, bijvoorbeeld nadat de Chat ze verwerkt heeft. Terugzetten is dan niet nodig; in plaats van de knoppen staat er een zin die dat zegt. Coodoo gooit ze niet weg: ze blijven in de lijst staan en je kunt de bestanden nog steeds openklappen. Kan Coodoo het niet zeker zien, dan staat er geen label.
+
+Terugzetten:
+
+- **Terugzetten** zet de wijzigingen terug in je projectmap. Coodoo kijkt eerst of een van de bestanden nu open staat of sinds toen op de branch veranderde. Is dat zo, dan raakt hij niets aan (zie hieronder).
+- **Naar {branch} en terugzetten** zie je als de wijzigingen van een andere branch komen. Coodoo zet je projectmap eerst op die branch en zet ze daarna terug. Wat je op dat moment open had, zet hij eerst opzij; dat verschijnt als nieuwe regel in de lijst.
+- **Hier terugzetten** zet ze terug op de branch waar je nu staat. Bestaat de oude branch niet meer, dan is dit de enige knop.
+
+Botst het, dan zie je een geel blok met de bestanden die intussen ook veranderd zijn. Er is dan niets aangeraakt. Met **Samenvoegen met de Chat** zet Coodoo een vraag klaar in de [Chat](Chat-(NL)), die een doel voorstelt om de wijzigingen met de hand in de huidige versie te verwerken. Jij verstuurt die vraag zelf.
+
+Coodoo gooit bewaarde wijzigingen nooit weg. Een regel verdwijnt alleen als het terugzetten helemaal gelukt is. Mislukt het halverwege, dan blijven de bewaarde wijzigingen staan en blijven er geen bestanden met botsende regels achter in je projectmap. Terugzetten kan niet terwijl de autopilot werkt of Coodoo de nieuwste versie ophaalt.
 
 ## Issues
 
 Op het tabblad **Issues** staan de open issues van je repository op GitHub, bijvoorbeeld meldingen van je testers. Klik bij een issue op **Bespreken**: de chat leest het issue met de reacties en bedenkt samen met jou een aanpak. Daarna maakt de chat er een doel van. Dezelfde lijst staat ook in het paneel **Doelen**. Zie [Doelen](Doelen-(NL)#issues-van-github).
+
+Neemt Coodoo issues zelf als doel over, dan doet hij dat zonder label alleen voor issues van de eigenaar, organisatieleden en uitgenodigde medewerkers. Met een label bij **Issues tonen** doet elk issue met dat label mee. Kies een label dat in geen issue-sjabloon staat. Zie [Welke issues Coodoo zelf als doel overneemt](Doelen-(NL)#welke-issues-coodoo-zelf-als-doel-overneemt).
 
 ## GitHub Pages
 
@@ -159,6 +211,14 @@ Coodoo kijkt naar je project en zegt het in gewone taal. GitHub Pages toont alle
 | Vite, Astro, SvelteKit met de statische adapter | Next.js met server-onderdelen |
 | Next.js met `output: 'export'` | Alles met een database |
 
+Twijfelt Coodoo, dan zet hij niets online:
+
+- **package.json is leeg, kapot of niet te lezen:** Coodoo weet dan niet hoe het project gebouwd wordt. Laat de agent package.json herstellen.
+- **Vite, Astro of Next.js zonder build-script in package.json:** GitHub kan de site dan niet bouwen, en de bestanden zoals ze zijn, zijn alleen broncode.
+- **Een index.html in de hoofdmap én in `docs/`:** de hoofdmap gaat online; `docs/` niet apart.
+
+Een instelling die in commentaar staat (zoals `// output: 'export'`) telt niet mee.
+
 Kan het niet, dan staat erbij waarom, en met **Vraag het de agent** vraag je wat ervoor nodig zou zijn.
 
 ### GitHub Pages aanzetten
@@ -174,7 +234,7 @@ Het bouwbestand controleert de gebouwde bestanden op sleutels. Vindt het iets da
 
 ### Bijwerken
 
-Komt er iets nieuws op je live branch, dan wordt de website vanzelf bijgewerkt. Met **Website bijwerken** laat je hem opnieuw bouwen zonder dat er iets veranderd is. Je ziet het adres van de site, of hij **Online** is of **Wordt gebouwd**, en wanneer hij voor het laatst bijgewerkt is.
+Komt er iets nieuws op je live branch, dan wordt de website vanzelf bijgewerkt. Met **Website bijwerken** laat je hem opnieuw bouwen zonder dat er iets veranderd is. Wordt hij al gebouwd, dan start Coodoo geen tweede bouw en zie je de bouw die al loopt. Je ziet het adres van de site, of hij **Online** is of **Wordt gebouwd**, en wanneer hij voor het laatst bijgewerkt is.
 
 Mislukt het bouwen, dan zie je welke stap misging. Met **Laat de agent dit oplossen** krijgt de agent in de chat de foutmelding en het einde van het log.
 
@@ -187,7 +247,7 @@ Klik rechtsboven op het **tandwieltje** voor de instellingen voor GitHub.
 ### GitHub
 
 - **Eigen branch per doel**: aan (standaard) of uit; zie hierboven.
-- **Issues tonen**: een label om alleen bepaalde issues te tonen in **Doelen**, bijvoorbeeld `coodoo`. Leeg betekent alle open issues. Zie [Doelen](Doelen-(NL)#issues-van-github).
+- **Issues tonen**: een label om alleen bepaalde issues te tonen in **Doelen**, bijvoorbeeld `coodoo`. Leeg betekent alle open issues; Coodoo neemt dan zelf alleen issues van jou, je organisatie en uitgenodigde medewerkers als doel over. Zie [Doelen](Doelen-(NL)#issues-van-github).
 
 ### Rechten op GitHub
 

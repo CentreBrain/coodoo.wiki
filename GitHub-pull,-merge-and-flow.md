@@ -20,6 +20,7 @@ Here you see at a glance where everything stands, and what you can do now.
 Everything between this computer and GitHub.
 
 - **Uncommitted changes**: files that were changed but not committed yet. Click a file to see the difference. The autopilot commits its own work itself; this is what you changed yourself.
+Names with accents, spaces or quotes appear in that list exactly as in your project folder, for example `café.txt`. A renamed file appears once, under its new name; point at it to see `old name → new name`. For a new file you see its whole content as added.
 
 ### Commit & push
 
@@ -37,7 +38,7 @@ Do you work on more than one computer, for example a PC at home and a laptop? Wi
 2. **Agent checks it.** An agent reads both sides and tells you in plain words what's coming in, what's only here, and whether they clash: **Safe**, **Small chance of a clash** or **Watch out**. It changes nothing.
 3. **Pull.** Coodoo first saves your work on this computer and puts it on a reserve branch (`coodoo-reserve/…`, on this computer only). Then the newest version is added. If the same lines were changed, an agent combines both versions. Tick **Then also push to GitHub** so your other computer gets your work from here as well.
 
-Coodoo never throws work away: no overwriting, no forcing. If combining doesn't work, it puts everything back the way it was after saving, and the reserve branch stays. If anything else changed in the folder during the merge, it's kept separately in a stash.
+Coodoo never throws work away: no overwriting, no forcing. If combining doesn't work, it puts everything back the way it was after saving, and the reserve branch stays. If anything else changed in the folder during the merge, it's kept separately under [Saved changes](GitHub-pull,-merge-and-flow#saved-changes).
 
 What Coodoo doesn't combine by itself:
 
@@ -122,10 +123,16 @@ You see the finished goals that aren't in that branch yet. Check what should go 
 
 Click **Merge into main**. Coodoo:
 
-1. **Merge**: merges the branches in a separate working folder, so your project folder stays untouched. If changes clash, the developer resolves that. If a file was deleted on one side and changed on the other, the changed version stays and the log says so. If an image or other binary file changed on both sides, the merge stops: choose yourself which version stays. If merging doesn't work out, nothing changes and the work is still on its branch.
+1. **Merge**: merges the branches in your project folder, on a detached copy of the newest version of the branch. Your own branches don't change. Coodoo first sets uncommitted changes aside. If changes clash, the developer resolves that. If a file was deleted on one side and changed on the other, the changed version stays and the log says so. If an image or other binary file changed on both sides, the merge stops: choose yourself which version stays. If merging doesn't work out, nothing changes and the work is still on its branch.
 2. **Test and check**: runs the security scanners. If conflicts had to be resolved, or **Test again on merge** is on, it also builds and tests everything together and starts the app. If something is broken, it gets repaired. If anything had to be resolved or repaired, a review of the whole follows.
 3. **To GitHub**: updates the version numbers and pushes. If the branch is protected on GitHub, Coodoo opens a pull request and merges it itself. It only waits for checks GitHub requires, unless **GitHub workflows on merge** is on.
 4. **Clean up**: sets the version labels (tags) and deletes the branches of the merged goals.
+
+Afterwards your project folder is always on a branch again. If the work reached GitHub, it's on the branch the work went to, with that work in it. If it failed or you stopped, it's back on the branch you were on. Your uncommitted changes come back into the folder. If that would clash with the merged work, Coodoo leaves them set aside and the log says: *Your uncommitted changes from … are under GitHub → Branches → Saved changes (…)*. You bring them back there with one click, see [Saved changes](GitHub-pull,-merge-and-flow#saved-changes) and [Your changes were set aside](Troubleshooting#your-changes-were-set-aside).
+
+If your project folder was on a commit that no branch holds, the merge doesn't start: that commit would get lost otherwise. Put it on a branch first.
+
+The log only says the branch on GitHub hasn't changed when that's true. If something went wrong only after the push, for example while cleaning up, you see *The work is in … on GitHub, but something went wrong afterwards*. If a pull request stays open because you stopped or something went wrong, the log has its link.
 
 A merge can't start while the autopilot is paused: wait until it's done or stop it.
 
@@ -134,15 +141,60 @@ A merge can't start while the autopilot is paused: wait until it's done or stop 
 ### Managing branches
 
 - **New branch**: pick **From** which branch, give it a name and click **Create on GitHub**.
-- **Switch**: puts your project folder on another branch. Uncommitted changes are safely set aside first.
+- **Switch**: puts your project folder on another branch. Uncommitted changes are set aside first, see [Saved changes](GitHub-pull,-merge-and-flow#saved-changes).
 - **Make default**: the branch Coodoo starts the work from and brings it to.
 - **Delete from GitHub**: deletes a branch. Coodoo first checks whether there are commits that only exist on that branch and would be lost, and shows them. You then have to deliberately choose **Delete anyway**.
 
-You can never delete `main`, `master`, your repository's default branch or Coodoo's default branch.
+**Delete anyway** only covers exactly the commits you saw. If someone put something new on that branch in the meantime, Coodoo deletes nothing and asks you to refresh the list. The copy on this computer stays.
+
+You can never delete these branches, not even when you write the name in other capitals (`Main`, `Coodoo/…`):
+
+- `main` and `master`
+- your repository's default branch and Coodoo's default branch
+- the branch your project folder is on
+- the branch releases are made from
+- a branch that a queued or running goal builds on
+- goal branches (`coodoo/…`): Coodoo removes those itself once all the work is in the target branch
+- `coodoo-vault`, the branch of the shared vault
+
+With **New branch** Coodoo refuses these names:
+
+- an empty name
+- a name that starts with `coodoo/`, or `coodoo-vault`
+- a name that starts with `-`, `HEAD`, or a name with spaces
+- a name git does not allow, such as with `..`, `~`, `^`, `:`, `?` or `*`, or ending in `/` or `.lock`
+- a name that already exists, also when only the capitals differ: on Windows and Mac `Test` and `test` clash in your project folder
+
+### Saved changes
+
+Coodoo sets uncommitted changes aside when you switch to another branch, when you merge and they can't come back without a clash, when the autopilot starts a goal, and when Pull fails. In git this is called git stash. You find them below the list of branches, on the **Saved changes** card (tab **Branches**, page **Branches**). When there are any, the **Branches** button at the top shows how many.
+
+For each set of saved changes you see:
+
+- why they were set aside: when switching to a branch, during a merge, when the autopilot started a goal, when getting changes from GitHub failed, or **Saved by you**
+- when, for example *today 14:32 · 3 hours ago*
+- which branch they came from, and whether that's your current branch
+- which files are in them; files that weren't in git yet have the label **new**
+- what changed in a file: click the file to open it. Green is added, red is removed. Coodoo doesn't show images or very large files; you see a short sentence instead. A long diff is shortened.
+- for each file **already applied** or **not applied yet**: whether that file is already like this in your current branch
+
+**Already applied**: when saved changes have this label, everything in them is already in your current branch, for example after the Chat worked them in. Restoring isn't needed then; a sentence saying so replaces the buttons. Coodoo doesn't throw them away: they stay in the list and you can still open the files. If Coodoo can't tell for sure, there is no label.
+
+Restoring:
+
+- **Restore** puts the changes back in your project folder. Coodoo first checks whether any of the files is open now or changed on the branch since then. If so, it touches nothing (see below).
+- **Switch to {branch} and restore** shows when the changes came from another branch. Coodoo first puts your project folder on that branch and then restores them. Whatever you had open at that moment, it sets aside first; that shows up as a new row in the list.
+- **Restore here** puts them back on the branch you're on now. If the old branch no longer exists, this is the only button.
+
+If it clashes, you see a yellow block with the files that changed in the meantime too. Nothing was touched. With **Merge with the Chat**, Coodoo prepares a question in the [Chat](Chat), which suggests a goal that works the changes into the current version by hand. You send that question yourself.
+
+Coodoo never throws saved changes away. A row only disappears when restoring fully worked. If it fails halfway, the saved changes stay and no files with clashing lines are left in your project folder. Restoring isn't possible while the autopilot works or Coodoo is getting the newest version.
 
 ## Issues
 
 The **Issues** tab lists the open issues of your repository on GitHub, for example reports from your testers. Click **Discuss** on an issue: the chat reads the issue with its comments and works out an approach with you. Then the chat turns it into a goal. The same list is also in the **Goals** panel. See [Goals](Goals#issues-from-github).
+
+When Coodoo takes over issues as goals by itself, without a label it only does so for issues from the owner, organisation members and invited collaborators. With a label under **Show issues**, every issue with that label takes part. Pick a label that is in no issue template. See [Which issues Coodoo takes over as a goal by itself](Goals#which-issues-coodoo-takes-over-as-a-goal-by-itself).
 
 ## GitHub Pages
 
@@ -159,6 +211,14 @@ Coodoo looks at your project and tells you in plain words. GitHub Pages only ser
 | Vite, Astro, SvelteKit with the static adapter | Next.js with server parts |
 | Next.js with `output: 'export'` | Anything with a database |
 
+When Coodoo is in doubt, it puts nothing online:
+
+- **package.json is empty, broken or unreadable:** Coodoo then doesn't know how the project is built. Have the agent repair package.json.
+- **Vite, Astro or Next.js without a build script in package.json:** GitHub can't build the site, and the files as they are are only source code.
+- **An index.html in the root and in `docs/`:** the root goes online; `docs/` does not go online separately.
+
+A setting inside a comment (such as `// output: 'export'`) doesn't count.
+
 If it can't, Coodoo says why, and **Ask the agent** asks what it would take.
 
 ### Turn on GitHub Pages
@@ -174,7 +234,7 @@ The build file checks the built files for keys. If it finds something that looks
 
 ### Updating
 
-When something new lands on your live branch, the website updates by itself. **Update website** has it built again without any change. You see the site's address, whether it is **Online** or **Building**, and when it was last updated.
+When something new lands on your live branch, the website updates by itself. **Update website** has it built again without any change. If it is already being built, Coodoo doesn't start a second build and you see the one that is running. You see the site's address, whether it is **Online** or **Building**, and when it was last updated.
 
 If building fails, you see which step went wrong. **Let the agent fix this** gives the agent the error and the end of the log in the chat.
 
@@ -187,7 +247,7 @@ Click the **gear** at the top right for the GitHub settings.
 ### GitHub
 
 - **Own branch per goal**: on (the default) or off; see above.
-- **Show issues**: a label to only show certain issues in **Goals**, for example `coodoo`. Empty means all open issues. See [Goals](Goals#issues-from-github).
+- **Show issues**: a label to only show certain issues in **Goals**, for example `coodoo`. Empty means all open issues; Coodoo then only takes over issues from you, your organisation and invited collaborators as goals by itself. See [Goals](Goals#issues-from-github).
 
 ### Access on GitHub
 

@@ -57,6 +57,16 @@ The key is kept encrypted in Coodoo's vault and goes along to your other compute
 
 Under **Model**, choose between **Flash** (fastest and half the price) and **Multilingual** (a little more natural still). You pay ElevenLabs per character; an answer from Nova is about 100 characters. If your credit runs out or you're offline, Nova talks with your computer's voice and the panel says why.
 
+**When something goes wrong**
+
+If ElevenLabs doesn't work, Nova never goes silent: she talks with your computer's voice and the panel says why in one sentence. Your key is never in that sentence.
+
+- **Your credit has run out:** Nova uses your computer's voice until you have credit again. Buy credit at ElevenLabs, or turn **Nova uses ElevenLabs** off for a while.
+- **You're offline, or ElevenLabs doesn't answer:** after 15 seconds without an answer, Nova talks with your computer's voice. As soon as ElevenLabs can be reached again, she sounds the way you chose.
+- **ElevenLabs doesn't accept the key:** the key was deleted or has expired. Make a new one at ElevenLabs (see the steps above) and link again. If the key is missing a permission, the message says which.
+- **The voice no longer exists:** you deleted it at ElevenLabs. Pick another voice under **Settings → ElevenLabs**.
+- **ElevenLabs is getting too many requests:** wait a moment and try again.
+
 ## Good to know
 
 - Nova works best on a Mac with an Apple chip. On a Windows PC without a good graphics card she thinks more slowly. On a Mac with an Intel chip, hearing doesn't work.

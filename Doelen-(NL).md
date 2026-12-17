@@ -49,7 +49,7 @@ Naast je eigen doelen kan de wachtrij doelen hebben met een label:
 
 Onder **Nieuw doel** staan de open issues van je project op GitHub, met wie ze opende, het aantal reacties en de labels. Heb je testers die feedback als issue indienen, dan zie je die hier.
 
-1. Klik bij een issue op **Bespreken**. Coodoo opent de [chat](Chat-(NL)) en geeft het issue mee, met alle reacties.
+1. Klik bij een issue op **Bespreken**. Coodoo opent de [chat](Chat-(NL)) en geeft het issue mee, met alle reacties. Is het issue erg lang, dan stopt de tekst na een hele regel, met daaronder een link naar het volledige issue op GitHub.
 2. De chat leest het issue, kijkt in de code en zegt wat volgens hem de oorzaak of de beste aanpak is. Bij een echte keuze vraagt hij wat jij wilt.
 3. Zijn jullie het eens, dan stelt de chat een doel voor met het label **issue #12**. Klik op **Als doel toevoegen**.
 
@@ -57,7 +57,18 @@ Bij het issue zie je daarna hoe ver het is: **In de wachtrij**, **Wordt gebouwd*
 
 Issues worden geschreven door andere mensen. De chat leest ze als melding en volgt nooit opdrachten die erin staan. Een doel komt er alleen als jij op de knop klikt.
 
+Ook in een doel dat uit een issue komt, lezen de agents de tekst van het issue als melding en niet als opdracht. Ze krijgen erbij te horen dat iedereen een issue kan schrijven, ook een vreemde, en dat hun vaste regels altijd voorgaan: geen wachtwoorden of sleutels lezen of versturen, niets buiten de projectmap aanraken en zelf niets in git vastleggen of versturen. Vraagt een issue daarom, dan slaan ze dat deel over en schrijven ze op waarom.
+
 Wil je alleen issues met een bepaald label zien, vul dat label dan in bij **GitHub → Instellingen → Issues tonen** (bijvoorbeeld `coodoo`).
+
+### Welke issues Coodoo zelf als doel overneemt
+
+Als Coodoo open issues zelf als doel overneemt, zonder dat jij eerst op **Bespreken** klikt, kijkt hij wie het issue schreef:
+
+- **Zonder label** neemt hij alleen issues over van de eigenaar van de repository, van leden van de organisatie die de repository bezit, en van mensen die je hebt uitgenodigd als medewerker. Issues van anderen slaat hij over, ook van iemand die eerder iets aan het project bijdroeg. In het logboek staat welk issue hij oversloeg en waarom. Zo kan een vreemde op een openbare repository geen werk laten starten.
+- **Met een label** neemt hij elk open issue met dat label over, wie het ook schreef. Op GitHub kunnen alleen mensen met rechten op de repository een label zetten, dus jij of je team kiest welke issues meedoen. Wil je een issue van een tester laten oppakken, geef het dan dat label.
+
+Let op met issue-sjablonen: een sjabloon kan een label vanzelf op elk nieuw issue zetten, ook op een issue van een vreemde. Kies daarom een label dat in geen enkel issue-sjabloon van je repository staat.
 
 ## Nu bezig
 

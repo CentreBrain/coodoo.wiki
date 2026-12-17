@@ -43,6 +43,18 @@ De agents kunnen je app op de telefoon zelf bekijken en bedienen: een screenshot
 - **Na elke taak loopt het team zelf door je app**, net als bij een web-app. Coodoo zet de nieuwste versie op de telefoon, of laadt hem opnieuw als hij al draait. Daarna opent het de app, scrolt door het eerste scherm en tikt de tabbladen onderin langs, met een screenshot van elk scherm. Een crash, een leeg scherm of fouten in het logboek gaan naar de ontwikkelaar en de reviewer. Is er geen telefoon die de agents mogen gebruiken, dan start Coodoo de virtuele telefoon. Staat **App starten en bekijken** uit in de instellingen van de autopilot, dan slaat Coodoo dit over.
 - Terwijl een agent de telefoon bedient, zie je bovenin het paneel wat hij doet. Met **Stoppen** mag geen enkele agent de telefoon nog bedienen, tot je op **Weer toestaan** klikt.
 
+**Als iets niet lukt**
+
+Lukt de controle op de telefoon niet, dan slaat Coodoo hem over met een korte reden in het logboek. Het werk gaat altijd door.
+
+- **Geen telefoon beschikbaar:** de virtuele telefoon startte niet binnen 5 minuten, of je eigen telefoon is losgekoppeld of de schakelaar staat uit. Start de virtuele telefoon in dit paneel, of zet **Coodoo mag deze telefoon bedienen** weer aan.
+- **Je hebt Coodoo op de telefoon gestopt:** na **Stoppen** tikt en scrolt Coodoo meteen niet meer. Klik op **Weer toestaan** om de controle de volgende keer weer te laten lopen.
+- **Er staat een andere versie van de app op de telefoon:** klik op **Oude versie verwijderen en opnieuw bouwen** (zie hieronder).
+- **Bouwen duurde langer dan 20 minuten:** Coodoo wacht niet langer. Kijk bij **Uitvoer** waar het bouwen bleef hangen.
+- **De telefoon gaf geen antwoord:** elke stap op de telefoon mag een minuut duren, de hele controle 40 minuten. Daarna stopt Coodoo. Vaak helpt het om de virtuele telefoon opnieuw te starten.
+- **Coodoo was niet bereikbaar:** is Coodoo gesloten terwijl een agent de telefoon gebruikt, of geeft Coodoo geen antwoord, dan krijgt de agent één korte zin, zoals "Coodoo is not reachable. Is Coodoo still open?". Daar staat geen adres of sleutel in. De agent kan het later opnieuw proberen.
+- **Crashes van andere apps** op je eigen telefoon komen nooit in het verslag. Sleutels en wachtwoorden in de foutmeldingen van je app maakt Coodoo onleesbaar.
+
 ## Je app bouwen en starten
 
 Onder de telefoon staat welk soort app Coodoo in je project ziet en op welke telefoon hij komt. Klik op **Bouwen en starten**:
@@ -52,6 +64,8 @@ Onder de telefoon staat welk soort app Coodoo in je project ziet en op welke tel
 - **Flutter**: met `flutter run`. Met **Herladen** zie je wijzigingen meteen. Flutter moet op je computer staan.
 - **Tauri v2**: met `tauri android dev`. Coodoo installeert Rust en de Android NDK erbij als die ontbreken.
 - **Android-project**: Coodoo bouwt en installeert de app met Gradle en opent hem.
+
+**Lukt het installeren van Rust niet?** Dan staat in **Uitvoer** in één zin wat er misging. Coodoo laat geen halve Rust achter en verandert niets aan je computer. Bij **geen verbinding** of **duurde te lang**: controleer je internet of VPN en start de app opnieuw. Bij **een fout van de server** of **een afwijkend controlegetal**: probeer het later opnieuw. Konden **de Rust-onderdelen voor Android** niet worden toegevoegd, dan geldt hetzelfde; de details staan erboven in **Uitvoer**. Heb je Rust al zelf geïnstalleerd (met rustup), dan gebruikt Coodoo die.
 
 Bij Expo, React Native en Tauri zie je wijzigingen van de agents vanzelf terug. Met **Uitvoer** zie je wat er tijdens het bouwen gebeurt. Lukt het niet, dan staat daar waarom. Met **Vraag het Coodoo** stuur je de melding naar de chat, zodat Coodoo helpt het op te lossen.
 

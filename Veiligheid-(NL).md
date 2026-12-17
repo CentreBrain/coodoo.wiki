@@ -98,6 +98,9 @@ GitHub houdt met **Dependabot** bij of de pakketten in je project bekende lekken
 - GitHub sluit een melding pas een tijd nadat de fix op de standaardbranch (meestal `main`) staat, soms pas na een paar uur. Coodoo kijkt daarom zelf welke versies GitHub op die branch ziet. Valt een package niet meer in het kwetsbare bereik, dan staat er **Opgelost, wacht op GitHub**. Zo'n melding telt niet meer mee en krijgt geen nieuw doel.
 - Heeft je project een [flow](GitHub-pull,-merge-en-flow-(NL)), dan staat een fix eerst op de eerste branch, bijvoorbeeld `development`. Coodoo toont dan **Opgelost op development**, met **Naar de Flow**. Pas na **Promote** naar `main` sluit GitHub de melding.
 - Weet Coodoo niet zeker dat een versie veilig is (een ongewoon versienummer, een bereik dat hij niet kan lezen, of de lijst van GitHub laadt niet), dan blijft de melding open. Hij telt dan gewoon mee, tot GitHub hem sluit.
+- Het doel noemt hooguit 20 meldingen bij naam, de ernstigste eerst. De rest staat er als **en nog …**, maar het doel geldt voor alle meldingen.
+- Klik je op **Opnieuw controleren** terwijl de autopilot de meldingen al ophaalt, dan vraagt Coodoo GitHub maar één keer. Jij en de autopilot krijgen hetzelfde antwoord.
+- Is het project verwijderd, dan toont Coodoo geen oude meldingen meer, maar **Dit project bestaat niet (meer).**
 - Staat Dependabot uit voor je repository, dan zie je **Aanzetten op GitHub**.
 
 ## Zie ook

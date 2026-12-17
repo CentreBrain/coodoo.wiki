@@ -43,6 +43,16 @@ Every repository starts at **100** points. Points go off for what makes it vulne
 
 Under each repository Coodoo says why the score is what it is.
 
+- An alert whose severity GitHub doesn't give counts as **high**. That way a repository never looks healthy because of an alert Coodoo couldn't rate.
+- An **empty repository** (nothing pushed yet) gets **Still empty** as its reason and loses no points.
+- **Unknown** means Coodoo couldn't read whether Dependabot is on, or Dependabot is on but its alerts couldn't be read. Coodoo then gives no score, because 100 would wrongly look healthy. The reason is shown at the repository.
+
+## When something goes wrong
+
+- Error messages are in plain words, for example that GitHub can't be reached or that your token has no access. Coodoo removes a token or other secret from a GitHub answer before you see it.
+- If Coodoo couldn't read the default branch because your token has no access to it, that is shown as a message at the repository. The score then leaves out the branch protection.
+- If the list can't be fetched, you see the last known list with the time it was checked, and a message. Next time Coodoo tries again right away.
+
 ## Dependabot off is a failure
 
 When **Dependabot alerts** are off, you hear nothing about known vulnerabilities in the packages your project uses. Coodoo marks that repository red with **Dependabot off**, and its score is at most 40.
@@ -50,6 +60,13 @@ When **Dependabot alerts** are off, you hear nothing about known vulnerabilities
 Click **Switch on Dependabot** at the repository, or **Switch on Dependabot for all …** at the top to switch it on everywhere at once. Coodoo reads the repository again right after.
 
 For this your token needs the **Administration (read and write)** permission; a new token from Coodoo already has it. Coodoo never switches Dependabot off again; that can only be done on GitHub itself.
+
+If switching on fails, Coodoo says why:
+
+- your token is missing the **Administration** permission;
+- the repository belongs to another owner, such as an organization: that needs its own token under **Accounts → GitHub → Organizations**;
+- the repository wasn't found, or your token has no access to it;
+- at **Automatic security updates**: switch on the Dependabot alerts first.
 
 ## Fixing alerts
 
@@ -64,4 +81,4 @@ At **Automatic security updates** you switch on GitHub's own security updates. G
 - **Alerts** opens the repository's security alerts on GitHub.
 - **Open** opens the repository as a project in Coodoo, if you already added it.
 - **Search a repository** and **Only with problems** make a long list shorter.
-- **Check again** reads everything from GitHub again. Otherwise Coodoo uses what it already knew for five minutes.
+- **Check again** reads everything from GitHub again. Otherwise Coodoo uses what it already knew for five minutes. If a check is already running, Coodoo waits for it instead of reading everything twice. After you change your token, Coodoo reads everything again with the new token.

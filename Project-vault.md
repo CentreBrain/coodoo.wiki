@@ -56,3 +56,13 @@ Click the unlink icon next to that computer. Coodoo makes a new vault key, so th
 ### Moving it once, without GitHub
 
 With **Export** Coodoo makes a file encrypted with a 24-character passphrase. Coodoo makes up that passphrase itself. Write it down or keep it in your password manager, because the file can't be opened without it. Move the file to your other computer by USB or AirDrop. There you choose **Import**, fill in the passphrase and choose the file.
+
+**When something goes wrong**
+
+- **Another computer wrote at the same moment:** Coodoo tries once more. If that fails too, you see a message. Try again a little later; changes also go out by themselves within five minutes.
+- **The vault file on GitHub is damaged:** Coodoo takes nothing from it and writes nothing over it. Your keys on this computer stay as they were. Move the keys with **Export** and **Import**, or delete the file `vault.enc` in `coodoo-settings` and then click **Share with my other computers** on the computer with the right keys.
+- **"Changed by something or someone you didn't approve":** there is a version on GitHub that none of your own computers signed. Coodoo takes nothing from it. If you don't trust it, replace the keys at the services themselves, or unlink and link your computers again.
+- **"This link request doesn't have a valid key":** the new computer sent a key that isn't right. Coodoo doesn't link it. Reject the request and link the new computer again.
+- **This computer's details can't be read:** Coodoo then makes no new identity for this computer and nothing changes. Unlink this computer on another linked computer, then link it again.
+- **The passphrase is wrong:** the import then changes nothing. Check the passphrase character by character. Capitals, spaces and dashes don't matter: `abcd efgh` works just as well as `ABCD-EFGH`. A damaged file or a file over 5 MB is refused too.
+- A failed sync always leaves the keys on this computer as they were. Messages never contain a value from the vault or a path on your computer.

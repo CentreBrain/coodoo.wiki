@@ -9,6 +9,15 @@ With remote control you have Coodoo on your phone, wherever you are, in the same
    - **a fixed tunnel** from [Settings → Cloudflare](App-settings): the address and the QR code then stay the same.
 3. Click **Switch on**. After a few seconds remote control is on, and **Remote** shows at the top of Coodoo.
 
+**When something goes wrong**
+
+- **The fixed tunnel has no key or is in use:** remote control does not switch on and Coodoo says why. Your previous choice is kept; Coodoo does not remember a choice that does not work.
+- **Port already in use:** another program uses the fixed tunnel's port. Close that program, or choose the quick address.
+- **No connection within a minute:** Cloudflare did not answer in time. Check your internet or firewall and switch remote control on again.
+- **The tunnel stopped:** the reason is shown with it. Switch remote control on again.
+- **The file with the token could not be read:** click **New token**. Coodoo keeps the old file as a copy; then you scan again and approve your phone again.
+- **Your phone shows "That didn't work":** something went wrong on the computer. Look in Coodoo under **Done from afar**: it says what went wrong. Your phone never gets to see folders, keys or technical details.
+
 ## Connecting your phone
 
 1. Click **Show the QR code**.
@@ -51,6 +60,12 @@ Switch on **Notifications** under the gear. You then get a notification when Coo
 - On an **iPhone**, notifications only work when Coodoo is on your home screen (iOS 16.4 or newer). Add it there first and open it from there.
 - Notifications only come while remote control is on.
 - Every notification is encrypted for your phone: the service that delivers it (Apple or Google) can't read it.
+- Only approved devices get notifications. When you revoke a device's access, Coodoo also forgets its notifications.
+- A secret Coodoo knows (a token, password or key) is never in a notification: it's replaced before the notification goes out.
+- A long notification is cut short with **…**, because a notification can only be about 4000 characters. Open the project for the full text.
+- Tapping a notification always opens Coodoo itself, never another website.
+- If you removed the app from your phone or switched notifications off in your phone's settings, Coodoo stops sending notifications to that device by itself as soon as Apple's or Google's service says the subscription is gone.
+- After **New token**, switch **Notifications** on again on your phone. The same goes when the key for notifications on this computer got broken: Coodoo then makes a new one and says in the activity that you have to switch notifications on again.
 
 ## Safe
 

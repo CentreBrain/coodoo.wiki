@@ -27,7 +27,7 @@ Pick the period at the top: **7 days**, **30 days** (default) or **All**. Use th
 ## How the cost is calculated
 
 - **Claude**: Claude Code reports what each step cost. Coodoo adds that up.
-- **Codex**: Codex only reports tokens. Coodoo estimates the cost using OpenAI's API prices (fetched from a public price list, at most once a day, with a built-in list as a backup). That's why there's a **≈** in front.
+- **Codex**: Codex only reports tokens. Coodoo estimates the cost using OpenAI's API prices (fetched from a public price list, at most once a day, with a built-in list as a backup). That's why there's a **≈** in front. Coodoo skips a price that is not a valid number or is below zero; that model then uses the built-in list.
 
 > **Note:** If you use a subscription (Claude Pro/Max or ChatGPT Plus/Pro), you don't pay per token. The cost shows what the same work would have cost through the API. Handy for comparing, but it's not a bill.
 
@@ -36,6 +36,12 @@ The data is in `.coodoo/logs/steps.jsonl` in your project.
 ### On all your computers
 
 If you work on the same project on more than one computer, the Statistics page counts the work of all of them. Each computer puts its own steps in your private repository [coodoo-settings](App-settings#on-all-your-computers), one file per month, and fetches those of the other computers. That way nothing is counted twice. It happens together with your settings, every five minutes or with **Sync now**. Keys and tokens never go along: Coodoo makes them unreadable before anything leaves.
+
+**When something goes wrong**
+
+- If one project fails, the other projects still go ahead. What worked is not sent again next time. A short notice appears at [On all your computers](App-settings#on-all-your-computers) in the settings, without keys or tokens. It goes away after a round that worked.
+- If Coodoo can't read a vault on this computer, it doesn't know which keys to take out. It then sends no statistics that round and tells you so.
+- Coodoo skips a broken or empty line from another computer; the rest still counts.
 
 ## Usage of your subscriptions
 

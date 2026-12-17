@@ -15,6 +15,8 @@ Onder **Instellingen → Programma's** (of **Beheren** bij Programma's op het da
 - **Standaard maken**: de versie die Coodoo gebruikt als een project niets bijzonders vraagt;
 - **Weghalen**: een versie die Coodoo heeft geïnstalleerd. Wat al op je computer stond, laat Coodoo met rust.
 
+Git en de agents Claude Code en Codex staan niet in deze lijst. Hoe Coodoo die installeert en wat je doet als dat niet lukt, lees je in [Wat je nodig hebt](Wat-je-nodig-hebt-(NL)).
+
 ### Services: MySQL, PostgreSQL, Laravel Herd en Docker
 
 Onder **Services** in Programma's staan de databases die Coodoo zelf kan draaien, zonder Docker en zonder beheerderswachtwoord:
@@ -38,6 +40,7 @@ Onder **Games en 3D** staan **Blender** en **Unity**. Die installeer je zelf; Co
 - Blender draait niet in de zandbak van de agents, want daar kan hij niet bij de grafische kaart. Coodoo draait Blender voor de agents in een eigen zandbak: Blender mag de grafische kaart gebruiken, maar schrijft alleen in het project en heeft geen internet. Dat geldt ook voor de scripts die de agents voor Blender schrijven.
 - Voor Unity gaat de zandbak van de agents alleen open voor de mappen waarin Unity zijn eigen instellingen bewaart, en voor de licentie- en pakketservers van Unity. Verder niets.
 - Op de pagina **Preview** (in de zijbalk links) zie je de 3D-modellen in je project (`.glb` en `.gltf`). Je draait ze met de muis rond, zoomt met scrollen en schuift door rechts te slepen. Daaronder staan de renders die de agents maakten om hun werk te controleren, de nieuwste eerst. Een nieuwe export of render verschijnt vanzelf.
+- Opent een model of render niet, dan zegt de Preview waarom. Hij toont alleen modellen en afbeeldingen die echt in je project staan. Een snelkoppeling (link) met een naam als `render.png` die naar een ander soort bestand wijst, zoals `.env`, of naar een plek buiten je project, laat hij niet zien. Zo komen je geheimen nooit op het scherm.
 - Grote bestanden, zoals textures, geluid en modellen van meer dan een paar MB, horen niet zomaar in git. Daarvoor is Git LFS nodig, en dat regelt Coodoo nog niet.
 
 ### Updates en patches
@@ -68,6 +71,15 @@ Klik op **Installeren** voor één programma, of op **Alles klaarzetten** voor a
 - Elk bestand wordt gecontroleerd met een controlesom. Voor PHP staan die controlesommen in Coodoo zelf; een nieuwere PHP komt dus met een nieuwere Coodoo.
 - Alles komt in Coodoo's **eigen map**. Er is geen beheerderswachtwoord nodig en er verandert niets aan je systeem.
 - De agents en je app gebruiken automatisch de versie die bij je project hoort.
+
+### Als het installeren van uv mislukt
+
+Coodoo installeert uv voor Python en voor sommige MCP-servers (de knop **uv installeren**). Lukt dat niet, dan zie je in één zin wat er misging. Er blijft dan niets half achter en er is niets aan je computer veranderd.
+
+- **Geen verbinding** of **duurde te lang**: controleer je internet, zet je VPN even uit en probeer het opnieuw.
+- **De server gaf een fout (HTTP …)**: de downloadsite heeft een storing. Probeer het later opnieuw.
+- **Controlegetal wijkt af**: de download is niet goed binnengekomen. Probeer het opnieuw; blijft het zo, gebruik dan een ander netwerk.
+- **Installeren mislukt**: de details staan in het logboek. Probeer het opnieuw, of vraag Coodoo in de chat om hulp.
 
 ## PHP en Laravel
 

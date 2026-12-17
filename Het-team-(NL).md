@@ -46,6 +46,9 @@ Hulpagents zijn aan vaste grenzen gebonden:
 - Ze **lezen alleen**: ze kunnen geen bestanden aanpassen en geen opdrachten uitvoeren.
 - **Verkenners:** hooguit 3 tegelijk en 10 per stap. **Controleurs:** hooguit 1 tegelijk en 3 per stap. Vraagt Claude er meer, dan weigert Coodoo dat en doet Claude het zelf.
 - Alleen de twee soorten van Coodoo mogen starten. Een hulpagent kan **zelf geen hulpagents starten**.
+- Het **model** van een hulpagent kiest Coodoo (of jij, zie hieronder). Vraagt Claude voor een hulpagent zelf een ander model, dan weigert Coodoo die hulpagent.
+- Laat Claude een hulpagent op de achtergrond doorwerken, dan telt die mee voor **tegelijk** tot hij echt klaar is.
+- Kan Coodoo de vraag van Claude over een hulpagent niet lezen, dan weigert Coodoo die hulpagent.
 - Standaard zijn er bij **ontwikkeling** en **design** geen hulpagents.
 
 Op de agentkaart zie je tijdens een stap welke hulpagents bezig zijn, met hun soort en model, wat ze nu doen, en hoeveel er per soort al gebruikt zijn. In het venster **Run** staan ze ingesprongen onder de agent: wanneer ze startten, wanneer ze klaar waren en hun antwoord. Ook een geweigerde hulpagent staat daar, met de reden.
@@ -62,9 +65,9 @@ Met de schakelaar **Hulpagents** zet je ze helemaal uit; Claude doet dan alles z
 
 ### Hulpagents bij Codex
 
-Bovenaan het blok kies je **Claude Code** of **Codex**: beide hebben hun eigen instellingen, met dezelfde standaard. Codex heeft vier soorten modellen, van zwaar naar licht: **Astra**, **Sol**, **Terra** en **Luna**. **Automatisch** zet een verkenner op Luna en een controleur één stap lichter dan Codex zelf.
+Bovenaan het blok kies je **Claude Code** of **Codex**: beide hebben hun eigen instellingen, met dezelfde standaard. Codex heeft vier soorten modellen, van zwaar naar licht: **Astra**, **Sol**, **Terra** en **Luna**. **Automatisch** zet een verkenner op Luna en een controleur één stap lichter dan Codex zelf. Is er van die soort geen model, dan kiest Coodoo een lichter model, nooit een zwaarder dan dat van Codex zelf. Is er geen geschikt model (bijvoorbeeld omdat de lijst met modellen nog niet geladen is), dan staat die soort hulpagent in die stap uit. Zo draait een hulpagent nooit vanzelf op het zware model van Codex.
 
-Codex heeft zelf al hulpagents en zet die standaard aan, op zijn eigen zware model. Coodoo zet ze uit in elke stap waar jij geen hulpagents hebt gekozen.
+Codex heeft zelf al hulpagents en zet die standaard aan, op zijn eigen zware model. Coodoo zet ze uit in elke stap waar jij geen hulpagents hebt gekozen. Coodoo schrijft zijn hulpagents als bestanden in de eigen Codex-map van het project en haalt oude bestanden van Coodoo daar weg. Bestanden die niet van Coodoo zijn, blijven staan.
 
 Bij Codex kan Coodoo minder afdwingen dan bij Claude:
 

@@ -15,6 +15,8 @@ Under **Settings → Programs** (or **Manage** next to Programs on the dashboard
 - **Make standard**: the version Coodoo uses when a project asks for nothing in particular;
 - **Remove**: a version Coodoo installed. Coodoo leaves what was already on your computer alone.
 
+Git and the agents Claude Code and Codex are not in this list. How Coodoo installs them, and what to do when that does not work, is in [What you need](What-you-need).
+
 ### Services: MySQL, PostgreSQL, Laravel Herd and Docker
 
 Under **Services** in Programs are the databases Coodoo can run itself, without Docker and without an admin password:
@@ -38,6 +40,7 @@ Under **Games and 3D** you'll find **Blender** and **Unity**. You install them y
 - Blender doesn't run in the agents' sandbox, because it can't reach the graphics card there. Coodoo runs Blender for the agents in a sandbox of its own: Blender may use the graphics card, but it only writes inside the project and has no internet. That also goes for the scripts the agents write for Blender.
 - For Unity, the agents' sandbox only opens up for the folders where Unity keeps its own settings, and for Unity's license and package servers. Nothing else.
 - On the **Preview** page (in the left sidebar) you see the 3D models in your project (`.glb` and `.gltf`). You turn them with the mouse, zoom by scrolling and move them by right-dragging. Below them are the renders the agents made to check their work, newest first. A new export or render shows up by itself.
+- If a model or render doesn't open, the Preview says why. It only shows models and images that are really in your project. A shortcut (link) with a name like `render.png` that points to another kind of file, such as `.env`, or to a place outside your project, is not shown. That way your secrets never end up on the screen.
 - Large files, such as textures, sound and models of more than a few MB, don't belong in git just like that. That needs Git LFS, and Coodoo doesn't handle that yet.
 
 ### Updates and patches
@@ -68,6 +71,15 @@ Click **Install** for one program, or **Get everything ready** for everything th
 - Every file is verified with a checksum. For PHP those checksums are in Coodoo itself, so a newer PHP comes with a newer Coodoo.
 - Everything goes into Coodoo's **own folder**. No admin password is needed and nothing on your system changes.
 - The agents and your app automatically use the version that belongs to your project.
+
+### If installing uv fails
+
+Coodoo installs uv for Python and for some MCP servers (the **Install uv** button). If that fails, one sentence tells you what went wrong. Nothing is left half installed and nothing on your computer has changed.
+
+- **No connection** or **took too long**: check your internet, turn your VPN off for a moment and try again.
+- **The server returned an error (HTTP …)**: the download site has a problem. Try again later.
+- **Checksum differs**: the download didn't arrive intact. Try again; if it keeps happening, use another network.
+- **Installing failed**: the details are in the log. Try again, or ask Coodoo for help in the chat.
 
 ## PHP and Laravel
 

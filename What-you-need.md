@@ -28,6 +28,19 @@ Coodoo looks for the programs in the usual places by itself. The dashboard shows
 - Prefer to do it yourself? The command to paste into a terminal is shown under the button. Then click **Search again**.
 - If the program is in an unusual place, fill in the **Path to CLI** under **Settings → Agents → Advanced**.
 
+Coodoo looks for **Git** by itself too. On Windows Coodoo sets it up when it is missing: a portable Git from Git for Windows, in Coodoo's own folder and without an administrator password. On a Mac Coodoo opens Apple's window; click **Install** there. On Linux you install Git with the package manager, for example `sudo apt install git`.
+
+**When something goes wrong**
+
+- **No internet, or GitHub does not answer:** check your connection and click **Install** again later. Nothing was installed.
+- **GitHub says the limit was reached:** GitHub only answers a limited number of questions per hour. The message says how long to wait.
+- **The Git download is not right:** Coodoo compares every download with the checksum from Git for Windows. If it does not match, Coodoo deletes the download and installs nothing. If there is no checksum, Coodoo downloads nothing. Your old Git stays. Try again later.
+- **The install took too long:** after 10 minutes Coodoo stops the installer, and everything it started. Try again, preferably on a faster connection.
+- **Curl is missing (Mac and Linux):** the agents' installer needs the program curl, and Claude Code also needs bash. Install them with the package manager and click **Install** again.
+- **PowerShell does not start (Windows):** Coodoo cannot run the installer then. Paste the command under the button into a terminal yourself, then click **Search again**.
+- **What did the installer say?** For an agent, the last lines are under **What the installer said**. For Git the message is on the welcome screen: hold the mouse over the Git line. Coodoo takes tokens and passwords out, and your home folder shows as `~`, so you can share the text safely.
+- Clicking twice does not start a second install: Coodoo waits for the one that is already running.
+
 ## Step 3: signing in to the agents
 
 Click the person icon in the top right (**Accounts**).

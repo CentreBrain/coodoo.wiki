@@ -51,13 +51,23 @@ Doet Coodoo in korte tijd veel verzoeken, dan laat GitHub hem even wachten. Bij 
 - **Geen verbinding met GitHub.** Controleer je internet en probeer het opnieuw.
 - **Er is nog een samenvoeging bezig.** In de map staat een merge, rebase of cherry-pick die niet is afgerond, of bestanden met botsende regels. Rond die eerst af.
 - **Een bestand kan niet samengevoegd worden** (een afbeelding, of een eigen bestand dat git negeert, zoals `.env`). De melding noemt het bestand en er is niets veranderd. Zie [Pull](GitHub-pull,-merge-en-flow-(NL)#pull).
-- **Samenvoegen mislukte.** Je werk staat zoals na het bewaren, ook op de reservebranch `coodoo-reserve/…`. Wat er tijdens het samenvoegen nog veranderde, staat in een stash.
+- **Samenvoegen mislukte.** Je werk staat zoals na het bewaren, ook op de reservebranch `coodoo-reserve/…`. Wat er tijdens het samenvoegen nog veranderde, staat bij [Bewaarde wijzigingen](GitHub-pull,-merge-en-flow-(NL)#bewaarde-wijzigingen).
 - **Samengevoegd, maar niet gepusht.** Het werk staat hier; de melding zegt waarom het pushen niet lukte. Zie [Pushen naar GitHub lukt niet](Problemen-oplossen-(NL)#pushen-naar-github-lukt-niet).
 
 ## Merge wil niet starten
 
 - Is de autopilot gepauzeerd? Wacht tot hij klaar is of stop hem.
 - Staat er een kritiek beveiligingsprobleem open? Laat het oplossen, of vink bewust **Ik begrijp het risico en wil het toch mergen** aan.
+
+## Je wijzigingen zijn opzij gezet
+
+Bij overschakelen, een merge of de start van een doel zet Coodoo niet-gecommitte wijzigingen opzij. Na een merge zet hij ze vanzelf terug, behalve als ze bestanden raken die de merge ook veranderde: dan laat hij ze staan, zodat er niets half of met botsende regels terugkomt. Het log zegt van welke branch ze kwamen en waar je ze vindt. Er is niets weg.
+
+1. Open **GitHub → Branches → Branches**. Onder de lijst met branches staat de kaart **Bewaarde wijzigingen**.
+2. Klik op **Terugzetten**. Komen ze van een andere branch, klik dan op **Naar {branch} en terugzetten**; wat je op dat moment open had, zet Coodoo eerst opzij.
+3. Botst het, dan raakt Coodoo niets aan en noemt hij de bestanden. Klik op **Samenvoegen met de Chat**: de Chat stelt een doel voor dat ze met de hand verwerkt.
+
+Zie [Bewaarde wijzigingen](GitHub-pull,-merge-en-flow-(NL)#bewaarde-wijzigingen).
 
 ## Een failsafe greep in
 
@@ -66,6 +76,10 @@ Lees de melding en kijk bij **Instellingen → Failsafes → Tegengehouden actie
 ## De autopilot stond stil toen ik terugkwam
 
 Ging je computer in slaapstand, dan pauzeert de autopilot en gaat hij vanzelf verder als de computer wakker wordt. Pauzeerde jij hem zelf, klik dan op **Hervatten**.
+
+## De Verkenner werkt niet vanzelf bij
+
+De Verkenner volgt de wijzigingen in je projectmap. Houdt git of een ander programma de map even vast, bijvoorbeeld tijdens het wisselen van branch, dan stopt dat volgen zonder melding. Open het project opnieuw: de lijst wordt ververst en Coodoo volgt de map weer. Mappen als `.git` en `node_modules` toont de Verkenner nooit, en snelkoppelingen naar andere mappen ook niet.
 
 ## Engels of Nederlands
 

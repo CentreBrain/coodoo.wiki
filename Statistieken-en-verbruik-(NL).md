@@ -27,7 +27,7 @@ Kies bovenaan de periode: **7 dagen**, **30 dagen** (standaard) of **Alles**. Me
 ## Hoe de kosten berekend worden
 
 - **Claude**: Claude Code meldt na elke stap zelf wat die kostte. Coodoo telt dat op.
-- **Codex**: Codex meldt alleen tokens. Coodoo schat de kosten met de API-prijzen van OpenAI (opgehaald uit een openbare prijslijst, hooguit eens per dag, met een ingebouwde lijst als reserve). Daarom staat er **≈** voor.
+- **Codex**: Codex meldt alleen tokens. Coodoo schat de kosten met de API-prijzen van OpenAI (opgehaald uit een openbare prijslijst, hooguit eens per dag, met een ingebouwde lijst als reserve). Daarom staat er **≈** voor. Een prijs die geen geldig getal is of onder nul ligt, slaat Coodoo over; voor dat model geldt dan de ingebouwde lijst.
 
 > **Let op:** Werk je met een abonnement (Claude Pro/Max of ChatGPT Plus/Pro), dan betaal je niet per token. De kosten laten zien wat hetzelfde werk via de API gekost zou hebben. Handig om te vergelijken, maar geen rekening.
 
@@ -36,6 +36,12 @@ De gegevens staan in `.coodoo/logs/steps.jsonl` in je project.
 ### Op al je computers
 
 Werk je op meer computers aan hetzelfde project, dan telt de pagina Statistieken het werk van al die computers mee. Elke computer zet zijn eigen stappen in je privé-repository [coodoo-settings](App-instellingen-(NL)#op-al-je-computers), één bestand per maand, en haalt die van de andere computers op. Zo wordt niets dubbel geteld. Dat gebeurt samen met je instellingen, elke vijf minuten of met **Nu synchroniseren**. Sleutels en tokens gaan nooit mee: die maakt Coodoo onleesbaar voordat er iets weggaat.
+
+**Als iets niet lukt**
+
+- Lukt het bij één project niet, dan gaan de andere projecten gewoon door. Wat gelukt is, stuurt Coodoo de volgende keer niet opnieuw. Een korte melding staat bij [Op al je computers](App-instellingen-(NL)#op-al-je-computers) in de instellingen, zonder sleutels of tokens. Na een geslaagde ronde verdwijnt hij.
+- Kan Coodoo een kluis op deze computer niet lezen, dan weet hij niet welke sleutels hij moet weghalen. Hij stuurt die ronde dan geen statistieken en meldt dat.
+- Een kapotte of lege regel van een andere computer slaat Coodoo over; de rest telt gewoon mee.
 
 ## Verbruik van je abonnementen
 

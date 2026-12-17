@@ -104,6 +104,14 @@ In your own storage (S3), Coodoo never replaces a file that's already there. If 
 
 You never fill in the storage zone's password: Coodoo fetches it with your account at every release and doesn't keep it. Coodoo never deletes anything on Bunny; old files stay.
 
+**When something goes wrong with Bunny**, Coodoo says so in plain language. Your API key is never in a message or in the log.
+
+- **Pull zones not fetched**: the storage zones are still there and the upload goes ahead, but Coodoo doesn't purge the cache. The log says **Cache not purged** with the reason, and **Settings → Bunny** shows the same message. The new files then appear once Bunny's cache expires.
+- **No answer**: after 30 seconds without an answer, Coodoo says Bunny didn't answer in time. If you're offline, it says Bunny can't be reached.
+- **Refusal or outage**: if Bunny refuses the key, the message says which key to use. If Bunny gets too many requests or has an outage, Coodoo asks you to try again later.
+- **Zone name**: a space or different capitals in the name are no problem; Coodoo uploads to the zone as Bunny names it. If you have two zones that differ only in capitals, pick the right one again.
+- **Very large or odd lists**: Coodoo reads up to 100 pages of zones. If Bunny sends more, or a list Coodoo can't read, Coodoo stops with a message instead of showing half a list.
+
 ## A mobile app (Android and iOS)
 
 If your project has a mobile app (Tauri v2, Expo, React Native, Flutter or an Android project), **How is the app built?** shows a **Mobile** block. Choose **Android**, **iOS** or both.
@@ -150,6 +158,8 @@ If building fails, Coodoo has an agent find out right away what went wrong. You 
 The agent reads the log and your project, but changes nothing. Keys and passwords are already shown as `REDACTED` in the log, so it doesn't see them.
 
 If the fix is in your project's code or build settings, there's a **Let the team fix it** button. It puts the fix in the queue as a goal; then start the autopilot and try the release again. If it's outside your project (a missing program, a certificate, signing in), the agent tells you what to do.
+
+If finding out doesn't work (no agent installed, or the agent doesn't start or gives no answer), you see **Finding out what went wrong didn't work** with a short reason; the build's own error is still in the log.
 
 ## Releasing a version
 

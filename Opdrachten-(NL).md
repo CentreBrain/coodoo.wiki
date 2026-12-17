@@ -22,7 +22,7 @@ Wachten er twee of meer opdrachten bij **Coodoo heeft je nodig**, dan bekijkt ee
 
 - **Op volgorde, genummerd.** De opdrachten staan in de volgorde waarin ze moeten draaien, bijvoorbeeld eerst installeren en dan de database bijwerken. Bij elke opdracht staat in één zin waarom.
 - **Alles uitvoeren** voert ze één voor één uit, in die volgorde. Mislukt er een, dan stopt Coodoo daar en zie je welke het was. De opdrachten daarna draaien dan niet.
-- **Waarschijnlijk niet meer nodig.** Opdrachten die al gedaan zijn, dubbel zijn of door later werk overbodig werden, staan apart onderaan, met de reden. Ze verdwijnen pas als jij op **Overslaan** of **Allemaal overslaan** klikt: de agent kan zich vergissen.
+- **Waarschijnlijk niet meer nodig.** Opdrachten die al gedaan zijn, dubbel zijn of door later werk overbodig werden, staan apart onderaan, met de reden. Ze verdwijnen pas als jij op **Overslaan** of **Allemaal overslaan** klikt: de agent kan zich vergissen. Zegt de agent niet duidelijk dat een opdracht overbodig is, dan blijft die bij de opdrachten die nodig zijn.
 - Komt er een nieuwe opdracht bij, dan bekijkt Coodoo de lijst opnieuw. Met **Opnieuw bekijken** doe je dat zelf.
 
 ## Als het werk op een opdracht wacht

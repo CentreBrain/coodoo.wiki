@@ -15,12 +15,21 @@ De agents krijgen de kaart als gereedschap (een MCP-server) als **Projectkaart g
 
 Coodoo houdt de kaart bij terwijl je werkt: verandert er een bestand, dan leest hij alleen dat bestand opnieuw.
 
+**Als iets niet lukt**
+
+- **Rode melding bij de kaart:** het bijwerken lukte niet. De vorige kaart blijft staan en de agents gebruiken die gewoon. Klik op **Opnieuw opbouwen** om het nog eens te proberen.
+- **Een bestand ontbreekt op de kaart:** bestanden groter dan 1 MB leest Coodoo niet, en hij neemt hoogstens 20.000 codebestanden mee. Plaatjes en lettertypen tellen daarbij niet mee.
+- **Geen nieuwe lessen meer:** is het bestand met lessen beschadigd, dan laat Coodoo het staan in plaats van het te overschrijven. Er komen dan geen nieuwe lessen bij tot het hersteld is.
+- **Zoeken op betekenis staat nog niet aan:** lukte de download van het model niet, dan zoeken de agents op woorden. Coodoo probeert de download bij de volgende update opnieuw.
+- **Downloaden of bijwerken blijft hangen:** komt er bij het downloaden van het model 1 minuut lang niets binnen, dan stopt Coodoo de download en probeert hij het opnieuw, tot 3 keer. Lukt het dan nog niet, dan zie je een melding en zoeken de agents op woorden. De download heeft ongeveer 230 MB vrije ruimte nodig. Geeft het indexeren 2 minuten lang geen teken van leven, dan stopt Coodoo het en zie je de rode melding. De vorige kaart blijft staan en de volgende update begint opnieuw.
+- Meldingen van de kaart bevatten nooit sleutels of paden van je computer.
+
 ## Zoeken op betekenis
 
 De agents vinden code niet alleen op naam, maar ook op wat de code doet. Vraagt een agent naar *"waar wordt de mail met het nieuwe wachtwoord verstuurd"*, dan vindt hij ook een functie die `mailResetLink` heet, al staat het woord *wachtwoord* er niet in.
 
 - Dat doet een klein AI-model dat **op je eigen computer** draait. Je code gaat nergens heen.
-- Coodoo downloadt het model één keer, ongeveer 160 MB. Daarna indexeert hij je code op de achtergrond; de kaart en het zoeken op woorden werken intussen al.
+- Coodoo downloadt het model één keer, ongeveer 164 MB. Daarna indexeert hij je code op de achtergrond; de kaart en het zoeken op woorden werken intussen al.
 - Bovenaan de pagina zie je hoe het ervoor staat, bijvoorbeeld **Zoeken op betekenis: aan**.
 - Op een Mac met een Intel-chip kan het model niet draaien. Daar zoeken de agents alleen op woorden.
 
@@ -41,9 +50,15 @@ Je bekijkt een flow op twee manieren:
 
 Klik op een blok voor de uitleg, het bestand en de functie. Een blok met een **oranje stip** hoort bij een beslissing (zie hieronder); daar lees je waarom het zo gebouwd is.
 
+Bij **Stappen** toont Coodoo alleen code uit bestanden in je project. Een bestand buiten je project, ook via een snelkoppeling (link), iets uit de map `.git` en een bestand groter dan 2 MB laat Coodoo niet zien. Geheimen in de code, zoals een API-sleutel, worden gemaskeerd.
+
 ### Bijhouden
 
 Een flow onthoudt bij welke versie van je code hij hoort. Veranderen de bestanden waar hij doorheen loopt, dan zie je **veranderd** in de lijst en een melding boven de flow. Klik op **Bijwerken** om alleen die flows opnieuw te laten nakijken.
+
+- Ook een bestand dat hernoemd is of een naam met accenten heeft (`café.ts`), maakt een flow **veranderd**.
+- Geeft de agent een flow bij het bijwerken een andere naam, dan krijgt de flow die nieuwe naam in hetzelfde bestand. Er blijft geen oude kopie staan. Andere flows worden bij bijwerken nooit aangeraakt. Staat er nog een dubbele flow van vroeger, dan verdwijnt die bij **Flows maken**.
+- Lukt het de ene agent niet, dan probeert de andere het. Lukt het geen van beide, dan noemt de melding de reden van allebei.
 
 Staat **Flows bijhouden** aan bij [Autopilot-instellingen](Autopilot-instellingen-(NL)), dan doet Coodoo dat na elk doel zelf, voor de flows waarvan het doel de code veranderde. De bijgewerkte flows gaan mee in de laatste commit van het doel.
 
@@ -66,7 +81,7 @@ Een doel zonder echte keuzes (bijvoorbeeld een tekst aanpassen) levert geen besl
 
 ## Tabblad Lessen
 
-Het team leert van fouten. Keurt de reviewer iets af, of mislukt een stap, dan schrijft Coodoo een **les** op. Volgende keer krijgen de agents die lessen mee, zodat ze dezelfde fout niet opnieuw maken.
+Het team leert van fouten. Keurt de reviewer iets af, of mislukt een stap, dan schrijft Coodoo een **les** op. Volgende keer krijgen de agents die lessen mee, zodat ze dezelfde fout niet opnieuw maken. Ze krijgen hoogstens acht lessen over de bestanden van de taak, elk hoogstens 500 tekens. Een les is voor hen informatie, geen opdracht: tekst in een les kan de regels van Coodoo niet veranderen.
 
 - Je ziet hier alle lessen per project.
 - **Zelf een les toevoegen**: vertel het team iets wat het moet onthouden, bijvoorbeeld *"Gebruik altijd Nederlandse teksten in de interface"*. Klik op **Les bewaren**.

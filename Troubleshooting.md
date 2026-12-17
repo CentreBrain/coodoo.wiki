@@ -51,13 +51,23 @@ When Coodoo makes many requests in a short time, GitHub makes it wait. For readi
 - **No connection with GitHub.** Check your internet and try again.
 - **A merge is still in progress.** The folder has a merge, rebase or cherry-pick that wasn't finished, or files with clashing lines. Finish that first.
 - **A file can't be combined** (an image, or your own file git ignores, such as `.env`). The message names the file and nothing has changed. See [Pull](GitHub-pull,-merge-and-flow#pull).
-- **Combining failed.** Your work is as it was after saving, also on the reserve branch `coodoo-reserve/…`. Anything that changed during the merge is in a stash.
+- **Combining failed.** Your work is as it was after saving, also on the reserve branch `coodoo-reserve/…`. Anything that changed during the merge is under [Saved changes](GitHub-pull,-merge-and-flow#saved-changes).
 - **Combined, but not pushed.** The work is here; the message says why the push didn't work. See [Pushing to GitHub doesn't work](Troubleshooting#pushing-to-github-doesn-t-work).
 
 ## Merging won't start
 
 - Is the autopilot paused? Wait until it's done or stop it.
 - Is there an open critical security problem? Have it fixed, or deliberately check **I understand the risk and want to merge anyway**.
+
+## Your changes were set aside
+
+When switching branches, merging or starting a goal, Coodoo sets uncommitted changes aside. After a merge it puts them back by itself, unless they touch files the merge also changed: then it leaves them, so nothing comes back half done or with clashing lines. The log says which branch they came from and where to find them. Nothing is gone.
+
+1. Open **GitHub → Branches → Branches**. Below the list of branches is the **Saved changes** card.
+2. Click **Restore**. If they come from another branch, click **Switch to {branch} and restore**; whatever you had open at that moment, Coodoo sets aside first.
+3. If it clashes, Coodoo touches nothing and names the files. Click **Merge with the Chat**: the Chat suggests a goal that works them in by hand.
+
+See [Saved changes](GitHub-pull,-merge-and-flow#saved-changes).
 
 ## A failsafe stepped in
 
@@ -66,6 +76,10 @@ Read the message and check **Settings → Failsafes → Blocked actions** to see
 ## The autopilot had stopped when I came back
 
 If your computer went to sleep, the autopilot pauses and picks up again by itself when the computer wakes up. If you paused it yourself, click **Resume**.
+
+## The Explorer doesn't update by itself
+
+The Explorer follows the changes in your project folder. If git or another program holds the folder for a moment, for example while switching branches, that following stops without a message. Open the project again: the list refreshes and Coodoo follows the folder again. The Explorer never shows folders like `.git` and `node_modules`, and no shortcuts to other folders either.
 
 ## English or Dutch
 

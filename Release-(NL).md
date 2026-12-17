@@ -104,6 +104,14 @@ In eigen opslag (S3) vervangt Coodoo nooit een bestand dat er al staat. Staat he
 
 Het wachtwoord van de storage zone hoef je nergens in te vullen: Coodoo haalt het bij elke release op met je account en bewaart het niet. Coodoo verwijdert nooit iets op Bunny; oude bestanden blijven staan.
 
+**Als iets niet lukt bij Bunny**, zegt Coodoo dat in gewone taal. Je API-sleutel staat nooit in een melding of in het logboek.
+
+- **Pull zones niet opgehaald**: de storage zones staan er nog en de upload gaat door, maar Coodoo leegt de cache niet. Het logboek zegt **Cache niet geleegd** met de reden, en bij **Instellingen → Bunny** staat dezelfde melding. De nieuwe bestanden verschijnen dan zodra de cache van Bunny verloopt.
+- **Geen antwoord**: na 30 seconden zonder antwoord meldt Coodoo dat Bunny niet op tijd antwoordde. Ben je offline, dan staat er dat Bunny niet bereikbaar is.
+- **Weigering of storing**: weigert Bunny de sleutel, dan staat er welke sleutel je moet gebruiken. Krijgt Bunny te veel verzoeken of heeft Bunny een storing, dan vraagt Coodoo je het later opnieuw te proberen.
+- **Naam van de zone**: een spatie of andere hoofdletters in de naam zijn geen probleem; Coodoo uploadt naar de zone zoals Bunny hem noemt. Heb je twee zones die alleen in hoofdletters verschillen, kies dan de juiste opnieuw.
+- **Heel grote of rare lijsten**: Coodoo leest tot 100 pagina's met zones. Geeft Bunny er meer, of een lijst die Coodoo niet kan lezen, dan stopt Coodoo met een melding in plaats van een halve lijst te tonen.
+
 ## Een mobiele app (Android en iOS)
 
 Heeft je project een mobiele app (Tauri v2, Expo, React Native, Flutter of een Android-project), dan staat bij **Hoe wordt de app gebouwd?** een blok **Mobiel**. Kies **Android**, **iOS** of allebei.
@@ -150,6 +158,8 @@ Mislukt het bouwen, dan laat Coodoo direct een agent uitzoeken wat er misging. J
 De agent leest het logboek en je project, maar past niets aan. Sleutels en wachtwoorden staan in het logboek al als `REDACTED`, dus die ziet hij niet.
 
 Zit de oplossing in de code of de build-instellingen van je project, dan staat er een knop **Laat het team het oplossen**. Die zet de oplossing als doel in de wachtrij; start daarna de autopilot en probeer de release opnieuw. Ligt het buiten je project (een programma dat ontbreekt, een certificaat, inloggen), dan zegt de agent wat jij moet doen.
+
+Lukt het uitzoeken niet (geen agent geïnstalleerd, of de agent start niet of geeft geen antwoord), dan zie je **Uitzoeken wat er misging lukte niet** met een korte reden; de fout van de build zelf staat dan nog gewoon in het logboek.
 
 ## Een versie uitbrengen
 

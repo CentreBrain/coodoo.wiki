@@ -56,3 +56,13 @@ Klik bij die computer op het ontkoppel-icoon. Coodoo maakt een nieuwe kluissleut
 ### Eenmalig overzetten, zonder GitHub
 
 Met **Exporteren** maakt Coodoo een bestand dat versleuteld is met een wachtzin van 24 tekens. Coodoo bedenkt die wachtzin zelf. Schrijf hem op of bewaar hem in je wachtwoordbeheerder, want zonder wachtzin is het bestand niet te openen. Zet het bestand via USB of AirDrop op je andere computer. Daar kies je **Importeren**, vul je de wachtzin in en kies je het bestand.
+
+**Als iets niet lukt**
+
+- **Een andere computer schreef net tegelijk:** Coodoo probeert het één keer opnieuw. Lukt dat ook niet, dan zie je een melding. Probeer het even later opnieuw; wijzigingen gaan binnen vijf minuten ook vanzelf mee.
+- **Het kluisbestand op GitHub is beschadigd:** Coodoo neemt er niets van over en schrijft er niets overheen. Je sleutels op deze computer blijven zoals ze waren. Zet de sleutels met **Exporteren** en **Importeren** over, of verwijder het bestand `vault.enc` in `coodoo-settings` en klik daarna op **Delen met mijn andere computers** op de computer met de juiste sleutels.
+- **"Veranderd door iets of iemand die je niet hebt goedgekeurd":** er staat een versie op GitHub die geen van je eigen computers ondertekende. Coodoo neemt er niets van over. Vertrouw je het niet, vervang dan de sleutels bij de diensten zelf, of ontkoppel en koppel je computers opnieuw.
+- **"Dit koppelverzoek heeft geen geldige sleutel":** de nieuwe computer stuurde een sleutel die niet klopt. Coodoo koppelt hem niet. Weiger het verzoek en koppel de nieuwe computer opnieuw.
+- **De gegevens van deze computer zijn niet te lezen:** dan maakt Coodoo geen nieuwe identiteit voor deze computer en verandert er niets. Ontkoppel deze computer op een andere gekoppelde computer en koppel hem daarna opnieuw.
+- **De wachtzin klopt niet:** het importeren verandert dan niets. Controleer de wachtzin teken voor teken. Hoofdletters, spaties en streepjes maken niet uit: `abcd efgh` werkt net zo goed als `ABCD-EFGH`. Een beschadigd bestand of een bestand groter dan 5 MB wordt ook geweigerd.
+- Een mislukte synchronisatie laat de sleutels op deze computer altijd zoals ze waren. Meldingen bevatten nooit een waarde uit de kluis of een pad van je computer.

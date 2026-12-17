@@ -28,6 +28,19 @@ Coodoo zoekt de programma's zelf op de gebruikelijke plekken. Op het dashboard z
 - Liever zelf? Onder de knop staat de opdracht die je in een terminal kunt plakken. Klik daarna op **Opnieuw zoeken**.
 - Staat het programma op een ongewone plek, vul dan bij **Instellingen → Agents → Geavanceerd** het **Pad naar CLI** in.
 
+**Git** zoekt Coodoo ook zelf. Op Windows zet Coodoo het zelf klaar als het ontbreekt: een draagbare Git van Git for Windows, in de eigen map van Coodoo en zonder beheerderswachtwoord. Op een Mac opent Coodoo het venster van Apple; klik daar op **Installeer**. Op Linux installeer je Git met het pakketbeheer, bijvoorbeeld `sudo apt install git`.
+
+**Als iets niet lukt**
+
+- **Geen internet of GitHub geeft geen antwoord:** controleer je verbinding en klik later opnieuw op **Installeren**. Er is dan niets geïnstalleerd.
+- **GitHub meldt dat de limiet bereikt is:** GitHub beantwoordt per uur maar een beperkt aantal vragen. De melding zegt hoe lang je moet wachten.
+- **De download van Git klopt niet:** Coodoo vergelijkt elke download met het controlegetal van Git for Windows. Klopt dat niet, dan wist Coodoo de download en installeert het niets. Is er geen controlegetal, dan downloadt Coodoo niets. Je oude Git blijft staan. Probeer het later opnieuw.
+- **De installatie duurde te lang:** na 10 minuten stopt Coodoo de installer, en alles wat die gestart had. Probeer het opnieuw, liefst met een snellere verbinding.
+- **Curl ontbreekt (Mac en Linux):** de installer van de agents heeft het programma curl nodig, en Claude Code ook bash. Installeer die met het pakketbeheer en klik opnieuw op **Installeren**.
+- **PowerShell start niet (Windows):** Coodoo kan de installer dan niet draaien. Plak de opdracht onder de knop zelf in een terminal en klik daarna op **Opnieuw zoeken**.
+- **Wat zei de installer?** Bij een agent staan de laatste regels onder **Wat de installer zei**. Bij Git staat de melding op het welkomstscherm: houd de muis op de regel Git. Tokens en wachtwoorden haalt Coodoo eruit, en je thuismap staat er als `~`, zodat je de tekst veilig kunt delen.
+- Twee keer klikken start geen tweede installatie: Coodoo wacht op de installatie die al loopt.
+
 ## Stap 3: inloggen bij de agents
 
 Klik rechtsboven op het poppetje (**Accounts**).

@@ -57,6 +57,16 @@ De sleutel staat versleuteld in Coodoo's kluis en gaat mee naar je andere comput
 
 Kies bij **Model** tussen **Flash** (het snelst en de helft goedkoper) en **Multilingual** (nog iets natuurlijker). Je betaalt ElevenLabs per teken; een antwoord van Nova is ongeveer 100 tekens. Is je tegoed op of ben je offline, dan praat Nova met de stem van je computer en zegt het paneel waarom.
 
+**Als iets niet lukt**
+
+Lukt ElevenLabs niet, dan blijft Nova nooit stil: ze praat dan met de stem van je computer en het paneel zegt in één zin waarom. Je sleutel staat nooit in die zin.
+
+- **Je tegoed is op:** Nova gebruikt de stem van je computer tot je weer tegoed hebt. Koop tegoed bij ElevenLabs, of zet **Nova gebruikt ElevenLabs** even uit.
+- **Je bent offline, of ElevenLabs antwoordt niet:** na 15 seconden zonder antwoord praat Nova met de stem van je computer. Zodra ElevenLabs weer bereikbaar is, klinkt ze weer zoals je gekozen hebt.
+- **ElevenLabs accepteert de sleutel niet:** de sleutel is verwijderd of verlopen. Maak bij ElevenLabs een nieuwe (zie de stappen hierboven) en koppel opnieuw. Mist de sleutel een recht, dan zegt de melding welk.
+- **De stem bestaat niet meer:** je hebt hem bij ElevenLabs verwijderd. Kies bij **Instellingen → ElevenLabs** een andere stem.
+- **ElevenLabs krijgt te veel verzoeken:** wacht even en probeer het opnieuw.
+
 ## Goed om te weten
 
 - Nova werkt het best op een Mac met een Apple-chip. Op een Windows-pc zonder goede videokaart denkt ze langzamer na. Op een Mac met een Intel-chip werkt het verstaan niet.

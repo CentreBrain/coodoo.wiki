@@ -43,6 +43,18 @@ The agents can look at and operate your app on the phone themselves: take a scre
 - **After every task the team walks through your app itself**, just like with a web app. Coodoo puts the newest version on the phone, or reloads it if it's already running. Then it opens the app, scrolls through the first screen and taps through the tabs at the bottom, with a screenshot of each screen. A crash, an empty screen or errors in the log go to the developer and the reviewer. If there's no phone the agents may use, Coodoo starts the virtual phone. If **Start and look at the app** is off in the autopilot settings, Coodoo skips this.
 - While an agent operates the phone, you see what it does at the top of the panel. **Stop** keeps every agent off the phone until you click **Allow again**.
 
+**When something goes wrong**
+
+If the check on the phone doesn't work, Coodoo skips it with a short reason in the log. The work always carries on.
+
+- **No phone available:** the virtual phone didn't start within 5 minutes, or your own phone is disconnected or its switch is off. Start the virtual phone in this panel, or switch **Coodoo may operate this phone** on again.
+- **You stopped Coodoo on the phone:** after **Stop**, Coodoo stops tapping and scrolling at once. Click **Allow again** to let the check run next time.
+- **The phone has another version of the app:** click **Remove old version and build again** (see below).
+- **Building took longer than 20 minutes:** Coodoo doesn't wait any longer. Look at **Output** to see where the build got stuck.
+- **The phone gave no answer:** each step on the phone may take a minute, the whole check 40 minutes. Then Coodoo stops. Restarting the virtual phone often helps.
+- **Coodoo couldn't be reached:** if Coodoo is closed while an agent uses the phone, or Coodoo gives no answer, the agent gets one short sentence, such as "Coodoo is not reachable. Is Coodoo still open?". It holds no address or key. The agent can try again later.
+- **Crashes of other apps** on your own phone never go into the report. Coodoo blanks out keys and passwords in your app's error messages.
+
 ## Building and starting your app
 
 Below the phone it says which kind of app Coodoo sees in your project and which phone it goes to. Click **Build and start**:
@@ -52,6 +64,8 @@ Below the phone it says which kind of app Coodoo sees in your project and which 
 - **Flutter**: with `flutter run`. **Reload** shows changes right away. Flutter has to be on your computer.
 - **Tauri v2**: with `tauri android dev`. Coodoo installs Rust and the Android NDK if they're missing.
 - **Android project**: Coodoo builds and installs the app with Gradle and opens it.
+
+**Installing Rust doesn't work?** Then **Output** says in one sentence what went wrong. Coodoo leaves no half-installed Rust behind and changes nothing on your computer. For **no connection** or **took too long**: check your internet or VPN and start the app again. For **a server error** or **a checksum that differs**: try again later. If **Rust's Android parts** couldn't be added, the same applies; the details are just above it in **Output**. If you installed Rust yourself (with rustup), Coodoo uses that one.
 
 With Expo, React Native and Tauri, the agents' changes show up by themselves. **Output** shows what happens during the build. If it doesn't work, it says why there. **Ask Coodoo** sends the message to the chat, so Coodoo helps you fix it.
 

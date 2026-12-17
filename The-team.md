@@ -46,6 +46,9 @@ Helper agents have fixed limits:
 - They **only read**: they can't change files or run commands.
 - **Explorers:** at most 3 at the same time and 10 per step. **Checkers:** at most 1 at the same time and 3 per step. If Claude asks for more, Coodoo refuses and Claude does it itself.
 - Only Coodoo's two kinds may start. A helper agent **can't start helper agents** of its own.
+- Coodoo chooses the **model** of a helper agent (or you do, see below). If Claude asks for another model for a helper agent, Coodoo refuses that helper agent.
+- If Claude lets a helper agent keep working in the background, it counts toward **at the same time** until it has really finished.
+- If Coodoo can't read Claude's request for a helper agent, Coodoo refuses that helper agent.
 - By default there are no helper agents for **development** and **design**.
 
 During a step, the agent card shows which helper agents are running, with their kind and model, what they're doing now, and how many of each kind have been used. In the **Run** window they appear indented under the agent: when they started, when they finished and their answer. A refused helper agent is there too, with the reason.
@@ -62,9 +65,9 @@ The **Helper agents** switch turns them off entirely; Claude then does everythin
 
 ### Helper agents with Codex
 
-At the top of the block you choose **Claude Code** or **Codex**: each has its own settings, with the same standard. Codex has four kinds of models, from heavy to light: **Astra**, **Sol**, **Terra** and **Luna**. **Automatic** puts an explorer on Luna and a checker one step lighter than Codex itself.
+At the top of the block you choose **Claude Code** or **Codex**: each has its own settings, with the same standard. Codex has four kinds of models, from heavy to light: **Astra**, **Sol**, **Terra** and **Luna**. **Automatic** puts an explorer on Luna and a checker one step lighter than Codex itself. If there's no model of that kind, Coodoo picks a lighter one, never one heavier than Codex's own. If there's no suitable model (for example because the list of models hasn't loaded yet), that kind of helper agent is off in that step. So a helper agent never ends up on Codex's heavy model by itself.
 
-Codex has helper agents of its own and switches them on by default, on its own heavy model. Coodoo switches them off in every step where you didn't choose helper agents.
+Codex has helper agents of its own and switches them on by default, on its own heavy model. Coodoo switches them off in every step where you didn't choose helper agents. Coodoo writes its helper agents as files in the project's own Codex folder and removes its old files there. Files that aren't Coodoo's stay.
 
 With Codex, Coodoo can enforce less than with Claude:
 

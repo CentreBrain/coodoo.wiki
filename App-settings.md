@@ -6,6 +6,7 @@ The settings for Coodoo itself, for all projects, are under the gear icon at the
 
 - **Language**: Nederlands or English. English by default; you can also switch it at the bottom right of the license screen.
 - **Light or dark**: **Light**, **Dark** (default) or **System** (follows your computer).
+- **Show performance**: CPU, memory and GPU use of Coodoo and the programs it started, in the status bar at the bottom. Click it to see the last ten minutes. Coodoo only measures while this is shown and stops a minute later. If Coodoo can't measure the GPU on your computer, it says "unknown on this system". Off by default.
 
 ### Windows
 
@@ -29,6 +30,13 @@ What belongs to one computer stays there: the project folder, the paths to Claud
 `coodoo-settings` must stay private. Coodoo checks that on every sync. If it was made public, Coodoo makes it private again right away and sends nothing until that worked. You then see a notice at this setting. **Sync now**, or **⌘⇧S** (Windows: **Ctrl+Shift+S**) anywhere in Coodoo, gets the newest settings straight away.
 
 For this your token needs access to **all repositories**, so it also covers `coodoo-settings`.
+
+**When something goes wrong**
+
+- **Public and can't be made private**: if your token lacks the permission to change visibility, for example, you see a notice with GitHub's reason. Coodoo then sends nothing, no vault and no statistics either, until you make the repository private again on GitHub. After that the notice goes away. Coodoo checks this right before every file it writes.
+- **Large file**: Coodoo fetches a file over 1 MB separately. Above 100 MB, or if it doesn't come in correctly, you get a notice and Coodoo leaves the file on GitHub as it is. It never reads it as empty, so it doesn't write over it either.
+- **Incomplete list**: if your repository has so many files that GitHub cuts the list short, Coodoo asks for it folder by folder. If that doesn't fully work either, the round stops with a notice and Coodoo deletes nothing.
+- **Another GitHub account**: if you log in with another account, Coodoo checks that account's `coodoo-settings` right away. Notices about the previous account's repository go away.
 
 ### Project folder
 
@@ -59,6 +67,8 @@ Your account, the kind of token and when it expires, and the **Permissions** it 
 
 Link your Bunny account to release to Bunny CDN with [Release](Release#bunny-cdn): app downloads or a website. Here you see your storage zones and the address they're online at.
 
+Coodoo only keeps the key once it could fetch your storage zones with it. If that fails, you see why (wrong key, no answer, offline) and nothing is kept. If only fetching the pull zones fails, your storage zones are there, with a message below them: after a release Coodoo then doesn't purge the cache. What happens during a release when something goes wrong is under Release, in **Bunny CDN**.
+
 ## ElevenLabs
 
 Link ElevenLabs to give [Nova](Nova) a human voice. Here you pick the voice and the model, and whether Nova uses ElevenLabs. How to link it is under [Nova](Nova#a-human-voice-with-elevenlabs).
@@ -87,9 +97,26 @@ The update downloads in the background, on Windows and on macOS. Click **Restart
 
 Coodoo for macOS is signed and checked by Apple (notarized), so macOS opens it without a warning. Had a version from before 1.26.0? Install the new version yourself once from the release page; after that, updating happens by itself. If updating on the Mac fails once, you see **Download** again.
 
+### What's new
+
+The first time Coodoo starts after an update, you see the **What's new** window: what changed since the version you had, in plain language. If you skipped updates, it shows the latest versions (at most 8). Once you close the window, it only comes back after the next update. After a new installation, or for a version without news, you don't see it.
+
+You can read it again at any time: on the start screen (no project open), click **What's new**. It lists every version up to the one you have now.
+
 ### Claude Code and Codex
 
 Coodoo also checks for new versions of the agents and lets you know. Click **Update**. You can't do this while the autopilot is running, so an agent doesn't change in the middle of its work.
+
+### When something goes wrong
+
+- **No connection to the update server**: check your internet or VPN. Coodoo looks again by itself, or click **Check again** in **About Coodoo and updates**.
+- **No release has been published yet** or **GitHub won't let Coodoo look for updates**: you don't have to do anything. Coodoo tries again later.
+- **Updating on the Mac fails**, or the signature of the new version doesn't match: click **Download** and install the new version yourself from the release page.
+- **Restarting to update didn't work**: click **Restart and update** once more.
+- **Updating an agent fails**: the message shows the last lines of the updater. If Coodoo can't find the agent anymore, install it again. After 5 minutes Coodoo stops an update that hangs; try again later.
+- **An agent is already being updated**: wait until that update is done, then click **Update** for the next one.
+
+Messages never show your tokens or the folder of your user account; you see that folder as `~`.
 
 ## Your data on this computer
 

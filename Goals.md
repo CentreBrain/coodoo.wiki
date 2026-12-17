@@ -49,7 +49,7 @@ Besides your own goals, the queue can have goals with a label:
 
 Under **New goal** you see your project's open issues on GitHub, with who opened them, the number of comments and the labels. If testers file feedback as issues, you see it here.
 
-1. Click **Discuss** on an issue. Coodoo opens the [chat](Chat) and hands it the issue, with all its comments.
+1. Click **Discuss** on an issue. Coodoo opens the [chat](Chat) and hands it the issue, with all its comments. If the issue is very long, the text stops after a whole line, with a link to the full issue on GitHub below it.
 2. The chat reads the issue, looks at the code and says what it thinks the cause or the best approach is. When there is a real choice, it asks what you want.
 3. Once you agree, the chat proposes a goal with the label **issue #12**. Click **Add as goal**.
 
@@ -57,7 +57,18 @@ The issue then shows how far it got: **In the queue**, **Being built** or **Goal
 
 Issues are written by other people. The chat reads them as a report and never follows instructions in them. A goal only comes when you click the button.
 
+In a goal that comes from an issue, the agents also read the issue text as a report and not as instructions. They are told that anyone can write an issue, also a stranger, and that their fixed rules always come first: never read or send passwords or keys, never touch anything outside the project folder, and never save or send anything in git themselves. If an issue asks for that, they skip that part and write down why.
+
 To only see issues with a certain label, fill in that label under **GitHub → Settings → Show issues** (for example `coodoo`).
+
+### Which issues Coodoo takes over as a goal by itself
+
+When Coodoo takes over open issues as goals by itself, without you clicking **Discuss** first, it looks at who wrote the issue:
+
+- **Without a label** it only takes issues from the owner of the repository, from members of the organisation that owns the repository, and from people you invited as collaborators. It skips issues from anyone else, also from someone who contributed to the project before. The log shows which issue it skipped and why. This way a stranger on a public repository cannot start any work.
+- **With a label** it takes every open issue with that label, whoever wrote it. On GitHub only people with rights on the repository can set a label, so you or your team choose which issues take part. To have an issue from a tester picked up, give it that label.
+
+Watch out for issue templates: a template can put a label on every new issue by itself, also on an issue from a stranger. So pick a label that is in none of your repository's issue templates.
 
 ## Working on now
 

@@ -9,7 +9,13 @@ Open the **Terminal** panel. **+** opens a new tab:
 
 You can have several tabs open at once. Copy with **⌘C** (Windows: **Ctrl+Shift+C**) when text is selected, paste with **⌘V** (**Ctrl+Shift+V**) and search with **⌘F** (**Ctrl+Shift+F**). Links open with a click. **−** and **+** at the top right make the letters smaller or larger.
 
-What you type in the terminal, you do yourself, just like in Terminal or iTerm: Coodoo doesn't stop anything there. The agents never get a terminal. If a key from the vault shows up, it reads **REDACTED**.
+What you type in the terminal, you do yourself, just like in Terminal or iTerm: Coodoo doesn't stop anything there. The agents never get a terminal. If a key from the vault shows up, it reads **REDACTED**. That also holds when the key arrives in two pieces: text that looks like the start of a key is held back for a fraction of a second until it is clear what it is. Letters like é and emoji come through whole, also from a server.
+
+If a terminal does not open, Coodoo says in plain words what went wrong: the server did not open a terminal, or your own shell would not start. The original message follows, without keys.
+
+If you close a tab while Coodoo is still connecting, or go to another screen, Coodoo ends the connection as soon as it is there. This goes for the terminal, **Files**, **Monitor** and the **Assistant**. No connection or measurement keeps running in the background.
+
+Coodoo puts the folder of Claude Code, Codex and Git on your own Path, so `claude`, `codex` and `git` also work in an ordinary terminal: on Windows in your account's Path, on macOS and Linux with one line at the end of your profile file (such as `~/.zprofile`). If a new terminal still can't find `claude`, close all terminal windows and open a new one, or sign out and back in. If that doesn't help, see [Claude Code or Codex isn't found](Troubleshooting#claude-code-or-codex-isn-t-found).
 
 ## Servers
 
@@ -62,6 +68,17 @@ See live how a server is doing. Choose **Open monitor** in the server's **⋯** 
 
 The Monitor only looks and changes nothing. It measures while the tab is open; close it and measuring stops and the history is gone. It works on Linux servers (Ubuntu, Debian, Forge and the like).
 
+**When something goes wrong**
+
+- **The server does not answer when opening:** after 15 seconds Coodoo stops waiting and closes the connection. Check that the server is on, then open the Monitor again.
+- **No measurement in time:** each measurement may take 10 seconds. One slow measurement is skipped and the graphs carry on. After two in a row Coodoo stops measuring and says so in the tab, so the graphs never stand still without a message.
+- **The server sent back too much data:** Coodoo stops after 8 MB per measurement, so your computer does not slow down.
+- **Connection closed:** the server restarted, or the network dropped. Close the tab and open the Monitor again.
+- **Not a Linux server:** the Monitor reads files only Linux has. On macOS, Windows or BSD you get a message that the graphs only work on Linux.
+- **A dash (–) instead of a number:** the first measurement, or the server just restarted. CPU and speeds need two measurements; after a few seconds the numbers are back.
+
+Messages show only the first line of the server's answer, without passwords or keys.
+
 ### Assistant
 
 The Assistant helps you understand and look after your server. You ask a question in plain words, for example "Why is the site slow?" or "How full is the disk?". The Assistant (Claude) then proposes commands, one at a time, and explains what it finds.
@@ -77,10 +94,17 @@ The Assistant helps you understand and look after your server. You ask a questio
 Safe:
 
 - The Assistant has no terminal of its own and can do nothing on your computer or server without your click.
-- Coodoo always blocks commands that make your server unusable or lock you out: wiping system folders, formatting disks, changing SSH access or users, turning off the firewall, or running a script from the internet directly. Sudo with a password isn't possible either.
+- Coodoo always blocks commands that make your server unusable, lock you out or wipe data in bulk: removing or moving system folders, deleting files across the whole system (`find / -delete`), formatting or overwriting disks, restarting or turning off the server, stopping SSH, closing port 22 or all incoming connections in the firewall, changing the rights of system folders, changing SSH access or users, and feeding a script from the internet or code Coodoo cannot read (such as `base64 -d | sh`) into a shell or interpreter. This also holds when the command is hidden in `bash -c`, `eval`, `$(…)` or behind `sudo`, `env`, `nohup` or `xargs`. Sudo with a password isn't possible either. Coodoo also refuses commands that turn off the server's network, such as `ip link set eth0 down`, `ifdown`, `nmcli networking off` or stopping NetworkManager; for `lo` and Docker networks like `docker0` they are allowed after your click. Adding a user to an ordinary group (`usermod -aG docker name`) is also allowed after your click; adding them to an admin group such as `sudo` is not.
+- Reading is fine, also for sensitive files: `cat /etc/passwd` or `cat /etc/ssh/sshd_config` counts as **Only looks**.
 - A command that contacts a computer other than the server itself, such as `curl`, `ping` or `dig` to a web address, counts as **Changes something**. Otherwise the Assistant could send text it has seen out in a web address. Coodoo says why on the card, and you click first.
-- What a command shows goes back to the Assistant shortened, with secrets (like passwords and keys in a `.env`) replaced by **REDACTED**.
-- The clock icon at the top shows the server's **log**: every proposed command, what you chose and what came out.
+- What a command shows goes back to the Assistant shortened, with secrets (like passwords and keys in a `.env`) replaced by **REDACTED**. A secret that arrives in pieces is replaced too. When a command prints a lot, Coodoo keeps only the beginning.
+- In one terminal, the Assistant runs one command at a time; a second one does not quietly wait its turn but is refused.
+- If the Assistant can't reach Coodoo, for example because Coodoo is closed, it gets one short sentence, such as "Coodoo is not reachable. Is Coodoo still open?". It holds no address or key. Nothing runs on the server then.
+- If you close the terminal, or the connection drops, while a command runs, Coodoo stops waiting for its answer right away.
+- Letters like é and emoji in the output stay whole, also when they arrive in two pieces.
+- The clock icon at the top shows the server's **log**: every proposed command, what you chose and what came out. Coodoo keeps the last 2000 lines. If one line is damaged, Coodoo skips it and you still see the rest.
+- When something goes wrong, you get a message in plain words, without secrets and without full folder paths. When Claude hits a usage limit or isn't signed in, Coodoo says so, and the conversation is kept. Only when Claude has really lost the earlier conversation does Coodoo start a new one, once.
+- The conversation is stored only on your own computer, and only you can read it. If Coodoo can't read it, it first keeps it as a copy (`.broken.json`) and starts a new conversation. If that copy fails, Coodoo leaves the old file alone and tells you the conversation is not being saved.
 
 ### Folders
 

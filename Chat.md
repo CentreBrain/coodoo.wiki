@@ -16,7 +16,11 @@ The chat can read your code but **can't change anything**. It's set to **Read on
 3. Taking too long? Click **Stop**.
 4. With **New conversation** you start over.
 
-Each project has one conversation per agent. Coodoo remembers it, even after you quit.
+Each project has one conversation per agent. Coodoo remembers it, even after you quit. The conversation is stored only on your own computer, in Coodoo's own folder and not in your project. Coodoo keeps the last 500 messages. The agent still knows about earlier questions, even when they are no longer on screen.
+
+- **Secrets stay out.** If you accidentally paste a key or password that Coodoo knows into the chat, Coodoo replaces it with a placeholder. That happens before it is saved, shown on your screen or phone, or sent to Claude or Codex. Keys for your app go in **App settings**.
+- **Something went wrong?** You see a short message in plain words under your question, for example that the agent is not signed in or has reached its limit. You can ask a new question right after. After **Stop**, no half answer is left behind.
+- **Coodoo couldn't read an old conversation?** Then the chat starts over. Coodoo keeps the old file as a copy; it is not overwritten.
 
 ## Showing a screenshot
 
@@ -36,6 +40,15 @@ When the chat turns it into a goal, the image goes along: the agents see it at e
 
 > **Note:** the first time, macOS asks for permission for **Screen Recording**. Coodoo explains where to give it. After that, Coodoo has to restart once.
 
+**When something goes wrong**
+
+- **You can't choose a shortcut:** another program already uses those keys, or the combination doesn't exist. Choose another one. Your old shortcut keeps working until a new one succeeds.
+- **You close the frozen screen yourself (for example with Alt+F4):** the capture stops. Coodoo comes back and you can start a new one right away.
+- **Coodoo could not freeze the screen:** try again. Your windows come back in this case too.
+- **The frame falls outside the screen:** Coodoo only takes the part that is on the screen. If the frame is completely outside it, no drawing window opens. Drag a new frame.
+- **The disk is full or Coodoo is not allowed to write there:** the message says which of the two. Free up space, or choose another folder when you **Save**. Your folders and user name are never in the message.
+- **The screenshot is no longer there:** take a new one. A screenshot you didn't send to the chat is deleted as soon as you close the drawing window, or otherwise at the next start.
+
 ## Talking instead of typing
 
 Click the **microphone** next to the text box and talk. Click again to stop: your text appears in the text box, so you can read it over or change it before you send it. **Esc** throws a recording away.
@@ -46,6 +59,16 @@ Click the **microphone** next to the text box and talk. Click again to stop: you
 - A recording stops by itself after five minutes.
 - On a Mac, macOS asks the first time whether Coodoo may use the microphone. If you said no, turn it on in **System Settings → Privacy & Security → Microphone**. On Windows it's under **Settings → Privacy & security → Microphone**.
 - On a Mac with an Intel chip, Coodoo's speech recognition doesn't work. Use macOS dictation there: click in the text box and press the **Fn** key twice.
+
+**When something goes wrong**
+
+- **The speech model download stopped or didn't match:** Coodoo always removes a half or damaged download. Click the microphone and then **Try again**. Files that already came in correctly aren't fetched again. If nothing arrives for a minute, the download stops by itself; check your internet and try again.
+- **Not enough disk space:** the message says how much is needed (about 250 MB). Free up some space and click **Try again**.
+- **Turning it into text took too long:** if the speech recognition doesn't respond for two minutes, Coodoo stops it and shows a message. That recording is lost; record it again. The next recording starts the speech recognition again.
+- **The speech model couldn't be loaded:** try again. Coodoo then first checks every file of the model and fetches a damaged file again.
+- **Coodoo isn't allowed to use the microphone:** turn it on in **System Settings → Privacy & Security → Microphone** (Mac) or **Settings → Privacy & security → Microphone** (Windows). If there's no microphone, or another program is using it, the message says so.
+- **A Mac with an Intel chip:** the button explains how to use macOS dictation (press **Fn** twice). Coodoo downloads nothing there.
+- **No text appears:** if the recording was silent or very short (under a third of a second), Coodoo doesn't turn it into text. That way you don't get made-up sentences. Speak a little closer to the microphone and try again.
 
 ## From idea to goal
 

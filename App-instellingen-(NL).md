@@ -6,6 +6,7 @@ De instellingen voor Coodoo zelf, voor alle projecten, vind je onder het tandwie
 
 - **Taal**: Nederlands of English. Standaard Engels; je kunt hem ook rechtsonder op het licentiescherm wisselen.
 - **Licht of donker**: **Licht**, **Donker** (standaard) of **Systeem** (volgt je computer).
+- **Prestaties tonen**: het gebruik van processor, geheugen en GPU door Coodoo en de programma's die het startte, onderin in de statusbalk. Klik erop voor de laatste tien minuten. Coodoo meet alleen zolang dit zichtbaar is en stopt een minuut later. Kan Coodoo de GPU op je computer niet meten, dan staat er "onbekend op dit systeem". Staat standaard uit.
 
 ### Vensters
 
@@ -29,6 +30,13 @@ Wat bij één computer hoort, blijft daar: de projectmap, de paden naar Claude C
 `coodoo-settings` moet privé blijven. Coodoo controleert dat bij elke synchronisatie. Is hij openbaar gemaakt, dan maakt Coodoo hem meteen weer privé en stuurt hij niets tot dat gelukt is. Je ziet dan een melding bij deze instelling. Met **Nu synchroniseren**, of overal in Coodoo met **⌘⇧S** (Windows: **Ctrl+Shift+S**), haal je meteen de nieuwste instellingen op.
 
 Je token heeft hiervoor toegang tot **alle repositories** nodig, zodat het ook voor `coodoo-settings` geldt.
+
+**Als iets niet lukt**
+
+- **Openbaar en niet privé te maken**: mist je token bijvoorbeeld de permissie om de zichtbaarheid te wijzigen, dan zie je een melding met de reden van GitHub. Coodoo stuurt dan niets, ook geen kluis of statistieken, tot je de repository op GitHub zelf weer privé zet. Daarna verdwijnt de melding. Coodoo controleert dit vlak voor elk bestand dat hij wegschrijft.
+- **Groot bestand**: een bestand boven 1 MB haalt Coodoo apart op. Boven 100 MB, of als het niet goed binnenkomt, krijg je een melding en laat Coodoo het bestand op GitHub staan. Hij leest het nooit als leeg en schrijft er dus ook niet overheen.
+- **Onvolledige lijst**: heeft je repository zoveel bestanden dat GitHub de lijst afkapt, dan vraagt Coodoo hem per map op. Lukt ook dat niet helemaal, dan stopt de ronde met een melding en verwijdert Coodoo niets.
+- **Ander GitHub-account**: log je in met een ander account, dan controleert Coodoo meteen de `coodoo-settings` van dat account. Meldingen over de repository van het vorige account verdwijnen.
 
 ### Projectmap
 
@@ -59,6 +67,8 @@ Je account, het soort token en wanneer het verloopt, en de **Permissies** die he
 
 Koppel je Bunny-account om met [Release](Release-(NL)#bunny-cdn) naar Bunny CDN uit te brengen: app-downloads of een website. Je ziet hier je storage zones en op welk adres ze online staan.
 
+Coodoo bewaart de sleutel pas als het je storage zones ermee kon ophalen. Lukt dat niet, dan zie je waarom (verkeerde sleutel, geen antwoord, offline) en blijft er niets bewaard. Lukt alleen het ophalen van de pull zones niet, dan staan je storage zones er wel, met een melding eronder: na een release leegt Coodoo de cache dan niet. Wat er bij een release gebeurt als iets niet lukt, staat bij Release onder **Bunny CDN**.
+
 ## ElevenLabs
 
 Koppel ElevenLabs om [Nova](Nova-(NL)) een menselijke stem te geven. Je kiest hier de stem en het model, en of Nova ElevenLabs gebruikt. Hoe je koppelt, staat bij [Nova](Nova-(NL)#een-menselijke-stem-met-elevenlabs).
@@ -87,9 +97,26 @@ De update wordt op de achtergrond gedownload, op Windows en op macOS. Klik op **
 
 Coodoo voor macOS is ondertekend en door Apple gecontroleerd (genotariseerd), dus macOS opent hem zonder waarschuwing. Had je een versie van vóór 1.26.0? Installeer de nieuwe versie dan één keer zelf vanaf de releasepagina; daarna gaat bijwerken vanzelf. Lukt het bijwerken op de Mac een keer niet, dan zie je weer **Downloaden**.
 
+### Wat is er nieuw
+
+De eerste keer dat Coodoo na een update start, zie je het venster **Wat is er nieuw**: wat er veranderd is sinds de versie die je had, in gewone taal. Sloeg je updates over, dan staan de laatste versies (hooguit 8) erin. Sluit je het venster, dan komt het pas bij de volgende update terug. Na een nieuwe installatie of bij een versie zonder nieuws zie je het niet.
+
+Later teruglezen kan altijd: klik op het startscherm (geen project open) op **Wat is er nieuw**. Daar staan alle versies tot en met de versie die je nu hebt.
+
 ### Claude Code en Codex
 
 Coodoo kijkt ook of er nieuwe versies van de agents zijn en meldt dat. Klik op **Bijwerken**. Terwijl de autopilot draait kan dat niet, zodat een agent niet midden in zijn werk verandert.
+
+### Als iets niet lukt
+
+- **Geen verbinding met de updateserver**: controleer je internet of VPN. Coodoo kijkt vanzelf opnieuw, of klik in **Over Coodoo en updates** op **Opnieuw controleren**.
+- **Er is nog geen release gepubliceerd** of **GitHub laat Coodoo even niet zoeken**: je hoeft niets te doen. Coodoo probeert het later opnieuw.
+- **Lukt bijwerken op de Mac niet**, of klopt de handtekening van de nieuwe versie niet: klik op **Downloaden** en installeer de nieuwe versie zelf vanaf de releasepagina.
+- **Herstarten om bij te werken lukte niet**: klik nog een keer op **Herstarten en bijwerken**.
+- **Een agent bijwerken mislukt**: de melding noemt de laatste regels van het updateprogramma. Vindt Coodoo de agent niet meer, installeer hem dan opnieuw. Na 5 minuten stopt Coodoo een update die blijft hangen; probeer het later opnieuw.
+- **Er wordt al een agent bijgewerkt**: wacht tot die update klaar is en klik dan op **Bijwerken** bij de volgende.
+
+Meldingen tonen nooit je tokens of de map van je gebruikersaccount; die zie je als `~`.
 
 ## Je gegevens op deze computer
 

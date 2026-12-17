@@ -23,7 +23,7 @@ When two or more commands wait under **Coodoo needs you**, a light agent looks t
 
 - **In order, numbered.** The commands are in the order they must run, for example installing first and then updating the database. Each one says why in one sentence.
 - **Run all** runs them one by one, in that order. If one fails, Coodoo stops there and shows which one it was. The commands after it don't run then.
-- **Probably not needed any more.** Commands that were already done, are duplicates or became unnecessary through later work are listed apart at the bottom, with the reason. They only go away when you click **Skip** or **Skip all**: the agent can be wrong.
+- **Probably not needed any more.** Commands that were already done, are duplicates or became unnecessary through later work are listed apart at the bottom, with the reason. They only go away when you click **Skip** or **Skip all**: the agent can be wrong. Unless the agent explicitly marks a command as unnecessary, it stays with the commands that are needed.
 - When a new command comes in, Coodoo looks the list over again. With **Look again** you do that yourself.
 
 ## When the work waits for a command

@@ -43,6 +43,16 @@ Elke repository begint met **100** punten. Er gaat af voor wat hem kwetsbaar maa
 
 Onder elke repository staat waarom de score is wat hij is.
 
+- Een melding waarvan GitHub de ernst niet doorgeeft, telt als **ernstig**. Zo lijkt een repository nooit gezond door een melding die Coodoo niet kon inschatten.
+- Een **lege repository** (er is nog niets gepusht) krijgt **Nog leeg** als reden en verliest geen punten.
+- **Onbekend** betekent dat Coodoo niet kon lezen of Dependabot aanstaat, of dat Dependabot aanstaat maar de meldingen niet te lezen waren. Coodoo geeft dan geen score, want een 100 zou ten onrechte gezond lijken. De reden staat bij de repository.
+
+## Als iets niet lukt
+
+- Foutmeldingen staan in gewone taal, bijvoorbeeld dat GitHub niet bereikbaar is of dat je token geen toegang heeft. Een token of ander geheim in een antwoord van GitHub haalt Coodoo eruit voordat je het ziet.
+- Kon Coodoo de hoofdbranch niet lezen omdat je token er geen toegang toe heeft, dan staat dat als melding bij de repository. De score laat de bescherming van de branch dan weg.
+- Lukt het ophalen van de lijst niet, dan zie je de laatst bekende lijst met het tijdstip waarop die gecontroleerd is, en een melding. De volgende keer probeert Coodoo het meteen opnieuw.
+
 ## Dependabot uit is een fout
 
 Staan de **Dependabot-meldingen** uit, dan hoor je niets over bekende lekken in de packages die je project gebruikt. Coodoo markeert die repository daarom rood met **Dependabot uit**, en de score is dan hoogstens 40.
@@ -50,6 +60,13 @@ Staan de **Dependabot-meldingen** uit, dan hoor je niets over bekende lekken in 
 Klik op **Dependabot aanzetten** bij de repository, of bovenaan op **Dependabot aanzetten bij alle …** om het overal in één keer aan te zetten. Coodoo leest de repository daarna meteen opnieuw.
 
 Daarvoor heeft je token de permissie **Administration (lezen en schrijven)** nodig; een nieuw token van Coodoo heeft die al. Dependabot weer uitzetten doet Coodoo nooit; dat kan alleen op GitHub zelf.
+
+Lukt het aanzetten niet, dan zegt Coodoo waarom:
+
+- je token mist de permissie **Administration**;
+- de repository is van een andere eigenaar, zoals een organisatie: die heeft een eigen token nodig bij **Accounts → GitHub → Organisaties**;
+- de repository is niet gevonden, of je token heeft er geen toegang toe;
+- bij **Automatische beveiligingsupdates**: zet eerst de Dependabot-meldingen aan.
 
 ## Meldingen oplossen
 
@@ -64,4 +81,4 @@ Bij **Automatische beveiligingsupdates** zet je GitHubs eigen beveiligingsupdate
 - **Meldingen** opent de beveiligingsmeldingen van die repository op GitHub.
 - **Openen** opent de repository als project in Coodoo, als je hem al hebt toegevoegd.
 - **Zoek een repository** en **Alleen met problemen** maken een lange lijst korter.
-- **Opnieuw controleren** leest alles opnieuw bij GitHub. Anders gebruikt Coodoo vijf minuten lang wat het al wist.
+- **Opnieuw controleren** leest alles opnieuw bij GitHub. Anders gebruikt Coodoo vijf minuten lang wat het al wist. Loopt er al een controle, dan wacht Coodoo daarop in plaats van alles twee keer te lezen. Na het wisselen van token leest Coodoo alles opnieuw met het nieuwe token.

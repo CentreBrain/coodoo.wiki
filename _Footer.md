@@ -1,1 +1,1 @@
-Coodoo 1.63.2 · © 2026 CentreBrain · [Download](https://github.com/CentreBrain/coodoo/releases/latest)
+Coodoo 1.64.0 · © 2026 CentreBrain · [Download](https://github.com/CentreBrain/coodoo/releases/latest)

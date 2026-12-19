@@ -101,3 +101,12 @@ Gevolg bij het mergen: merge je B, dan gaat A automatisch mee. Zie [Merge](GitHu
 Botst een eerder doel met ander werk, dan slaat Coodoo het over en meldt dat in het logboek.
 
 Heeft het team na een doel nog een opdracht voor je klaargezet, dan zie je dat meteen. Bovenaan het venster **Doelen** staat een geel blok **Coodoo heeft je nodig**, met de kaart om de opdracht te laten uitvoeren. Het Doelen-icoon krijgt een gele teller, het projectoverzicht een gele balk, en je krijgt een melding. Is de opdracht gelukt of klik je op **Niet nodig**, dan verdwijnt het blok. Zie [Opdrachten](Opdrachten-(NL)).
+
+## Op al je computers
+
+Je doelen gaan mee naar je andere computers, via je privé-repository `coodoo-settings` op GitHub (zie [Op al je computers](App-instellingen-(NL)#op-al-je-computers)). Open je het project op een andere computer, dan staan de doelen daar ook: in de wachtrij, nu bezig en in de geschiedenis. Per doel wint de nieuwste wijziging, en een verwijderd doel verdwijnt ook op je andere computers.
+
+- **Loopt op een andere computer**: zie je bij een doel het label *loopt op …*, dan werkt die computer eraan. Hier start het niet, zodat twee computers nooit aan hetzelfde doel werken.
+- **Hier verder**: moet je wisselen terwijl een doel nog loopt, stop dan eerst de autopilot op de oude computer. Staat die al uit, klap het doel dan open en klik op **Hier verder**. Werk dat op de oude computer nog niet naar GitHub was gepusht, komt niet mee; het doel begint dan hier opnieuw met dat deel.
+- Wat bij één computer hoort, blijft daar: de gesprekken van de agents, screenshots bij een doel en opdrachten die op jou wachten.
+- Sleutels die Coodoo kent, gaan nooit mee: daar staat `REDACTED`.

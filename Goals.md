@@ -101,3 +101,12 @@ What this means when merging: if you merge B, A comes along automatically. See [
 If an earlier goal clashes with other work, Coodoo skips it and says so in the log.
 
 When the team left a command for you after a goal, you see it straight away. A yellow **Coodoo needs you** block appears at the top of the **Goals** window, with the card to have the command run. The Goals icon gets a yellow counter, the project overview a yellow bar, and you get a notification. Once the command succeeded or you click **Not needed**, the block goes away. See [Commands](Commands).
+
+## On all your computers
+
+Your goals come along to your other computers, through your private repository `coodoo-settings` on GitHub (see [On all your computers](App-settings#on-all-your-computers)). When you open the project on another computer, the goals are there too: in the queue, working on now and in the history. Per goal the newest change wins, and a removed goal disappears on your other computers too.
+
+- **Running on another computer**: when a goal has the label *running on …*, that computer is working on it. It does not start here, so two computers never work on the same goal.
+- **Continue here**: if you have to switch while a goal is still running, first stop the autopilot on the old computer. If that one is already off, open the goal and click **Continue here**. Work on the old computer that was not pushed to GitHub yet does not come along; the goal then starts that part again here.
+- What belongs to one computer stays there: the agents' conversations, screenshots with a goal and commands waiting for you.
+- Keys Coodoo knows never come along: they show as `REDACTED`.

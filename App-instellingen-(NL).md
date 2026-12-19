@@ -22,6 +22,7 @@ Coodoo bewaart je instellingen in je eigen **privé**-repository `coodoo-setting
 
 - `settings/global/settings.json`: de instellingen van de app, zoals modellen, denkniveau, context, thema, taal en meldingen.
 - `settings/<eigenaar>/<repo>/settings.json`: de instellingen van een project, zoals rollen, fases, release en MCP-servers. Geheime waarden staan daar niet in.
+- `settings/<eigenaar>/<repo>/goals.json`: de [doelen](Doelen-(NL)#op-al-je-computers) van het project.
 - `settings/<eigenaar>/<repo>/vault.enc`: de [gedeelde kluis](Projectkluis-(NL)#op-meer-computers) van het project, versleuteld.
 - `settings/global/vault.enc`: je Cloudflare-, Bunny- en ElevenLabs-sleutels, versleuteld (zie [Delen met anderen](Je-app-starten-(NL)) en [Nova](Nova-(NL))).
 

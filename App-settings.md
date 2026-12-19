@@ -22,6 +22,7 @@ Coodoo keeps your settings in your own **private** repository `coodoo-settings` 
 
 - `settings/global/settings.json`: the app's settings, such as models, effort, context, theme, language and notifications.
 - `settings/<owner>/<repo>/settings.json`: a project's settings, such as roles, phases, release and MCP servers. Secret values are not in it.
+- `settings/<owner>/<repo>/goals.json`: the project's [goals](Goals#on-all-your-computers).
 - `settings/<owner>/<repo>/vault.enc`: the project's [shared vault](Project-vault#on-more-computers), encrypted.
 - `settings/global/vault.enc`: your Cloudflare, Bunny and ElevenLabs keys, encrypted (see [Sharing with others](Starting-your-app) and [Nova](Nova)).
 

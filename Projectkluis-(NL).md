@@ -14,7 +14,9 @@ Met **Vervangen** zet je er een nieuwe waarde in, met **Verwijderen** haal je he
 - Je ziet de waarde na het opslaan **nooit meer terug**, ook niet in Coodoo.
 - De agents krijgen de waarden nooit. Een sleutel die je aan een MCP-server of aan je app koppelt, krijgt alleen die server of app, bij het starten.
 - Waar een waarde toch in tekst zou opduiken (een logboek, een foutmelding), staat `REDACTED`.
-- Een commit met een kluiswaarde erin wordt geweigerd; zie [Failsafes](Failsafes-(NL)).
+- Een gewoon woord of getal in de kluis, zoals een mapnaam `uploads` of een grootte `100000`, ziet Coodoo niet als sleutel. Dat woord blijft dus gewoon leesbaar, en code met `upload` erin wordt niet tegengehouden.
+- Een commit met een kluiswaarde **van dit project** erin wordt geweigerd; zie [Failsafes](Failsafes-(NL)). Sleutels uit de kluis van een ander project tellen daarbij niet mee.
+- Elk project heeft zijn eigen kluis. Een agent die aan het ene project werkt, kan de map van een ander project en de gegevens van Coodoo zelf niet lezen (op Mac en Linux, met Claude Code).
 
 ## Waar je de kluis gebruikt
 

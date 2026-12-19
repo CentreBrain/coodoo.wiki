@@ -14,7 +14,9 @@ The project vault holds keys that Coodoo needs, like a token for releases, acces
 - Once saved, you **never see the value again**, not even in Coodoo.
 - The agents never get the values. A key you link to an MCP server or to your app goes only to that server or app, when it starts.
 - If a value would still show up in text (a log, an error message), you see `REDACTED` instead.
-- A commit that contains a vault value is refused; see [Failsafes](Failsafes).
+- An ordinary word or number in the vault, such as a folder name `uploads` or a size `100000`, is not treated as a key. That word stays readable, and code containing `upload` is not stopped.
+- A commit that contains a vault value **of this project** is refused; see [Failsafes](Failsafes). Keys from another project's vault don't count there.
+- Every project has its own vault. An agent working on one project cannot read another project's folder or Coodoo's own data (on Mac and Linux, with Claude Code).
 
 ## Where you use the vault
 

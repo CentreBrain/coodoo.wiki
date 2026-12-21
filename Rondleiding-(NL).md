@@ -40,6 +40,7 @@ Links, rechts en linksonder staan knoppen die een venster openen. Sommige openen
 | **Autopilot-instellingen** | paneel | Fases, autonomie en versies; zie [Autopilot-instellingen](Autopilot-instellingen-(NL)) |
 | **MCP** | paneel | Extra gereedschap voor de agents; zie [Plugins en MCP](Plugins-en-MCP-(NL)) |
 | **Plugins** | paneel | Vaardigheden per agent; zie [Plugins en MCP](Plugins-en-MCP-(NL)) |
+| **API-docs** | paneel | Welke API-docs dit project gebruikt; zie [API-docs](API-docs-(NL)) |
 | **Benodigdheden** | paneel | Node.js, Python en Java; zie [Benodigdheden](Benodigdheden-(NL)) |
 | **Projectkluis** | paneel | Versleutelde sleutels; zie [Projectkluis](Projectkluis-(NL)) |
 

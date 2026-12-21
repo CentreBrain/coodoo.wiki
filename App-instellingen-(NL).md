@@ -24,7 +24,7 @@ Coodoo bewaart je instellingen in je eigen **privé**-repository `coodoo-setting
 - `settings/<eigenaar>/<repo>/settings.json`: de instellingen van een project, zoals rollen, fases, release en MCP-servers. Geheime waarden staan daar niet in.
 - `settings/<eigenaar>/<repo>/goals.json`: de [doelen](Doelen-(NL)#op-al-je-computers) van het project.
 - `settings/<eigenaar>/<repo>/vault.enc`: de [gedeelde kluis](Projectkluis-(NL)#op-meer-computers) van het project, versleuteld.
-- `settings/global/vault.enc`: je Cloudflare-, Bunny- en ElevenLabs-sleutels, versleuteld (zie [Delen met anderen](Je-app-starten-(NL)) en [Nova](Nova-(NL))).
+- `settings/global/vault.enc`: je Cloudflare-, Bunny- en ElevenLabs-sleutels en de sleutels van je API-docs, versleuteld (zie [Delen met anderen](Je-app-starten-(NL)), [Nova](Nova-(NL)) en [API-docs](API-docs-(NL))).
 
 Wat bij één computer hoort, blijft daar: de projectmap, de paden naar Claude Code en Codex, poorten en je eigen diensten. De flow staat in het project zelf. Pas je op twee computers verschillende instellingen aan, dan wint per instelling de nieuwste.
 
@@ -63,6 +63,10 @@ Per agent (Claude Code en Codex):
 ## GitHub
 
 Je account, het soort token en wanneer het verloopt, en de **Permissies** die het heeft. Beheren doe je bij **Accounts**; **Afmelden** koppelt GitHub los.
+
+## API-docs
+
+De lijst met API-docs voor al je projecten. Je voegt ze hier één keer toe en zet ze per project aan. Zie [API-docs](API-docs-(NL)).
 
 ## Bunny
 

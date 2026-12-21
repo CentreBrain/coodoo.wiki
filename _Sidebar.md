@@ -37,6 +37,7 @@
 
 - [Requirements](Requirements)
 - [Plugins and MCP](Plugins-and-MCP)
+- [API docs](API-docs)
 - [Project vault](Project-vault)
 - [Your app's settings](Your-app's-settings)
 - [Services](Services)
@@ -97,6 +98,7 @@
 
 - [Benodigdheden](Benodigdheden-(NL))
 - [Plugins en MCP](Plugins-en-MCP-(NL))
+- [API-docs](API-docs-(NL))
 - [Projectkluis](Projectkluis-(NL))
 - [Instellingen van je app](Instellingen-van-je-app-(NL))
 - [Services](Services-(NL))

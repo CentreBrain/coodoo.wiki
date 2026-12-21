@@ -24,7 +24,7 @@ Coodoo keeps your settings in your own **private** repository `coodoo-settings` 
 - `settings/<owner>/<repo>/settings.json`: a project's settings, such as roles, phases, release and MCP servers. Secret values are not in it.
 - `settings/<owner>/<repo>/goals.json`: the project's [goals](Goals#on-all-your-computers).
 - `settings/<owner>/<repo>/vault.enc`: the project's [shared vault](Project-vault#on-more-computers), encrypted.
-- `settings/global/vault.enc`: your Cloudflare, Bunny and ElevenLabs keys, encrypted (see [Sharing with others](Starting-your-app) and [Nova](Nova)).
+- `settings/global/vault.enc`: your Cloudflare, Bunny and ElevenLabs keys and the keys of your API docs, encrypted (see [Sharing with others](Starting-your-app), [Nova](Nova) and [API docs](API-docs)).
 
 What belongs to one computer stays there: the project folder, the paths to Claude Code and Codex, ports and your own services. The flow is kept in the project itself. If you change different settings on two computers, the newest one wins per setting.
 
@@ -63,6 +63,10 @@ For each agent (Claude Code and Codex):
 ## GitHub
 
 Your account, the kind of token and when it expires, and the **Permissions** it has. You manage it under **Accounts**; **Sign out** disconnects GitHub.
+
+## API docs
+
+The list of API docs for all your projects. Add them here once and switch them on per project. See [API docs](API-docs).
 
 ## Bunny
 

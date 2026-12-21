@@ -40,6 +40,7 @@ On the left, the right and the bottom left are buttons that open a window. Some 
 | **Autopilot settings** | panel | Phases, autonomy and versions; see [Autopilot settings](Autopilot-settings) |
 | **MCP** | panel | Extra tools for the agents; see [Plugins and MCP](Plugins-and-MCP) |
 | **Plugins** | panel | Skills per agent; see [Plugins and MCP](Plugins-and-MCP) |
+| **API docs** | panel | Which API docs this project uses; see [API docs](API-docs) |
 | **Requirements** | panel | Node.js, Python and Java; see [Requirements](Requirements) |
 | **Project vault** | panel | Encrypted keys; see [Project vault](Project-vault) |
 

@@ -24,6 +24,14 @@ De autopilot start alleen als er een doel in de wachtrij staat. Maak een doel in
 
 Je ziet het bovenin bij het verbruik. Coodoo wacht dan, of laat de andere agent het overnemen als **Terugvallen** aan staat. Klik op het verbruik om te zien wanneer de reset is. Zie [Verbruik van je abonnementen](Statistieken-en-verbruik-(NL)#verbruik-van-je-abonnementen).
 
+## Het filter van Codex houdt een stap tegen
+
+OpenAI en Anthropic controleren automatisch wat er naar hun modellen gaat. Zo'n filter vergist zich soms, bijvoorbeeld bij een review van code voor inloggen of beveiliging. Er is dan niets mis met je project.
+
+- Had de review zijn oordeel al opgeschreven, dan gebruikt Coodoo dat.
+- Anders probeert Coodoo het opnieuw in een nieuw gesprek.
+- Weigert het filter twee keer, dan neemt de andere agent de stap over, als je dat bij [Autopilot-instellingen](Autopilot-instellingen-(NL)) toestaat.
+
 ## Een stap duurt heel lang
 
 Bij grote taken kan een stap een half uur of langer duren. Na de **Time-out per stap** (standaard 45 minuten) breekt Coodoo hem af en probeert het opnieuw. Wil je ingrijpen, gebruik dan **Pauzeren**.

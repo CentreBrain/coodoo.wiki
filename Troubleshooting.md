@@ -24,6 +24,14 @@ The autopilot only starts when there's a goal in the queue. Make a goal in the [
 
 You can see this in the usage at the top. Coodoo then waits, or lets the other agent take over if **Fallback** is on. Click the usage to see when the limit resets. See [Usage of your subscriptions](Statistics-and-usage#usage-of-your-subscriptions).
 
+## Codex's filter stops a step
+
+OpenAI and Anthropic automatically check what goes to their models. Such a filter is sometimes wrong, for example when reviewing code for signing in or security. Nothing is wrong with your project then.
+
+- If the review had already written down its verdict, Coodoo uses that.
+- Otherwise Coodoo tries again in a new conversation.
+- If the filter refuses twice, the other agent takes over the step, if you allow that in [Autopilot settings](Autopilot-settings).
+
 ## A step takes a very long time
 
 With big tasks, a step can take half an hour or longer. After the **Time limit per step** (default 45 minutes), Coodoo stops it and tries again. If you want to step in, use **Pause**.

@@ -63,6 +63,21 @@ In elk balkje staat een **streep**: waar je verbruik nu zou zijn als je het geli
 
 ### Binnen het tempo blijven
 
-Onderin **Verbruik van je abonnementen** zet je **Binnen het tempo blijven** aan met **5u** (het blok van 5 uur), **7d** (de week), of allebei. Komt een agent die je project gebruikt boven de streep, dan pauzeert de autopilot. De lopende stap gaat bij hervatten verder waar hij was. Zodra het verbruik weer onder de streep zit (de streep schuift mee met de tijd), of het blok of de week opnieuw begint, gaat de autopilot vanzelf verder. Op het dashboard van het project zie je waarom hij gepauzeerd is. De instelling gaat via `coodoo-settings` mee naar je andere computers.
+In **Verbruik van je abonnementen** kies je **per agent** bij **Binnen tempo** voor **5u** (het blok van 5 uur), **7d** (de week), of allebei. Zo kun je het voor Codex aanzetten en voor Claude uit laten. Heeft je abonnement geen blok van 5 uur, dan zie je alleen **7d**. Komt een agent waarvoor het aanstaat en die je project gebruikt boven de streep, dan pauzeert de autopilot. De lopende stap gaat bij hervatten verder waar hij was. Zodra het verbruik weer onder de streep zit (de streep schuift mee met de tijd), of het blok of de week opnieuw begint, gaat de autopilot vanzelf verder. Op het dashboard van het project zie je waarom hij gepauzeerd is. De instelling gaat via `coodoo-settings` mee naar je andere computers.
+
+### Een reset gebruiken
+
+Soms krijg je van Codex of Claude een **reset** cadeau: daarmee vul je je tegoed in één keer weer aan.
+
+**Codex.** Je ziet hoeveel resets je hebt en wanneer de eerste vervalt. Klik op **Gebruiken**; Coodoo vraagt dan of je het zeker weet. Een gebruikte reset krijg je niet terug, en je week kan daarna op een andere dag opnieuw beginnen.
+
+Coodoo weigert een reset die je niet nodig hebt:
+
+- zolang elke limiet van je abonnement onder de 80% zit (heb je alleen een weeklimiet, dan telt alleen de week);
+- als het volle blok binnen een half uur, of de volle week binnen 6 uur, vanzelf opnieuw begint.
+
+Vlak voor het toepassen haalt Coodoo je verbruik nog een keer op. De autopilot en de agents gebruiken nooit zelf een reset.
+
+**Claude.** Coodoo kan het aantal resets bij Claude nog niet ophalen. Met **Openen** ga je naar de pagina op claude.ai waar je ze ziet en gebruikt.
 
 > **Tip:** Zit een agent aan zijn limiet, dan wacht de autopilot of laat hij de andere agent het overnemen (bij **Terugvallen**). Zie [Autopilot](De-autopilot-(NL)#als-een-agent-niet-wil).

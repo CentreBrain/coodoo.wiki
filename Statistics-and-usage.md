@@ -63,6 +63,21 @@ Every bar has a **line**: where your usage would be now if you spread it evenly 
 
 ### Stay within the pace
 
-At the bottom of **Usage of your subscriptions** you turn on **Stay within the pace** with **5u** (the 5-hour block), **7d** (the week), or both. When an agent your project uses goes above the line, the autopilot pauses. The step in progress continues where it was on resume. As soon as usage is back under the line (the line moves along with time), or the block or week starts over, the autopilot goes on by itself. The project's dashboard tells you why it paused. The setting goes to your other computers through `coodoo-settings`.
+In **Usage of your subscriptions** you choose **per agent**, at **Within pace**, for **5h** (the 5-hour block), **7d** (the week), or both. That way you can turn it on for Codex and leave it off for Claude. If your subscription has no 5-hour block, you only see **7d**. When an agent it is on for, and that your project uses, goes above the line, the autopilot pauses. The step in progress continues where it was on resume. As soon as usage is back under the line (the line moves along with time), or the block or week starts over, the autopilot goes on by itself. The project's dashboard tells you why it paused. The setting goes to your other computers through `coodoo-settings`.
+
+### Using a reset
+
+Sometimes Codex or Claude gives you a **reset**: it refills your allowance in one go.
+
+**Codex.** You see how many resets you have and when the first one expires. Click **Use**; Coodoo then asks whether you are sure. You don't get a used reset back, and your week may start over on another day afterwards.
+
+Coodoo refuses a reset you don't need:
+
+- as long as every limit of your subscription is under 80% (with only a weekly limit, only the week counts);
+- when the full block starts over by itself within half an hour, or the full week within 6 hours.
+
+Right before using it, Coodoo fetches your usage once more. The autopilot and the agents never use a reset themselves.
+
+**Claude.** Coodoo can't fetch the number of resets from Claude yet. **Open** takes you to the page on claude.ai where you see and use them.
 
 > **Tip:** If an agent hits its limit, the autopilot waits or lets the other agent take over (with **Fallback**). See [Autopilot](The-autopilot#when-an-agent-gets-stuck).
